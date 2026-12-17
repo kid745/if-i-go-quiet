@@ -8,6 +8,8 @@ Bản hiện tại hỗ trợ soạn, lưu cục bộ và mô phỏng. Các bư�
 
 Hội thoại X và SMS đã dùng bong bóng nháp. Nút **Gửi** thêm tin cục bộ, **+** mở tùy chọn đính kèm trên X, nhấn giữ hoặc bấm **•••** để quản lý tin. Các bản nháp cũ được chuyển theo thứ tự khi đọc. Cần thử Camera và bàn phím trên điện thoại thật.
 
+Đã tách SMS, Email, Tin riêng X và Đăng tin X. Lựa chọn quốc gia được lưu cục bộ. OTP chỉ minh họa quy trình xác nhận thay. Kiểm thử tiếp trên máy thật với bàn phím số và trình đọc màn hình.
+
 1. **Kiểm tra trải nghiệm.** Cho người dùng thử bằng dữ liệu giả. Kiểm tra họ có hiểu lúc nào thư bị giữ lại và cách dừng quy trình hay không.
 2. **Bảo vệ dữ liệu.** Thiết kế đăng nhập, mã hóa, quản lý khóa và khôi phục dữ liệu. Kiểm chứng ai đọc được nội dung ở từng giai đoạn trước khi đưa ra cam kết riêng tư.
 3. **Thử lịch trên máy chủ.** Mô phỏng nhắc lại, hai người xác minh độc lập và thời gian chờ. Kiểm tra hủy gửi khi người dùng quay lại, mất mạng và tránh gửi trùng.

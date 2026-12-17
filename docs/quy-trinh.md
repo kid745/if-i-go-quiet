@@ -3,15 +3,23 @@
 ## Soạn và quản lý lời nhắn
 
 1. Chọn **Soạn** để mở vòng tròn. Chọn Email, SMS, Bài đăng X hoặc Tin riêng X. Dùng **Sắp xếp tính năng** để đổi lối tắt ở giữa.
-2. Nhập tên X mẫu hoặc số điện thoại. Bấm **Gửi (↑)** để thêm một bong bóng vào bản nháp. Bấm **Lưu nháp** để lưu hội thoại, kể cả tin đang nhập.
+2. Nhập tên X mẫu hoặc số điện thoại. Bấm **Gửi (↑)** để thêm một bong bóng vào bản nháp. Bấm **Tiếp** rồi xác minh hoặc chọn **Bỏ qua** để lưu hội thoại, kể cả tin đang nhập.
 3. Vào **Tài khoản → Hộp thư** để sửa hoặc tạm dừng nội dung. Thư tạm dừng được giữ lại và bị loại khỏi danh sách chạy thử.
 4. Vào **Tài khoản → Tạm dừng tất cả** để tạm loại mọi lời nhắn, kể cả thư mới lưu, khỏi Chạy thử. Bật lại ở cùng chỗ. Lịch xác nhận không đổi.
+
+## Quốc gia và người xác nhận thay
+
+Chọn VN, US, JP, KR hoặc CN ở nút cờ. Tải lại để kiểm tra mã đã lưu. Bấm bên ngoài hoặc Escape để đóng. Mã này không thay đổi ngôn ngữ.
+
+Trang chủ mở riêng SMS, Email và X. Trong X, chọn **Tin riêng** hoặc **Đăng tin** (tối đa 280 ký tự, 4 tệp ảnh hoặc video). **Xem thêm** chưa có thao tác. Sau khi soạn, bấm **Tiếp** và chọn Số điện thoại, Gmail hoặc Tên X. Chỉ nhập dữ liệu giả. Thử mã sai, quay lại, chờ 30 giây để tạo mã khác rồi nhập mã 6 chữ số trên màn hình. OTP chỉ mô phỏng. **Bỏ qua** lưu mà không có người xác nhận, kể cả khi sửa bản nháp đã xác minh.
+
+Bản sao lưu gồm kênh, loại và thông tin người xác nhận của từng bản nháp, không gồm mã OTP. Bản nháp cũ vẫn mở được. Trong **Danh sách đã soạn**, bấm **Chạy thử** cạnh một mục. **Bỏ qua** đóng cảnh báo, **Tiếp** bắt đầu giả lập việc bạn không ổn. Người xác nhận thay đã lưu được hiển thị riêng với hai vai mô phỏng.
 
 ## Hội thoại nháp
 
 - Với tin riêng X, bấm **+** rồi chọn **Ảnh**, **Tệp** hoặc **Camera**. Mục Ảnh cho chọn tối đa 10 mục mỗi tin. Kiểm tra số thứ tự, bấm × để bỏ hoặc dấu + viền đứt để thêm. **Thêm N** đưa nhóm vào hội thoại kèm chữ đang nhập.
 - Ảnh JPG, PNG và WebP tối đa 5 MB, GIF 15 MB, MP4 512 MB từ 0,5 đến 140 giây. Một tin có thể kèm một tệp tài liệu tối đa 15 MB, riêng với nhóm ảnh và video. Tệp lớn có thể khiến bản sao lưu vượt 15 MB sau khi mã hóa base64.
-- Chạm một tin để sửa rồi bấm ✓ để lưu thay đổi hoặc **Hủy**. Nhấn giữ hoặc bấm **•••** cạnh tin để sửa, xóa, bỏ đính kèm hoặc di chuyển. Nút **•••** cạnh người nhận cho phép tạm dừng hội thoại. Bấm **Lưu nháp** sau khi chỉnh.
+- Chạm một tin để sửa rồi bấm ✓ để lưu thay đổi hoặc **Hủy**. Nhấn giữ hoặc bấm **•••** cạnh tin để sửa, xóa, bỏ đính kèm hoặc di chuyển. Nút **•••** cạnh người nhận cho phép tạm dừng hội thoại. Bấm **Tiếp** rồi xác minh hoặc chọn **Bỏ qua** sau khi chỉnh.
 - Mỗi tin X tối đa 10.000 ký tự. Tin cũ quá dài vẫn mở được để sửa. SMS chỉ có chữ, bộ đếm hiển thị số đoạn theo từng tin. Đổi kênh khi đang soạn cần xác nhận bỏ nội dung.
 - Kiểm tra bằng cách thêm hai ảnh, một tin tài liệu và một tin chữ. Đổi thứ tự, xóa một tin, lưu rồi mở lại và chạy thử. So sánh thứ tự và tệp sau khi xuất và nhập lại bản sao lưu.
 
@@ -27,13 +35,13 @@ Giả sử bạn đặt chu kỳ 7 ngày. Trong **Chạy thử**, bạn đóng v
 
 | Mốc giả lập | Kết quả |
 |---|---|
-| Ngày 0 | Chọn lời nhắn đã lưu |
+| Ngày 0 | Xem bản nháp đã chọn |
 | Ngày 7 | Bỏ lỡ xác nhận, giả lập nhắc lại và liên hệ người thân |
 | Người thứ nhất xác minh | Thư vẫn được giữ lại |
 | Người thứ hai xác minh | Bắt đầu thời gian chờ thêm 7 ngày |
 | Ngày 14 | Xem trước, chọn Kết thúc để ghi lịch sử |
 
-Bạn có thể đóng cửa sổ để dừng mô phỏng. **Giao dịch** lưu tối đa 50 kết quả gần nhất trên thiết bị.
+Bạn có thể đóng cửa sổ để dừng mô phỏng. **Thông báo** lưu tối đa 50 kết quả gần nhất trên thiết bị.
 
 Hai người xác minh chỉ là **hai vai do chính bạn đóng** trong Chạy thử. Không cần lưu hai liên hệ để mô phỏng; nếu thiếu biệt danh mẫu, ứng dụng hiện nhắc nhở. Đây không phải xác minh độc lập.
 
@@ -48,7 +56,7 @@ Riêng bài đăng X, nếu chu kỳ cộng 7 ngày vượt 28 ngày, bản th�
 ## Kiểm tra sau khi sửa mã
 
 - Lưu một thư mẫu, tải lại cùng địa chỉ và kiểm tra thư còn trong Hộp thư.
-- Tạm dừng thư và kiểm tra thư biến mất khỏi danh sách Chạy thử.
+- Tạm dừng thư và kiểm tra mô phỏng bị chặn cho đúng thư.
 - Tạm dừng tất cả, thử Chạy thử, rồi bật lại và kiểm tra thư hoạt động theo trạng thái tạm dừng riêng.
 - Đặt lịch 28 ngày, thử bài đăng X và kiểm tra kết quả bị chặn ở ngày 35.
 - Trên điện thoại, cuộn bài trong Khám phá và kiểm tra nút Thử ngay luôn hiện, mở đúng chức năng.

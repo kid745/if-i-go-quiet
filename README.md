@@ -18,9 +18,13 @@ Mở [ứng dụng](http://127.0.0.1:3000/) hoặc [trang thử giao diện](htt
 
 ## Thử trong một phút
 
-Chọn **Chạy thử** trên Trang chủ, chọn thư mẫu rồi bấm **Bỏ lỡ lịch xác nhận**. Làm theo từng bước đến **Kết thúc** và mở **Giao dịch** để xem kết quả. Bạn có thể xem từng tính năng ở **Khám phá** rồi bấm **Thử ngay**.
+Trang chủ có **SMS**, **Email**, **X** và **Xem thêm** (chỉ hiển thị). X có hai chế độ **Tin riêng** và **Đăng tin**. Nút cờ lưu mã quốc gia trên trình duyệt, giao diện vẫn dùng tiếng Việt.
 
-Trong **Tin riêng X**, bấm **+** để chọn ảnh, tệp hoặc Camera. **Gửi (↑)** thêm bong bóng nháp trên thiết bị. Chạm để sửa, nhấn giữ hoặc bấm **•••** để sắp xếp rồi chọn **Lưu nháp**. SMS hiển thị số đoạn và chỉ nhận chữ.
+Bấm **Tiếp** sau khi soạn. Bạn có thể chọn người xác nhận thay bằng số điện thoại, Gmail hoặc tên X và nhập OTP mô phỏng hiện trên màn hình. **Bỏ qua** lưu bản nháp không có người xác nhận. Không có mã thật nào được gửi.
+
+Trong **Danh sách đã soạn**, chạm vào nội dung để sửa hoặc chọn **Chạy thử** cạnh bản nháp. Bấm **Tiếp** để giả lập việc bạn không ổn, hoặc **Bỏ qua** để hủy. Xem lịch nhắc và lịch sử chạy thử trong **Thông báo**.
+
+Trong **Tin riêng X**, bấm **+** để chọn ảnh, tệp hoặc Camera. **Gửi (↑)** thêm bong bóng nháp trên thiết bị. Chạm để sửa, nhấn giữ hoặc bấm **•••** để sắp xếp rồi chọn **Tiếp** rồi xác minh hoặc chọn **Bỏ qua**. SMS hiển thị số đoạn và chỉ nhận chữ.
 
 Trong **Tài khoản → Tạm dừng tất cả**, bạn có thể loại mọi lời nhắn khỏi Chạy thử và bật lại sau. Lịch xác nhận vẫn chạy; đây chỉ là dữ liệu thử trên thiết bị.
 

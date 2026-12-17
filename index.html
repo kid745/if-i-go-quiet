@@ -5,7 +5,7 @@ dialog:has(#editor){width:min(600px,96%);padding:22px}
 .modes{display:flex;gap:4px;background:#f1f3f1;border-radius:14px;padding:4px;margin:18px 0}
 .modes button{flex:1;background:transparent;border:0;padding:10px 4px}
 .modes [aria-pressed=true]{background:white;color:#19584c;box-shadow:0 1px 4px #112b2426}
-.post #xMode[aria-pressed=true],.post #storeDraft,.avatar{background:#151719;color:white}
+.post #storeDraft,.avatar{background:#151719;color:white}
 #recipient label{display:flex;align-items:center;margin:0;border-bottom:1px solid #e6e9e7;color:#52625d;font-weight:400}
 #recipient input,#editor textarea{border:0;outline-offset:-2px;font-size:16px;font-weight:400;color:#192922;margin:0;min-width:0;flex:1}
 #recipient label:focus-within{border-color:#246b60}
@@ -34,7 +34,8 @@ dialog:has(#editor){width:min(600px,96%);padding:22px}
 #mediaError{display:block;overflow-wrap:anywhere}.tile button{z-index:1}#metrics button:disabled{color:#576e68;opacity:1}
 #chat [hidden]{display:none}
 #chat input:not([type=checkbox]),#message{font-size:16px;font-weight:400}
-#dmTab[aria-pressed=true]{background:#151719;color:white}
+.night .post #chars{color:var(--dim)}
+.night .post #chars.danger{color:#ff9393}
 .section{flex-wrap:wrap}.compose{display:flex;gap:8px}
 @media(max-width:480px){.compose{width:100%}.compose button{flex:1}}
 body{font-family:system-ui,sans-serif;background:#f7f8f6;color:#183731}
@@ -121,7 +122,7 @@ i svg,button i svg{width:22px;height:22px}
 #notice{pointer-events:none;z-index:10;background:var(--ink);color:var(--panel)}
 dialog{border-radius:26px}dialog>.row button{border-radius:20px}
 .night :is(#chat .actions,#editor .actions,#pickGrid .row,#pickGrid small){background:var(--panel)}
-.night :is(.box,.modes,.bubble,.dm .bubble,.tile.doc,#dmTools,#modal>.row:first-child button){background:#272e40;color:var(--ink)}
+.night :is(.box,.modes,.tile.doc,#modal>.row:first-child button){background:#272e40;color:var(--ink)}
 .night :is(#recipient input,#editor textarea,#message,#chat .frame){background:var(--panel);color:var(--ink)}
 .night :is(#recipient label,#dmTools button,#metrics button,#hint,#chars,#chat summary,.audience){color:#b6c9ff}
 .night .danger{color:#ff9393}.night .modes [aria-pressed=true]{background:#3154c6;color:white}
@@ -148,7 +149,24 @@ header{gap:14px}
 #finder{display:flex;flex:1;align-items:center;background:var(--panel);border-radius:18px;gap:6px;padding:0 14px;margin:0 0 0 auto;max-width:500px;min-width:0;color:var(--dim)}
 #finder svg{flex:none}#search{font-size:16px;min-width:0;background:transparent;margin:0;border:0;padding:12px 3px;color:var(--ink)}
 #finder:focus-within{box-shadow:0 0 0 2px #82a9ff}
-#bell{position:relative}#bell.due:after{content:"";width:9px;height:9px;border-radius:50%;position:absolute;right:7px;top:7px;background:#ff833c;border:2px solid var(--panel)}
+#countryPicker{position:relative}
+#countryPicker svg{width:26px;background:white;box-shadow:0 0 0 1px #8883;border-radius:3px}
+#country{flex-direction:column;gap:2px;font-size:11px;min-width:40px}
+#countries{position:absolute;right:0;top:100%;padding:6px;background:var(--panel);border-radius:16px;box-shadow:0 5px 25px #0003;z-index:20}
+#countries button{width:96px;padding:8px}
+#countries [aria-checked=true],.runDraft{color:var(--blue);background:var(--chip)}
+.draftRow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.draftRow .entry{flex:1;min-width:0}
+.draftRow .entry>svg{display:none}
+.runDraft{padding:8px 10px;font-size:13px;border:0}
+.flow .actions{display:flex;flex-wrap:wrap;gap:6px}
+.flow .actions button{padding:10px 13px}
+.flow{width:min(430px,94vw);padding:20px;overflow-wrap:anywhere}
+#otp,#demoCode{letter-spacing:4px;font-size:20px}
+#quick button:disabled{opacity:1;cursor:default}
+#quick i{font-style:normal}
+#editor .modes{background:var(--paper)}
+
 #me{background:linear-gradient(145deg,#779fff,#294bdd);color:white;border:2px solid #ffffff80}
 #dock{position:fixed;display:flex;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;width:min(650px,98%);padding:7px 7px calc(7px + env(safe-area-inset-bottom));background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:0 0 34px #142d6620;gap:0}
 #dock button{flex:1;min-width:0;flex-direction:column;gap:6px;font-size:12px;padding:6px 0;color:var(--dim);background:none;white-space:nowrap}
@@ -200,10 +218,17 @@ body:has(#wheel[open]){overflow:hidden}
 .recipientRow,.recipientPill,.writeRow,.inputPill,.chatFoot,.chipFile,#tray,.outgoing{display:flex;align-items:center;gap:6px}
 .recipientRow,.chatFoot{justify-content:space-between}
 #chat .recipientPill,.inputPill,#chatOptions,#plus{background:var(--paper);border-radius:28px;border:0;margin:0;padding:4px}
-#chat .recipientPill{min-width:0;max-width:80%}
-#chat #destination,#chat #message{margin:0;background:transparent;border:0;min-width:0;min-height:0;padding:6px 10px;resize:none;line-height:22px;max-height:14dvh}
-#chat #destination{font-weight:650;width:19ch}
-#initial,#identity strong{display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#158bd9,#4650b7);color:white;width:34px;height:34px;flex:none}
+#recipients{display:flex;flex-wrap:wrap;gap:5px;min-width:0;max-height:min(112px,20dvh);overflow:auto;flex:1}
+#chat .recipientPill{min-width:0;max-width:100%;padding:3px;gap:4px}
+.recipientPill b{font-size:14px;min-width:0;overflow-wrap:anywhere}
+#chat .recipientPill button,#chat #addRecipient{background:var(--paper);border:0;border-radius:50%;padding:0;justify-content:center;color:var(--dim);flex:none}
+#chat #addRecipient{color:var(--blue);background:var(--chip);font-size:23px}
+#chat #addRecipient:disabled{opacity:.35;cursor:not-allowed}
+#chat .recipientPill button{font-size:19px;min-width:34px;min-height:36px}
+#chatOptions{flex:none}
+#chat #message{margin:0;background:transparent;border:0;min-width:0;min-height:0;padding:6px 10px;resize:none;line-height:22px;max-height:14dvh}
+
+.recipientPill i,#identity strong{font-style:normal;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#158bd9,#4650b7);color:white;width:34px;height:34px;flex:none}
 #identity{text-align:center;display:grid;justify-items:center;gap:3px;margin:18px auto 26px;overflow-wrap:anywhere}
 #identity strong{width:64px;height:64px;font-size:28px}
 #thread{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0}
@@ -230,16 +255,35 @@ body:has(#wheel[open]){overflow:hidden}
 .chipFile svg{flex:none}
 #addMore{border:2px dashed var(--dim);width:66px;height:66px;flex:none}
 #acceptMedia{white-space:nowrap}
+#recipientPrompt{width:min(400px,92vw);padding:22px;border:0;border-radius:26px;background:var(--panel);color:var(--ink)}
+#recipientPrompt h2{font-size:20px;margin:0}
+#recipientPrompt .modes{background:var(--paper);border-radius:28px}
+#recipientPrompt button{border-radius:26px;min-height:44px;justify-content:center}
+#recipientPrompt [aria-pressed=true]{background:var(--panel);color:var(--blue)}
+#recipientPrompt [data-x][aria-pressed=true]{background:#151719;color:white}
+#recipientPrompt input{font-size:16px;border-radius:16px;padding:13px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#recipientPrompt input:focus{outline:2px solid var(--blue);outline-offset:1px}
+#recipientPrompt small{display:block;color:var(--dim);margin:6px 0 18px}
+#recipientPrompt input[aria-invalid=true]+small{color:var(--blue)}
+#recipientPrompt .dark{width:100%;background:#214dde;color:white}
 .chatSheet{width:min(340px,92vw);padding:10px}
 .chatSheet button{width:100%;border:0;padding:12px}
 #usage{font-size:12px}
+.chatConfirm{width:min(360px,92vw);padding:22px;background:var(--panel);color:var(--ink);border:0;text-align:left}
+.chatConfirm::backdrop{background:#10193666;backdrop-filter:blur(5px)}
+.chatConfirm h2{font-size:19px;margin:0}
+.chatConfirm p{font-size:15px;color:var(--dim);margin:8px 0 20px;line-height:1.5}
+.chatConfirm div{display:flex;gap:10px}
+.chatConfirm button{flex:1;justify-content:center;min-height:46px;padding:8px;border:0;border-radius:24px;background:var(--paper);color:var(--ink);font-weight:600}
+.chatConfirm button:last-child{background:#214dde;color:white}
+#chatError:not(:empty){padding:10px 14px;border-radius:16px;background:var(--chip);color:var(--ink);font-size:14px;line-height:1.4}
 #chatError:empty{display:none}
 #chat :focus-visible,.chatSheet :focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 @media(max-width:560px){#modal:has(#chat){height:100dvh;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;padding:10px}}
 @media(max-height:530px){#modal:has(#chat)>.row h2,#identity{display:none}#modal:has(#chat)>.row{position:absolute;right:10px;top:12px}#chat .modes{margin-right:50px}#chat{gap:3px}}
 </style>
 <div id="boot" class="box" role="alert">Nếu các nút không phản hồi, hãy mở đường dẫn web bằng Chrome hoặc Safari và bật JavaScript. Trình xem tệp có thể chỉ hiển thị giao diện.</div><header><div class=brand><svg viewBox="0 0 36 32" fill="none"><path d="M18 16C12 3 2 6 2 16S12 29 18 16 34 3 34 16 24 29 18 16" stroke="#406bff" stroke-width="4.6"/></svg>If I Go Quiet</div>
-<label id=finder><span id=lens></span><input id=search type=search placeholder="Tìm thư, tin nhắn…" oninput="searchAll()" onkeydown="if(event.key==='Enter'){searchAll();this.blur()}" aria-label="Tìm kiếm"></label><div class=tools><button id=bell onclick="alerts()" aria-label="Thông báo"></button><button id=moonToggle onclick="toggleNight()" aria-label="Đổi sáng tối"></button></div></header>
+<label id=finder><span id=lens></span><input id=search type=search placeholder="Tìm thư, tin nhắn…" oninput="searchAll()" onkeydown="if(event.key==='Enter'){searchAll();this.blur()}" aria-label="Tìm kiếm"></label><div class=tools><div id=countryPicker><button id=country aria-haspopup=menu aria-expanded=false aria-controls=countries></button><div hidden id=countries role=menu aria-label="Quốc gia"></div></div><button id=moonToggle onclick="toggleNight()" aria-label="Đổi sáng tối"></button></div></header>
 <main>
 <div id=dashboard>
 <div class=hero><img src="loop.webp" alt=""><div class=content>
@@ -288,7 +332,7 @@ function normalizeState(raw,importing=false){
    }
    thread=packThread(rows)
   }
-  return {subject:l.subject,body:l.body,to:l.to,address:l.address,files,pause:!!l.pause,...(l.kind?{kind:l.kind}:{}),...(l.sample?{sample:true}:{}),...thread}
+  return {...draftFields(l),subject:l.subject,body:l.body,to:l.to,address:l.address,files,pause:!!l.pause,...(l.kind?{kind:l.kind}:{}),...(l.sample?{sample:true}:{}),...thread}
  })
  const contacts=raw.contacts===undefined?[]:raw.contacts
  if(!Array.isArray(contacts)||contacts.length>100||contacts.some(c=>!str(c,30)))throw Error('Danh sách người thân không hợp lệ.')
@@ -334,11 +378,11 @@ function gallery(items,editable=false){
  return '<div class="tile '+(visual?'':'doc')+'">'+preview+remove+'</div>'
  }).join('')
 }
-const blockedMail=new Set('ade adp apk appx appxbundle bat cab chm cmd com cpl diagcab diagcfg diagpack dll dmg ex ex_ exe hta img ins iso isp jar jnlp js jse lib lnk mde msc msi msix msixbundle msp mst nsh pif ps1 scr sct shb sys vb vbe vbs vhd vxd wsc wsf wsh'.split(' '))
+const blockedExtensions=new Set('ade adp apk appx appxbundle bat cab chm cmd com cpl diagcab diagcfg diagpack dll dmg ex ex_ exe hta img ins iso isp jar jnlp js jse lib lnk mde msc msi msix msixbundle msp mst nsh pif ps1 scr sct shb sys vb vbe vbs vhd vxd wsc wsf wsh'.split(' '))
 function fileProblem(items,post){
  if(items.some(f=>!f.size))return 'Tệp trống.'
  if(!post){
-  if(items.some(f=>blockedMail.has(f.name.trim().split('.').pop().toLowerCase())))return 'Loại tệp này bị chặn trong email.'
+  if(items.some(f=>blockedExtensions.has(f.name.trim().split('.').pop().toLowerCase())))return 'Loại tệp này bị chặn trong email.'
   return bytes(items)>25*MB?'Vượt tổng 25 MB. Hãy gỡ bớt tệp hoặc chọn tệp nhỏ hơn.':''
  }
  if(items.length>4)return 'Đã đủ 4 tệp. Gỡ một tệp để thêm tệp mới.'
@@ -483,7 +527,7 @@ async function save(msg){
  document.body.inert=false;modal.close();render()
  $('notice').textContent=msg;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,5000)
 }
-function show(title,inner){modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=plain aria-label="Đóng" onclick="modal.close()">✕</button></div>'+inner;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function show(title,inner){modal.setAttribute("aria-label",title);modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=plain aria-label="Đóng" onclick="modal.close()">✕</button></div>'+inner;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function checkin(){state.last=Date.now();save('Đã đặt lại lịch xác nhận')}
 function settings(){show('Lịch xác nhận',`<label>Bao lâu bạn muốn xác nhận một lần?<select id=days>${[1,3,7,14,28,30,60].map(d=>'<option '+(d===state.days?'selected':'')+' value='+d+'>'+d+' ngày</option>').join('')}</select></label><p>Đổi lịch sẽ tính từ lần xác nhận gần nhất. Bản thử chỉ hiển thị hạn khi mở app, chưa gửi nhắc nhở.</p><button class=dark onclick="state.days=+$('days').value;save('Đã lưu lịch')">Lưu lịch</button>`)}
 function pauseAll(){
@@ -591,10 +635,9 @@ function changeRow(rows,i,target){
 function attachmentIssue(batch,file){
  if(!batch.length)return ''
  if(file){
-  if(batch.some(f=>postTypes.includes(f.type)))return 'Hãy thêm ảnh hoặc video qua mục Ảnh.'
   if(batch.length!==1)return 'Chỉ chọn một tệp, không kèm ảnh hoặc video.'
-  if(batch[0].size>15*MB)return 'Tệp vượt giới hạn 15 MB.'
-  return fileProblem(batch,false)
+  const ext=batch[0].name.trim().replace(/[. ]+$/,'').split('.').slice(1).pop()?.toLowerCase()
+  return blockedExtensions.has(ext)?'Không hỗ trợ tệp .'+ext+'. Hãy chọn tệp khác.':''
  }
  if(batch.length>10)return 'Mỗi tin có tối đa 10 ảnh hoặc video.'
  for(const f of batch){const issue=fileProblem([f],true);if(issue)return issue}
@@ -617,6 +660,24 @@ function bubbles(rows,editable=false){
    '<div class=bubble '+(editable?'tabindex=0 role=button aria-label="Sửa tin '+(i+1)+'" data-row="'+i+'"':'')+'>'+content+'</div></div>'
  }).join('')
 }
+function chatConfirm(title,detail,action){
+ const panel=document.createElement('dialog')
+ panel.className='chatConfirm'
+ panel.setAttribute('aria-labelledby','confirmTitle')
+ panel.setAttribute('aria-describedby','confirmDetail')
+ panel.innerHTML='<h2 id=confirmTitle></h2><p id=confirmDetail></p><div><button autofocus>Hủy</button><button></button></div>'
+ panel.querySelector('h2').textContent=title
+ panel.querySelector('p').textContent=detail
+ const [cancel,accept]=panel.querySelectorAll('button')
+ cancel.onclick=()=>panel.close()
+ accept.textContent=action
+ accept.onclick=()=>panel.close('yes')
+ document.body.append(panel)
+ return new Promise(resolve=>{
+  panel.onclose=()=>{panel.remove();resolve(panel.returnValue==='yes')}
+  panel.showModal()
+ })
+}
 function sheet(title,actions){
  const panel=document.createElement('dialog')
  panel.className='chatSheet';panel.setAttribute('aria-label',title)
@@ -628,43 +689,260 @@ function sheet(title,actions){
  panel.onclose=()=>panel.remove()
  panel.showModal()
 }
-function messageEditor(i=-1,dm=false){
+function chatAddress(value,dm){
+ const address=dm?'@'+value.trim().replace(/^@/,''):value.replace(/[ ()-]/g,'')
+ return (dm?/^@[a-zA-Z0-9_]{1,15}$/:/^\+?[0-9]{7,15}$/).test(address)?address:''
+}
+const maxRecipients=2
+const star='<path fill="#ffde00" d="M15 3l1.6 5h5.3l-4.3 3.1 1.6 5L15 13l-4.2 3.1 1.6-5L8 8h5.4z"/>'
+const flags={
+ VN:'<rect width="30" height="20" fill="#da251d"/>'+star,
+ US:'<path stroke="#bd2236" stroke-width="30" stroke-dasharray="1.54 1.54" d="M15 0v20"/><rect width="14" height="11" fill="#24376b"/>'+Array.from({length:20},(_,i)=>'<circle fill="white" r=".55" cx="'+(2+i%5*2.5)+'" cy="'+(2+Math.floor(i/5)*2.3)+'"/>').join(''),
+ JP:'<circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+ KR:'<g transform="rotate(30 15 10)"><circle cx="15" cy="10" r="5" fill="#cd2e3a"/><path fill="#0047a0" d="M10 10a5 5 0 0 0 10 0a2.5 2.5 0 0 0-5 0a2.5 2.5 0 0 1-5 0"/><path stroke="black" d="M6 3v5m2-5v5m14 4v5m2-5v5M6 14h5m-5 2h5M19 4h5m-5 2h5"/></g>',
+ CN:'<rect width="30" height="20" fill="#de2910"/>'+[[0,1,.45],[9,0,.16],[11,3,.16],[11,7,.16],[9,10,.16]].map(([x,y,k])=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+star+'</g>').join('')
+}
+function setupCountry(){
+ const trigger=$('country'),menu=$('countries')
+ const flag=c=>'<svg aria-hidden="true" viewBox="0 0 30 20">'+flags[c]+'</svg>'
+ let code='VN'
+ try{const saved=localStorage.getItem('quiet-country');if(Object.hasOwn(flags,saved))code=saved}catch{}
+ function close(){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
+ function paint(){
+  trigger.innerHTML=flag(code)+'<span>'+code+' ▾</span>'
+  trigger.setAttribute('aria-label','Chọn quốc gia, hiện tại '+code)
+  menu.innerHTML=Object.keys(flags).map(c=>'<button role=menuitemradio aria-checked="'+(c===code)+'" data-code="'+c+'">'+flag(c)+c+'</button>').join('')
+ }
+ trigger.onclick=()=>{
+  if(!menu.hidden)return close()
+  menu.hidden=false;trigger.setAttribute('aria-expanded','true');menu.querySelector('[aria-checked=true]').focus()
+ }
+ menu.onclick=e=>{
+  const button=e.target.closest('button');if(!button)return
+  code=button.dataset.code
+  try{localStorage.setItem('quiet-country',code)}catch{alert('Không thể lưu quốc gia trên thiết bị.')}
+  paint();close();trigger.focus()
+ }
+ menu.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return
+  e.preventDefault()
+  const items=[...menu.children]
+  items[(items.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()
+ }
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();trigger.focus()}})
+ document.addEventListener('click',e=>{if(!e.target.closest('#countryPicker'))close()})
+ paint()
+}
+setupCountry()
+function xModes(post){
+ return '<div class=modes><button type=button aria-pressed="'+!post+'" data-private>Tin riêng</button><button type=button aria-pressed="'+post+'" data-post>Đăng tin</button></div>'
+}
+function wireX(post,dirty){
+ const button=modal.querySelector(post?'[data-private]':'[data-post]')
+ button.onclick=async()=>{
+  if(dirty()&&!await chatConfirm('Đổi chế độ X?','Nội dung chưa lưu sẽ bị bỏ.','Đổi chế độ'))return
+  if(post)messageEditor(-1,true)
+  else edit(-1,true)
+ }
+}
+const methods={phone:'Số điện thoại',gmail:'Gmail',x:'Tên X'}
+function validIdentifier(method,id){
+ return typeof id==='string'&&id.length<=100&&(
+  method==='gmail'?/^[a-z0-9](?:[a-z0-9.]*[a-z0-9])?@gmail\.com$/i.test(id)&&!id.includes('..'):
+  method==='phone'||method==='x'?!!id&&chatAddress(id,method==='x')===id:false)
+}
+function channelOf(l){
+ return l.kind==='sms'?'SMS':l.kind==='dm'?'Tin riêng X':l.address==='X'?'Bài đăng X':'Email'
+}
+function draftFields(l){
+ const channel=channelOf(l),type=l.kind||(l.address==='X'?'post':'email')
+ if((l.channel!==undefined&&l.channel!==channel)||(l.type!==undefined&&l.type!==type))throw Error('Kênh của bản nháp không hợp lệ.')
+ const v=l.verifier
+ if(v!==undefined&&(!plain(v)||v.verified!==true||!validIdentifier(v.method,v.identifier)))throw Error('Người xác nhận thay không hợp lệ.')
+ return {channel,type,...(v?{verifier:{method:v.method,identifier:v.identifier,verified:true}}:{})}
+}
+function verifyDraft(draft,i){
+ const panel=document.createElement('dialog')
+ panel.setAttribute('aria-labelledby','verifyTitle')
+ panel.className='flow'
+ document.body.append(panel)
+ let interval,method=state.letters[i]?.verifier?.method||'phone',identifier=state.letters[i]?.verifier?.identifier||''
+ panel.onclose=()=>{clearInterval(interval);panel.remove()}
+ function finish(verifier){
+  Object.assign(draft,draftFields({...draft,verifier}))
+  if(i<0)state.letters.unshift(draft);else state.letters[i]=draft
+  panel.close()
+  save('Đã lưu '+draft.channel+' · '+(verifier?'Đã xác nhận bằng OTP mô phỏng':'Không có người xác nhận thay'))
+ }
+ function choose(){
+  clearInterval(interval)
+  panel.innerHTML=`<h2 id=verifyTitle>Người xác nhận thay</h2><p>Khi bạn không ổn, ai có thể xác nhận thay bạn?</p>
+  <form><label>Phương thức<select id=method>${Object.entries(methods).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></label>
+  <label><span id=idLabel></span><input id=identifier maxlength=100 required autocomplete=off></label>
+  <small>Chỉ mô phỏng trên thiết bị. Bỏ qua sẽ lưu bản nháp không có người xác nhận thay.</small>
+  <p class=danger role=alert></p><div class=actions><button type=button id=previous>Quay lại</button><button type=button id=skip>Bỏ qua</button><button class=dark>Tiếp</button></div></form>`
+  $('method').value=method
+  $('method').onchange=()=>{
+   method=$('method').value;$('idLabel').textContent=methods[method]
+   $('identifier').value='';$('identifier').type=method==='phone'?'tel':'text'
+   $('identifier').placeholder={phone:'0901234567',gmail:'tenmau@gmail.com',x:'@tenmau'}[method]
+  }
+  $('method').onchange();$('identifier').value=identifier
+  $('previous').onclick=()=>panel.close()
+  $('skip').onclick=()=>finish()
+  panel.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   const value=$('identifier').value.trim()
+   identifier=method==='gmail'?value:chatAddress(value,method==='x')
+   if(!validIdentifier(method,identifier)){
+    panel.querySelector('[role=alert]').textContent='Vui lòng kiểm tra lại '+methods[method].toLowerCase()+'.';$('identifier').focus();return
+   }
+   otp()
+  }
+ }
+ function otp(){
+  panel.innerHTML=`<h2 id=verifyTitle>Xác minh OTP</h2><p>${methods[method]} · ${safe(identifier)}</p>
+  <div class=box role=status>Mã mô phỏng <b id=demoCode></b>. Không gửi mã thật.</div>
+  <form><label>Mã OTP gồm 6 chữ số<input id=otp inputmode=numeric maxlength=6 autocomplete=off></label>
+  <p class=danger role=alert></p><button id=resend type=button></button>
+  <div class=actions><button id=previous type=button>Quay lại</button><button class=dark>Xác minh</button></div></form>`
+  let code
+  function generate(){
+   const old=code
+   do{code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}while(code===old)
+   $('demoCode').textContent=code;$('otp').value='';$('otp').focus()
+   panel.querySelector('[role=alert]').textContent=''
+   const until=Date.now()+30000,button=$('resend')
+   function tick(){
+    const left=Math.ceil((until-Date.now())/1000)
+    button.disabled=left>0;button.textContent=left>0?'Gửi lại sau '+left+' giây':'Gửi lại mã mô phỏng'
+    if(left<=0)clearInterval(interval)
+   }
+   interval=setInterval(tick,1000);tick()
+  }
+  $('resend').onclick=generate;$('previous').onclick=()=>{choose();$('identifier').focus()}
+  panel.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   if($('otp').value!==code){panel.querySelector('[role=alert]').textContent='Mã OTP không đúng. Hãy thử lại.';$('otp').select();return}
+   finish({method,identifier,verified:true})
+  }
+  generate()
+ }
+ choose();panel.showModal()
+}
+function runNotice(i){
+ show('Chạy thử','<p>Ứng dụng sẽ giả lập việc bạn không ổn với bản nháp <b>'+safe(state.letters[i].subject)+'</b>. Không liên hệ ai và không thay đổi lịch của bạn.</p><div class=actions><button onclick="modal.close()">Bỏ qua</button><button id=continueRun class=dark>Tiếp</button></div>')
+ $('continueRun').onclick=()=>simulate(0,i)
+}
+function askRecipient(dm,switching=false,existing=[]){
+ const panel=document.createElement('dialog')
+ panel.id='recipientPrompt'
+ panel.setAttribute('aria-labelledby','recipientTitle')
+ panel.innerHTML=`<div class=row><h2 id=recipientTitle>${dm?'X':'SMS'}</h2><button class=plain aria-label="Đóng">✕</button></div>
+ ${dm&&!switching?xModes(false):''}
+ <form><label for=recipientValue></label><input id=recipientValue aria-describedby=recipientHint autocapitalize=none autocomplete=off spellcheck=false>
+ <small id=recipientHint aria-live=polite></small><button class=dark>Tiếp tục</button></form>`
+ document.body.append(panel)
+ const field=$('recipientValue'),hint=$('recipientHint'),tabs=panel.querySelectorAll('.modes button')
+ if(existing.length){
+  $('recipientTitle').textContent='Thêm người nhận'
+  panel.querySelector('.dark').textContent='Thêm'
+ }
+ const values=['','']
+ let result
+ function select(x){
+  dm=x
+  panel.querySelector('label').textContent=dm?'Tên người dùng trên X':'Số điện thoại nhận SMS'
+  field.type=dm?'text':'tel'
+  field.placeholder=dm?'@tennguoidung':'090 123 4567'
+  field.value=values[+dm]
+  field.oninput=()=>{
+   values[+dm]=field.value
+   field.removeAttribute('aria-invalid')
+   hint.textContent=dm?'Có thể nhập có hoặc không có dấu @.':'Nhập từ 7 đến 15 chữ số, có thể kèm mã quốc gia.'
+  }
+  field.oninput();field.focus()
+ }
+ if(dm&&!switching)tabs[1].onclick=()=>{panel.close();edit(-1,true)}
+ panel.querySelector('.plain').onclick=()=>panel.close()
+ panel.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const address=chatAddress(field.value,dm)
+  if(!address){
+   field.setAttribute('aria-invalid','true')
+   hint.textContent=dm?'Nhập 1–15 ký tự gồm chữ cái không dấu, số hoặc dấu gạch dưới.':'Nhập số điện thoại hợp lệ gồm 7–15 chữ số.'
+   field.focus();return
+  }
+  if(existing.some(a=>a.toLowerCase()===address.toLowerCase())){
+   field.setAttribute('aria-invalid','true')
+   hint.textContent='Người nhận này đã có trong danh sách.'
+   field.focus();return
+  }
+  if(existing.length>=maxRecipients){
+   hint.textContent='Danh sách đã đầy. Hãy tạo hội thoại khác.';return
+  }
+  result={dm,address};panel.close()
+ }
+ return new Promise(resolve=>{
+  panel.onclose=()=>{panel.remove();resolve(result)}
+  panel.showModal();select(dm)
+ })
+}
+function chatSubject(dm,addresses){
+ return (dm?'Tin riêng X':'SMS')+' · '+addresses.join(', ')
+}
+async function messageEditor(i=-1,dm=false){
  const original=state.letters[i]
- if(original)dm=original.kind==='dm'
+ const recipient=original?{dm:original.kind==='dm',address:original.address}:await askRecipient(dm)
+ if(!recipient)return
+ dm=recipient.dm
  const rows=original?unpackThread(original):[]
  let editing=-1,pending=[],file=false,busy=false
- show('Tin nhắn',`<div id=chat>
- <div class=modes><button id=smsTab>${chatIcon} SMS</button><button id=dmTab>𝕏 Tin riêng</button></div>
- <div class=recipientRow><label class=recipientPill><span id=initial></span><input id=destination autocomplete=off></label>
+ show(dm?'X':'SMS',`<div id=chat>
+ ${dm?xModes(false):''}
+ <div class=recipientRow><div id=recipients role=list aria-label="Người nhận"></div>
+ <button id=addRecipient aria-label="Thêm người nhận">+</button>
  <button id=chatOptions aria-label="Tùy chọn hội thoại">•••</button></div>
  <div id=thread tabindex=0 aria-label="Hội thoại nháp"><div id=identity></div><div id=messages></div></div>
  <div id=tray></div><small id=chatError role=alert class=danger></small>
  <div class=writeRow><button id=plus aria-label="Thêm đính kèm">${sym('plus')}</button>
  <div class=inputPill><textarea rows=1 id=message placeholder="Tin nhắn" aria-label="Tin nhắn"></textarea>
  <button id=sendDraft title="Gửi" aria-label="Gửi vào bản nháp">${icon('M12 20V4M5 11L12 4L19 11')}</button></div></div>
- <div class=chatFoot><small id=usage aria-live=polite></small><button id=cancelEdit>Hủy</button><button id=saveChat>Lưu nháp</button></div>
+ <div class=chatFoot><small id=usage aria-live=polite></small><button id=cancelEdit>Hủy</button><button id=saveChat>Tiếp</button></div>
  <input hidden type=file id=photos multiple accept="${postTypes.join(',')}">
  <input hidden type=file id=documentFile><input hidden type=file id=camera capture=environment accept="image/*">
  </div>`)
- const input=$('message'),dest=$('destination'),error=$('chatError'),thread=$('thread')
+ const input=$('message'),list=$('recipients'),error=$('chatError'),thread=$('thread')
  let paused=!!original?.pause
- dest.value=original?.address||''
+ let addresses=recipient.address.split(', ')
+ const initial=name=>Array.from(name.replace(/^@/,''))[0]?.toUpperCase()||'?'
  function identity(){
-  const name=dest.value.trim()||(dm?'@người_nhận':'Số điện thoại')
-  const letter=Array.from(name.replace(/^@/,''))[0]?.toUpperCase()||'?'
-  $('initial').textContent=letter
-  $('identity').innerHTML='<strong>'+safe(letter)+'</strong><b>'+safe(name)+'</b><small>Bản nháp · Gửi chỉ thêm tin, chưa gửi đi</small>'
+  $('addRecipient').disabled=addresses.length>=maxRecipients
+  list.innerHTML=addresses.map(name=>`<span class=recipientPill role=listitem>
+   <i aria-hidden=true>${safe(initial(name))}</i><b>${safe(name)}</b>
+   <button aria-label="Xóa ${safe(name)}">×</button></span>`).join('')
+  list.querySelectorAll('button').forEach((button,j)=>button.onclick=async()=>{
+   if(addresses.length===1){
+    const replacement=await askRecipient(dm,true)
+    if(!replacement)return
+    addresses=[replacement.address]
+   }else addresses.splice(j,1)
+   identity()
+   $('addRecipient').focus()
+  })
+  const avatar=addresses.length>1?addresses.length:initial(addresses[0])
+  $('identity').innerHTML='<strong>'+safe(String(avatar))+'</strong><b>'+safe(addresses.join(', '))+'</b><small>Bản nháp · Gửi chỉ thêm tin, chưa gửi đi</small>'
  }
- function mode(next){
-  if(next!==dm&&(rows.length||pending.length||input.value)&&!confirm('Đổi kênh sẽ bỏ nội dung đang soạn trong cửa sổ này. Tiếp tục?'))return
-  if(next!==dm){dest.value='';rows.length=0;reset()}
-  dm=next
-  $('smsTab').setAttribute('aria-pressed',!dm);$('dmTab').setAttribute('aria-pressed',dm)
-  dest.placeholder=dm?'@người_nhận':'Số điện thoại';dest.type=dm?'text':'tel'
-  dest.setAttribute('aria-label',dest.placeholder)
-  $('plus').hidden=!dm
-  identity();paint();dest.focus()
+ $('addRecipient').onclick=async()=>{
+  const added=await askRecipient(dm,true,addresses)
+  if(!added)return
+  addresses.push(added.address)
+  identity()
+  list.scrollTop=list.scrollHeight
+  input.focus()
  }
+ if(dm)wireX(false,()=>rows.length||pending.length||input.value)
+ $('plus').hidden=!dm
  function reset(){editing=-1;pending=[];file=false;input.value='';error.textContent=''}
  function over(text){return dm?Array.from(text).length>dmLimit:smsStats(text).used>1600}
  function count(){
@@ -680,9 +958,9 @@ function messageEditor(i=-1,dm=false){
   $('saveChat').disabled=busy||editing>=0||over(t)||rows.some(r=>over(r.text))
   input.style.height='auto';input.style.height=input.scrollHeight+'px'
  }
- function editRow(j){
+ async function editRow(j){
   if(editing===j){input.focus();return}
-  if((input.value||pending.length)&&!confirm('Bỏ phần đang nhập để sửa tin này?'))return
+  if((input.value||pending.length)&&!await chatConfirm('Sửa tin nhắn?','Nội dung bạn đang nhập sẽ bị bỏ.','Sửa tin'))return
   editing=j;pending=[...rows[j].files];file=rows[j].file;input.value=rows[j].text
   paint(false);input.focus()
  }
@@ -694,8 +972,8 @@ function messageEditor(i=-1,dm=false){
    ;(modal.querySelector('[data-more="'+k+'"]')||input).focus()
   }
   const actions=[['Sửa',()=>editRow(j)],['Xóa',()=>change(null)]]
-  if(rows[j].files.length)actions.push(['Bỏ đính kèm',()=>{
-   if(!rows[j].text){if(confirm('Tin chỉ chứa tệp. Xóa tin này?'))change(null);return}
+  if(rows[j].files.length)actions.push(['Bỏ đính kèm',async()=>{
+   if(!rows[j].text){if(await chatConfirm('Xóa tin nhắn?','Tin này chỉ có tệp đính kèm. Gỡ tệp sẽ xóa cả tin.','Xóa tin'))change(null);return}
    rows[j]={...rows[j],files:[],file:false};paint(false)
   }])
   if(j)actions.push(['Di chuyển lên',()=>change(j-1)])
@@ -736,13 +1014,12 @@ function messageEditor(i=-1,dm=false){
   reset();paint();input.focus()
  }
  async function attach(picker){
-  const batch=Array.from(picker.files),doc=picker.id==='documentFile'
+  const doc=picker.id==='documentFile'
+  const batch=doc?Array.from(picker.files):Array.from(picker.files,f=>/\.mp4$/i.test(f.name)&&(!f.type||f.type==='application/octet-stream')
+   ?new File([f],f.name,{type:'video/mp4',lastModified:f.lastModified}):f)
   picker.value=''
   if(!batch.length||busy)return
   if(pending.length&&(doc||file)){error.textContent='Chỉ một tệp mỗi tin. Không thể kết hợp với ảnh hoặc video.';return}
-  if(doc&&postTypes.includes(batch[0].type)){
-   error.textContent='Hãy chọn ảnh hoặc video qua mục Ảnh để kiểm tra định dạng và dung lượng.';return
-  }
   const next=pending.concat(batch)
   let issue=attachmentIssue(next,doc)
   busy=true;$('chat').inert=true
@@ -753,36 +1030,32 @@ function messageEditor(i=-1,dm=false){
    file=doc;pending=next;paint()
   }finally{if(picker.isConnected){busy=false;$('chat').inert=false;count();input.focus()}}
  }
- $('plus').onclick=()=>sheet('Đính kèm',[['Ảnh',()=>$('photos').click()],['Tệp',()=>$('documentFile').click()],['Camera',()=>$('camera').click()]])
+ $('plus').onclick=()=>sheet('Đính kèm',[['Ảnh và video',()=>$('photos').click()],['Tệp',()=>$('documentFile').click()],['Camera',()=>$('camera').click()]])
  for(const id of ['photos','documentFile','camera'])$(id).onchange=e=>attach(e.target)
  $('chatOptions').onclick=()=>sheet('Hội thoại',[
-  [paused?'Tiếp tục khi chạy thử':'Tạm dừng khi chạy thử',()=>{paused=!paused;error.textContent=paused?'Đã chọn tạm dừng. Bấm Lưu nháp để áp dụng.':'Đã chọn tiếp tục. Bấm Lưu nháp để áp dụng.'}],
+  [paused?'Tiếp tục khi chạy thử':'Tạm dừng khi chạy thử',()=>{paused=!paused;error.textContent=paused?'Đã chọn tạm dừng. Bấm Tiếp rồi hoàn tất để áp dụng.':'Đã chọn tiếp tục. Bấm Tiếp rồi hoàn tất để áp dụng.'}],
   ...(original?[['Xóa hội thoại',()=>removeLetter(i)]]:[])
  ])
- $('smsTab').onclick=()=>mode(false);$('dmTab').onclick=()=>mode(true)
- dest.oninput=identity;input.oninput=count
+ input.oninput=count
  $('cancelEdit').onclick=()=>{reset();paint(false);input.focus()}
  $('sendDraft').onclick=append
  $('saveChat').onclick=()=>{
-  const address=dm?'@'+dest.value.trim().replace(/^@/,''):dest.value.replace(/[ ()-]/g,'')
-  if(!(dm?/^@[a-zA-Z0-9_]{1,15}$/:/^\+?[0-9]{7,15}$/).test(address)){
-   error.textContent=dm?'Kiểm tra tên tài khoản X.':'Kiểm tra số điện thoại.';dest.focus();return
+  if(addresses.length>maxRecipients){
+   error.textContent='Hãy giữ lại tối đa 2 người nhận trước khi lưu.';return
   }
+  const address=addresses.join(', ')
   append()
   if(!rows.length){error.textContent='Hãy thêm ít nhất một tin.';return}
-  const item={...packThread(rows),kind:dm?'dm':'sms',address,to:address,subject:(dm?'Tin riêng X':'SMS')+' · '+address,pause:paused}
-  if(i<0)state.letters.unshift(item);else state.letters[i]=item
-  save('Đã lưu hội thoại trên thiết bị')
+  const item={...packThread(rows),kind:dm?'dm':'sms',address,to:address,subject:chatSubject(dm,addresses),pause:paused}
+  verifyDraft(item,i)
  }
- mode(dm)
+ identity();paint();input.focus()
 }
-function edit(i=-1){
+function edit(i=-1,postMode=false){
 if(state.letters[i]?.kind)return messageEditor(i)
-const l=state.letters[i]||{address:'',to:'',body:'',subject:''},x=l.address==='X'
-show('Soạn thư',`<form id=editor>
-<div class=modes role=group aria-label="Chọn kênh">
-<button type=button id=emailMode onclick="switchMode(false)"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="M2 4l10 8 10-8"/></svg>Email</button>
-<button type=button id=xMode onclick="switchMode(true)">𝕏 &nbsp; Bài đăng</button></div>
+const l=state.letters[i]||{address:'',to:'',body:'',subject:''},x=postMode||l.address==='X'
+show(x?'X':'Email',`<form id=editor>
+${x?xModes(true):''}
 <div id=recipient>
 <label>Đến<input id=mail type=email autocomplete=off placeholder="Địa chỉ email" value="${x?'':safe(l.address)}"></label>
 <label>Tên<input id=person maxlength=60 placeholder="Tên người nhận (tùy chọn)" value="${x||l.to===l.address?'':safe(l.to)}"></label>
@@ -796,9 +1069,10 @@ show('Soạn thư',`<form id=editor>
 <small id=hint aria-live=polite></small><small role=alert class=danger id=mediaError></small>
 <label class=hold><input id=pause type=checkbox ${l.pause?'checked':''}> Tạm dừng khi chạy thử</label>
 <small>Chỉ lưu trên thiết bị, chưa mã hóa. Không gửi hoặc đăng thật.</small>
-<div class=actions><button class=dark id=storeDraft>Lưu thư</button>${i<0?'':'<button type=button class=danger onclick="removeLetter('+i+')">Xóa</button>'}</div></form>`)
+<div class=actions><button class=dark id=storeDraft>Tiếp</button>${i<0?'':'<button type=button class=danger onclick="removeLetter('+i+')">Xóa</button>'}</div></form>`)
 files=[...(l.files||[])]
-switchMode(x,true)
+if(x)wireX(true,()=>files.length||$('body').value)
+configureEditor(x)
 $('editor').onsubmit=e=>{
  e.preventDefault()
  const val=id=>$(id).value.trim(),post=$('recipient').hidden
@@ -807,37 +1081,17 @@ $('editor').onsubmit=e=>{
  const text=val('body'),short=Array.from(text.replace(/\s+/g,' '))
  const issue=fileProblem(files,post);if(issue){$('mediaError').textContent=issue;return}
  const obj={files,subject:post?short.slice(0,42).join('')+(short.length>42?'…':'')||('Bài đăng · '+files.length+' tệp'):val('subject'),body:text,to:post?'Mọi người':val('person')||val('mail'),address:post?'X':val('mail'),pause:$('pause').checked}
- if(i<0)state.letters.unshift(obj);else state.letters[i]=obj
- save(post?'Đã lưu bài đăng trên thiết bị':'Đã lưu thư trên thiết bị')
+ verifyDraft(obj,i)
 }
 }
-async function switchMode(post,initial=false){
- if(!initial&&post&&!$('recipient').hidden){
-  const form=$('editor')
-  form.inert=true
-  try{
-   for(const f of files)if(f.type==='video/mp4'){
-    const err=await videoCheck(f)
-    if(!modal.open||!form.isConnected)return
-    if(err){$('mediaError').textContent=err;return}
-   }
-  }finally{form.inert=false}
- }
- if(!initial){
-  const problem=fileProblem(files,post)
-  if(problem){$('mediaError').textContent=problem+' Gỡ bớt tệp trước khi đổi kênh.';return}
- }
+function configureEditor(post){
  $('editor').classList.toggle('post',post)
- modal.querySelector('h2').textContent=post?'Soạn bài đăng':'Soạn thư'
  $('body').required=!post||!files.length
  $('recipient').hidden=post
  for(let id of ['mail','person','subject'])$(id).disabled=post
  $('mail').required=$('subject').required=!post
- $('emailMode').setAttribute('aria-pressed',!post)
- $('xMode').setAttribute('aria-pressed',post)
  $('body').placeholder=post?'Bạn muốn chia sẻ điều gì?':'Soạn nội dung thư…'
  $('body').setAttribute('aria-label',post?'Nội dung bài đăng':'Nội dung thư')
- $('storeDraft').textContent=post?'Lưu bài đăng':'Lưu thư'
  refreshFiles();updateCount()
 }
 function postLength(){return Array.from($('body').value.normalize('NFC')).length}
@@ -847,18 +1101,18 @@ function updateCount(){
  $('chars').classList.toggle('danger',over)
  $('storeDraft').disabled=over
 }
-function removeLetter(i){if(confirm('Xóa nội dung này khỏi trình duyệt?')){state.letters.splice(i,1);save('Đã xóa thư')}}
-function guide(){show('Cách dùng','<p>1. Từ Trang chủ, chọn Gửi tin để soạn SMS hoặc tin riêng X. Bấm Gửi để thêm bong bóng nháp. Dấu + mở Ảnh, Tệp, Camera. Nhấn giữ hoặc bấm ••• để sửa, xóa hoặc di chuyển tin. Viết thư thử hoặc sửa một thư mẫu.</p><p>2. Chọn lịch rồi bấm “Tôi vẫn ổn” để bắt đầu đếm ngày trên thiết bị này.</p><p>3. Bấm “Chạy thử” để đi nhanh qua các tình huống giả định. Mọi xác minh đều do bạn đóng vai.</p><div class=box>Trễ lịch không chứng minh người dùng đã qua đời. Không có thư hay cảnh báo thật nào được gửi. Xóa dữ liệu trình duyệt sẽ làm mất thư.</div>')}
+async function removeLetter(i){if(await chatConfirm('Xóa lời nhắn?','Nội dung này sẽ bị xóa khỏi trình duyệt.','Xóa')){state.letters.splice(i,1);save('Đã xóa thư')}}
+function guide(){show('Cách dùng','<p>1. Từ Trang chủ, chọn SMS, Email hoặc X. Bấm Gửi để thêm bong bóng nháp. Dấu + mở Ảnh, Tệp, Camera. Nhấn giữ hoặc bấm ••• để sửa, xóa hoặc di chuyển tin. Viết thư thử hoặc sửa một thư mẫu.</p><p>2. Chọn lịch rồi bấm “Tôi vẫn ổn” để bắt đầu đếm ngày trên thiết bị này.</p><p>3. Bấm “Chạy thử” cạnh bản nháp rồi chọn Tiếp để đi nhanh qua các tình huống giả định. Mọi xác minh đều do bạn đóng vai.</p><div class=box>Trễ lịch không chứng minh người dùng đã qua đời. Không có thư hay cảnh báo thật nào được gửi. Xóa dữ liệu trình duyệt sẽ làm mất thư.</div>')}
 function simulate(step=0,i=0){
 if(state.pauseAll)return show('Chạy thử đang tạm dừng','<p>Mọi lời nhắn đã được tạm dừng. Vào Tài khoản → Tạm dừng tất cả để tiếp tục.</p>')
-let list=state.letters.filter(l=>!l.pause),l=list[i],d=state.days
-if(!l)return show('Chạy thử','<p>Hãy tạo thư hoặc bỏ tạm dừng ít nhất một thư.</p>')
+let l=state.letters[i],d=state.days
+if(!l||l.pause)return show('Chạy thử','<p>Bản nháp này đang tạm dừng. Mở bản nháp và bỏ tạm dừng để chạy thử.</p>')
 const x=l.address==='X',blocked=x&&d+7>28
-let stages=[['Chọn thư để thử','Bạn sẽ đóng vai người gửi và hai người xác minh. Mô phỏng bắt đầu ở ngày 0, độc lập với lịch thật.','Bỏ lỡ lịch xác nhận'],['Ngày '+d+' · Trễ lịch','Giả lập nhắc lại và liên hệ người thân. Thư vẫn được giữ kín.','Giả lập người thứ nhất xác minh'],['Đã xác minh 1/2','Chỉ một người xác minh. Thư vẫn bị giữ lại.','Giả lập người thứ hai xác minh'],['Chờ thêm 7 ngày','Giả sử hai người đã xác minh cùng ngày. Trong thời gian chờ, bạn có thể hủy.', 'Tua nhanh 7 ngày'],['Ngày '+(d+7)+(blocked?' · Dừng đăng X':' · Xem trước'),blocked?'Đã vượt giới hạn thử nghiệm 28 ngày của app. Không đăng và không tự đổi kênh.':l.kind?'Gửi đến '+safe(l.address)+(step===4?bubbles(unpackThread(l)):''):(x?'Bản xem trước trên X':'Thư thử đến '+safe(l.address))+'<div class=box>'+safe(l.body)+'</div><div class=gallery>'+(step===4&&!blocked?gallery(l.files||[]):'')+'</div>','Kết thúc']]
+let stages=[[channelOf(l)+' · Ngày 0','Bạn sẽ đóng vai người gửi và hai người xác minh. Mô phỏng bắt đầu ở ngày 0, độc lập với lịch thật.','Bỏ lỡ lịch xác nhận'],['Ngày '+d+' · Trễ lịch','Giả lập nhắc lại và liên hệ người thân. Thư vẫn được giữ kín.','Giả lập người thứ nhất xác minh'],['Đã xác minh 1/2','Chỉ một người xác minh. Thư vẫn bị giữ lại.','Giả lập người thứ hai xác minh'],['Chờ thêm 7 ngày','Giả sử hai người đã xác minh cùng ngày. Trong thời gian chờ, bạn có thể hủy.', 'Tua nhanh 7 ngày'],['Ngày '+(d+7)+(blocked?' · Dừng đăng X':' · Xem trước'),blocked?'Đã vượt giới hạn thử nghiệm 28 ngày của app. Không đăng và không tự đổi kênh.':l.kind?'Gửi đến '+safe(l.address)+(step===4?bubbles(unpackThread(l)):''):(x?'Bản xem trước trên X':'Thư thử đến '+safe(l.address))+'<div class=box>'+safe(l.body)+'</div><div class=gallery>'+(step===4&&!blocked?gallery(l.files||[]):'')+'</div>','Kết thúc']]
 if([1,2].includes(step)&&state.contacts?.[step-1])stages[step][2]='Đóng vai '+safe(state.contacts[step-1])+' xác minh'
 const [title,msg,next]=stages[step]
-show(title,`<p class=muted>Mô phỏng · Không gửi thật · Bạn đóng vai cả hai người xác minh</p>${(state.contacts||[]).length<2?'<p role=status>Chưa có đủ hai biệt danh mẫu; bạn vẫn có thể thử cả hai vai.</p>':''}${step?'<b>'+safe(l.subject)+'</b>':'<select aria-label="Chọn thư" id=choice>'+list.map((a,j)=>'<option value='+j+'>'+safe(a.subject)+'</option>').join('')+'</select>'}<div>${msg}</div><div class=actions><button class=dark id=next>${next}</button>${step>0&&step<4?'<button onclick="show(\'Đã hủy mô phỏng\',\'<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>\')">Tôi vẫn ổn · Hủy</button>':''}</div>`)
-$('next').onclick=()=>step===4?finishTest(l,blocked):simulate(step+1,step?i:+$('choice').value)
+show(title,`<p class=muted>Mô phỏng · Không gửi thật · Bạn đóng vai cả hai người xác minh</p>${(state.contacts||[]).length<2?'<p role=status>Chưa có đủ hai biệt danh mẫu; bạn vẫn có thể thử cả hai vai.</p>':''}<b>${safe(l.subject)}</b><p>${l.verifier?'Người xác nhận thay · '+safe(l.verifier.identifier)+' (OTP mô phỏng)':'Chưa có người xác nhận thay.'}</p><div>${msg}</div><div class=actions><button class=dark id=next>${next}</button>${step>0&&step<4?'<button onclick="show(\'Đã hủy mô phỏng\',\'<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>\')">Tôi vẫn ổn · Hủy</button>':''}</div>`)
+$('next').onclick=()=>step===4?finishTest(l,blocked):simulate(step+1,i)
 }
 function cancelDemo(){show('Đã hủy mô phỏng','<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>')}
 let page=0,filter=0
@@ -893,11 +1147,11 @@ paths.exchange='M3 7H21L16 2M21 17H3L8 22'
 const shortcuts=[
  ['Email','mail',()=>edit()],
  ['SMS','chat',()=>messageEditor()],
- ['Bài đăng X','pen',()=>{edit();switchMode(true)}],
+ ['Bài đăng X','pen',()=>edit(-1,true)],
  ['Tin riêng X','x',()=>messageEditor(-1,true)],
  ['Người thân','people',()=>move(2)],
  ['Hộp thư','inbox',()=>move(1)],
- ['Chạy thử','play',()=>simulate()],
+ ['Danh sách đã soạn','inbox',()=>move(1)],
  ['Lịch nhắc','time',()=>settings()],
  ['Thông báo','bell',()=>alerts()]
 ]
@@ -954,15 +1208,15 @@ const features=[
  ['people','Người thân','Chọn người xác minh trong bản thử','Bạn muốn xem chuyện gì xảy ra nếu mình bỏ lỡ lịch và chỉ một trong hai người thân xác nhận.',[
  'Nhấn Thêm và nhập một biệt danh mẫu, chẳng hạn “Chị Hai”.',
  'Lưu rồi thêm người thứ hai với biệt danh khác.',
- 'Chọn Chạy thử xác minh. Bạn sẽ lần lượt đóng vai từng người để xem kết quả.'],'Ứng dụng không gửi lời mời hay liên hệ với ai.',()=>move(2)],
+ 'Chọn Chạy thử cạnh bản nháp rồi bấm Tiếp. Bạn sẽ lần lượt đóng vai từng người để xem kết quả.'],'Ứng dụng không gửi lời mời hay liên hệ với ai.',()=>move(2)],
  ['pen','Nội dung tạm dừng','Giữ bản nháp ngoài lần chạy thử','Bạn đang viết dở một lời nhắn và chưa muốn đưa nó vào mô phỏng.',[
  'Mở thư trong Hộp thư hoặc soạn một lời nhắn mới.',
  'Đánh dấu “Tạm dừng khi chạy thử” rồi lưu lại.',
  'Để dùng lại, mở mục Tạm dừng, chọn lời nhắn, bỏ dấu tích rồi lưu.'],'Nút bên dưới mở danh sách tạm dừng. Nếu danh sách trống, chọn Tất cả để tìm thư.',()=>{move(1);filter=4;drawLetters()}],
  ['play','Chạy thử','Xem điều gì xảy ra khi bạn trễ lịch','Bạn muốn biết liệu bỏ lỡ một lần xác nhận có khiến thư được chuyển ngay không.',[
- 'Chọn một thư mẫu hoặc lời nhắn đã lưu và chưa tạm dừng.',
+ 'Bấm Chạy thử cạnh bản nháp chưa tạm dừng rồi chọn Tiếp.',
  'Bấm “Bỏ lỡ lịch xác nhận”. Đọc trạng thái của thư sau mỗi lượt xác minh.',
- 'Đi đến cuối mô phỏng rồi mở Giao dịch để xem kết quả.'],'Bạn không cần đợi nhiều ngày. Chạy thử không thay đổi lịch cá nhân và không gửi thư thật.',()=>simulate()],
+ 'Đi đến cuối mô phỏng rồi mở Thông báo để xem kết quả.'],'Bạn không cần đợi nhiều ngày. Chạy thử không thay đổi lịch cá nhân và không gửi thư thật.',()=>move(1)],
  ['pen','Menu Soạn','Đặt thao tác hay dùng vào giữa vòng tròn','Bạn thường viết SMS và muốn mở trình soạn tin ngay ở giữa menu.',[
  'Mở menu Soạn rồi chọn Sắp xếp tính năng.',
  'Dùng mũi tên đưa SMS lên đầu. Bạn cũng có thể thay, thêm hoặc gỡ lối tắt.',
@@ -971,22 +1225,22 @@ const features=[
  'Chọn 7 ngày trong Lịch xác nhận và lưu lại.',
  'Về Trang chủ và nhấn “Tôi vẫn ổn” nếu bạn chưa xác nhận.',
  'Xem ngày hẹn tiếp theo trên Trang chủ. Bạn có thể đổi lịch khi cần.'],'Bản thử chỉ hiển thị lời nhắc khi bạn mở ứng dụng.',()=>settings()],
- ['mail','Viết thư','Soạn email kèm tệp','Bạn muốn viết một lá thư dài và đính kèm ảnh kỷ niệm.',[
+ ['mail','Email','Soạn email kèm tệp','Bạn muốn viết một lá thư dài và đính kèm ảnh kỷ niệm.',[
  'Nhập địa chỉ mẫu như me@example.com và đặt chủ đề dễ nhớ.',
  'Viết nội dung, chọn tệp đính kèm nếu cần rồi kiểm tra lại tên tệp.',
- 'Nhấn Lưu thư. Mở Hộp thư để đọc lại hoặc sửa.'],'Chỉ dùng dữ liệu mẫu vì thư và tệp trên thiết bị chưa được mã hóa.',shortcuts[0][2]],
+ 'Nhấn Tiếp rồi xác minh hoặc bỏ qua. Mở Hộp thư để đọc lại hoặc sửa.'],'Chỉ dùng dữ liệu mẫu vì thư và tệp trên thiết bị chưa được mã hóa.',shortcuts[0][2]],
  ['chat','SMS','Viết tin ngắn cho số điện thoại','Bạn muốn để lại một lời nhắn ngắn chỉ gồm chữ, chẳng hạn một lời cảm ơn.',[
  'Nhập số điện thoại mẫu ở mục SMS điện thoại.',
  'Viết tin nhắn và theo dõi bộ đếm. Dấu tiếng Việt có thể làm giảm số ký tự vừa một SMS.',
- 'Bấm Gửi để thêm từng tin, kiểm tra số rồi bấm Lưu nháp.'],'Bản thử không dùng SIM và không tính phí SMS.',shortcuts[1][2]],
+ 'Bấm Gửi để thêm từng tin, kiểm tra số rồi bấm Tiếp.'],'Bản thử không dùng SIM và không tính phí SMS.',shortcuts[1][2]],
  ['x','Bài đăng X','Soạn lời nhắn công khai','Bạn muốn viết một lời cảm ơn chung cho bạn bè thay vì gửi riêng từng người.',[
  'Viết nội dung và theo dõi bộ đếm ký tự.',
  'Thêm ảnh hoặc video nếu cần. Kiểm tra phần xem trước và gỡ tệp chọn nhầm.',
- 'Chọn Lưu bài đăng rồi tìm lại ở bộ lọc Bài X trong Hộp thư.'],'Bài đăng chỉ được lưu trên thiết bị. Không đưa thông tin riêng tư vào bài viết công khai.',shortcuts[2][2]],
+ 'Chọn Tiếp rồi xác minh hoặc bỏ qua rồi tìm lại ở bộ lọc Bài X trong Hộp thư.'],'Bài đăng chỉ được lưu trên thiết bị. Không đưa thông tin riêng tư vào bài viết công khai.',shortcuts[2][2]],
  ['x','Tin riêng X','Soạn hội thoại nháp','Bạn muốn gửi riêng cho một người và chia câu chuyện dài thành từng đoạn dễ đọc.',[
  'Nhập tên người nhận mẫu bắt đầu bằng @.',
  'Chọn + để thêm ảnh, tệp hoặc dùng Camera. Bấm Gửi (↑) để thêm một tin nháp.',
- 'Chạm để sửa, nhấn giữ hoặc bấm ••• để xóa hay di chuyển tin rồi bấm Lưu nháp.'],'Xem bộ đếm của từng đoạn để biết tin nào cần rút ngắn.',shortcuts[3][2]]
+ 'Chạm để sửa, nhấn giữ hoặc bấm ••• để xóa hay di chuyển tin rồi bấm Tiếp.'],'Xem bộ đếm của từng đoạn để biết tin nào cần rút ngắn.',shortcuts[3][2]]
 ]
 function readFeature(i){
  listY=scrollY
@@ -1019,7 +1273,7 @@ function navContent(contacts){
  const actions=[
  ['people','Người thân',contacts.length+' liên hệ mẫu','move(2)'],
  ['time','Lịch xác nhận','Mỗi '+state.days+' ngày','settings()'],
- ['play','Chạy thử','Mô phỏng quá trình chuyển thư','simulate()'],
+ ['play','Đã soạn','Chọn bản nháp để chạy thử','move(1)'],
 ['inbox','Dữ liệu trên thiết bị','Xuất, nhập hoặc xóa toàn bộ','deviceData()'],
  ['compass','Hướng dẫn','Cách soạn và chạy thử','guide()'],
  ['me','Hồ sơ',state.name||'Đặt tên hiển thị','profile()'],
@@ -1028,7 +1282,7 @@ function navContent(contacts){
  ]
  actions.push(['time','Tạm dừng tất cả',state.pauseAll?'Đang tạm dừng':'Chạy thử đang bật','pauseAll()'])
  if(page===6){
- $('other').innerHTML='<h2 class=section>Giao dịch</h2><p class=muted>Lịch sử 50 lần chạy thử gần nhất trên thiết bị. Không gửi thật hoặc thu phí.</p><div class=group>'+(state.runs?.map(r=>'<p><b>'+safe(r.channel)+' · '+(r.blocked?'Đã chặn':'Đã mô phỏng')+'</b><br><small>'+date(r.time)+'</small></p>').join('')||'<p>Chưa có lần chạy thử nào hoàn tất.</p>')+'</div><button class=dark onclick="simulate()">Chạy thử</button>'
+ $('other').innerHTML='<h2 class=section>Thông báo</h2>'+item('time',!state.last?'Bắt đầu lịch xác nhận':Date.now()>=state.last+state.days*day?'Đến hạn xác nhận':'Lần xác nhận tiếp theo',state.last?date(state.last+state.days*day):'Chọn Tôi vẫn ổn trên Trang chủ','move(0)')+'<p class=muted>Lịch sử 50 lần chạy thử gần nhất trên thiết bị. Không gửi thật hoặc thu phí.</p><div class=group>'+(state.runs?.map(r=>'<p><b>'+safe(r.channel)+' · '+(r.blocked?'Đã chặn':'Đã mô phỏng')+'</b><br><small>'+date(r.time)+'</small></p>').join('')||'<p>Chưa có lần chạy thử nào hoàn tất.</p>')+'</div>'
  return
  }
  actions.push(['tune','Cài đặt','Giao diện, lịch và dữ liệu','move(5)'],['inbox','Hộp thư','Tất cả thư và tin nhắn','move(1)'],['pen','Menu Soạn','Sắp xếp tính năng','order=[...(state.shortcuts||[0,1,2,3])];arrange()'])
@@ -1047,31 +1301,29 @@ function move(n){
 function dashboard(){
  document.body.classList.toggle('night',!!state.night)
  $('lens').innerHTML=sym('lens')
- $('bell').innerHTML=sym('bell')
- $('bell').classList.toggle('due',!!state.last&&Date.now()>=state.last+state.days*day)
  $('moonToggle').innerHTML=sym(state.night?'sun':'moon')
- $('dock').innerHTML=['Trang chủ','Khám phá','Soạn','Giao dịch','Tài khoản'].map((t,i)=>{
+ $('dock').innerHTML=['Trang chủ','Khám phá','Soạn','Thông báo','Tài khoản'].map((t,i)=>{
  const n=[0,4,-1,6,3][i]
- return i===2?`<button id=make onclick="composeNew()"><i>${sym('pen')}</i>Soạn</button>`:`<button aria-pressed="${page===n}" onclick="move(${n})">${sym(['home','compass','','exchange','me'][i])}${t}</button>`
+ return i===2?`<button id=make onclick="composeNew()"><i>${sym('pen')}</i>Soạn</button>`:`<button aria-pressed="${page===n}" onclick="move(${n})">${sym(['home','compass','','bell','me'][i])}${t}</button>`
  }).join('')
  const quick=$('quick')
  if(!quick.childElementCount){
-  for(const [label,icon,run] of [['Viết thư','mail',edit],['Gửi tin','chat',messageEditor],['Lịch nhắc','time',settings],['Chạy thử','play',simulate]]){
+  for(const [label,icon,run] of [['SMS','chat',messageEditor],['Email','mail',edit],['X','x',()=>messageEditor(-1,true)],['Xem thêm','more',null]]){
    const button=document.createElement('button')
    button.type='button'
-   button.innerHTML='<i aria-hidden="true">'+sym(icon)+'</i>'
+   button.innerHTML='<i aria-hidden="true">'+(icon==='x'?'𝕏':icon==='more'?'•••':sym(icon))+'</i>'
    button.append(label)
-   button.addEventListener('click',()=>run())
+   if(run)button.addEventListener('click',()=>run());else button.disabled=true
    quick.append(button)
   }
  }
  $('dashboard').hidden=page!==0;$('library').hidden=page>1;$('other').hidden=page<2
  $('searchArea').hidden=page!==1;$('all').hidden=page!==0
  $('period').textContent='Xác nhận mỗi '+state.days+' ngày'
- $('title').textContent=page?'Hộp thư':'Lời nhắn gần đây'
+ $('title').textContent='Danh sách đã soạn'
  drawLetters()
  const contacts=state.contacts||[]
- if(page===2)$('other').innerHTML=`<div class="row section"><h2>Người thân</h2><button class=dark onclick="contact()">＋ Thêm</button></div><p>Danh sách thử để mô phỏng hai người xác minh. Chỉ dùng biệt danh mẫu. Không gửi lời mời.</p><div class=group>${contacts.map((c,i)=>item('people',c,'Người xác minh mẫu','contact('+i+')')).join('')||'<p>Chưa có ai trong danh sách.</p>'}</div><button class=dark onclick="simulate()">Chạy thử xác minh</button>`
+ if(page===2)$('other').innerHTML=`<div class="row section"><h2>Người thân</h2><button class=dark onclick="contact()">＋ Thêm</button></div><p>Danh sách thử để mô phỏng hai người xác minh. Chỉ dùng biệt danh mẫu. Không gửi lời mời.</p><div class=group>${contacts.map((c,i)=>item('people',c,'Người xác minh mẫu','contact('+i+')')).join('')||'<p>Chưa có ai trong danh sách.</p>'}</div>`
  navContent(contacts)
 }
 function item(k,title,sub,action,tag=''){
@@ -1087,7 +1339,7 @@ function drawLetters(){
  shown++
  const channel=l.kind==='dm'?'Tin riêng X':l.kind==='sms'?'SMS':type===3?'Bài đăng X':'Email'
  const sub=channel+' · '+(l.kind?l.body.replaceAll('\n',' '):l.to)+(l.files?.filter(Boolean).length?' · '+l.files.filter(Boolean).length+' tệp':'')
- return item(type===3||l.kind==='dm'?'x':l.kind?'chat':'mail',l.subject,sub,'edit('+i+')',l.pause?'Tạm dừng':l.sample?'Mẫu':'Đã lưu')
+ return '<div class=draftRow>'+item(type===3||l.kind==='dm'?'x':l.kind?'chat':'mail',l.subject,sub,'edit('+i+')',l.pause?'Tạm dừng':l.sample?'Mẫu':'')+'<button class=runDraft onclick="runNotice('+i+')" aria-label="Chạy thử '+safe(l.subject)+'">Chạy thử</button></div>'
  }).join('')||'<p>Không có nội dung phù hợp.</p>'
 }
 function privacy(){show('Dữ liệu trên thiết bị','<p>Thư, tệp và thông tin cá nhân được lưu trong trình duyệt này. Ai dùng cùng hồ sơ trình duyệt cũng có thể đọc. Xóa dữ liệu trang web sẽ làm mất bản nháp.</p><p>Chưa có đăng nhập, đồng bộ hoặc dịch vụ trả phí.</p>')}
