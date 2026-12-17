@@ -10,8 +10,10 @@ Hội thoại X và SMS đã dùng bong bóng nháp. Nút **Gửi** thêm tin c�
 
 Đã tách SMS, Email, Tin riêng X và Đăng tin X. Lựa chọn quốc gia được lưu cục bộ. OTP chỉ minh họa quy trình xác nhận thay. Kiểm thử tiếp trên máy thật với bàn phím số và trình đọc màn hình.
 
+Bản mẫu đăng ký, đăng nhập và bảng quản lý chỉ chạy trên thiết bị. Tài khoản chia sẻ cùng kho dữ liệu khách. Chưa hỗ trợ cách ly dữ liệu, xác thực trên máy chủ hoặc lấy lại mật khẩu.
+
 1. **Kiểm tra trải nghiệm.** Cho người dùng thử bằng dữ liệu giả. Kiểm tra họ có hiểu lúc nào thư bị giữ lại và cách dừng quy trình hay không.
-2. **Bảo vệ dữ liệu.** Thiết kế đăng nhập, mã hóa, quản lý khóa và khôi phục dữ liệu. Kiểm chứng ai đọc được nội dung ở từng giai đoạn trước khi đưa ra cam kết riêng tư.
+2. **Bảo vệ dữ liệu.** Thiết kế xác thực trên máy chủ, mã hóa, quản lý khóa và khôi phục dữ liệu. Kiểm chứng ai đọc được nội dung ở từng giai đoạn trước khi đưa ra cam kết riêng tư.
 3. **Thử lịch trên máy chủ.** Mô phỏng nhắc lại, hai người xác minh độc lập và thời gian chờ. Kiểm tra hủy gửi khi người dùng quay lại, mất mạng và tránh gửi trùng.
 4. **Đánh giá từng kênh.** Xác minh quyền gửi, sự đồng ý của người nhận, giới hạn tệp và chi phí của email, SMS và X. Làm rõ với X việc ủy quyền khi chủ tài khoản qua đời. Chưa bật gửi thật hoặc dùng API trả phí khi chưa được phê duyệt.
 

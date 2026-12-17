@@ -281,6 +281,20 @@ body:has(#wheel[open]){overflow:hidden}
 #chat :focus-visible,.chatSheet :focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 @media(max-width:560px){#modal:has(#chat){height:100dvh;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;padding:10px}}
 @media(max-height:530px){#modal:has(#chat)>.row h2,#identity{display:none}#modal:has(#chat)>.row{position:absolute;right:10px;top:12px}#chat .modes{margin-right:50px}#chat{gap:3px}}
+#authForm button{width:100%;margin:8px 0;min-height:44px}
+#authForm input{font-size:16px}
+.passwordBox{display:flex;align-items:center;gap:6px}
+#authForm #reveal{width:72px}
+#authForm [role=alert]:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{background:var(--panel);border-radius:16px;padding:12px 14px}
+.stats dt{color:var(--dim);font-size:13px}
+.stats dd{margin:2px 0 0;font-size:22px;font-weight:700}
+#sessionName,#other .managed small{overflow-wrap:anywhere}
+#other .managed small{white-space:nowrap}
+.managed .entry i{display:none}
+.managed .danger{padding:6px;border:none}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <div id="boot" class="box" role="alert">Nếu các nút không phản hồi, hãy mở đường dẫn web bằng Chrome hoặc Safari và bật JavaScript. Trình xem tệp có thể chỉ hiển thị giao diện.</div><header><div class=brand><svg viewBox="0 0 36 32" fill="none"><path d="M18 16C12 3 2 6 2 16S12 29 18 16 34 3 34 16 24 29 18 16" stroke="#406bff" stroke-width="4.6"/></svg>If I Go Quiet</div>
 <label id=finder><span id=lens></span><input id=search type=search placeholder="Tìm thư, tin nhắn…" oninput="searchAll()" onkeydown="if(event.key==='Enter'){searchAll();this.blur()}" aria-label="Tìm kiếm"></label><div class=tools><div id=countryPicker><button id=country aria-haspopup=menu aria-expanded=false aria-controls=countries></button><div hidden id=countries role=menu aria-label="Quốc gia"></div></div><button id=moonToggle onclick="toggleNight()" aria-label="Đổi sáng tối"></button></div></header>
@@ -361,7 +375,7 @@ dashboard()
 let timer
 let db,files=[],urls=[]
 function clearURLs(){urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
-modal.addEventListener('close',()=>{if(!modal.open){clearURLs();files=[]}})
+modal.addEventListener('close',()=>{if(!modal.open){clearURLs();files=[];if($('password'))$('password').value=''}})
 const postTypes=['image/jpeg','image/png','image/webp','image/gif','video/mp4']
 const MB=1000000
 const bytes=items=>items.reduce((sum,f)=>sum+f.size,0)
@@ -581,8 +595,11 @@ async function importBackup(){
 }
 function strDate(s){return typeof s==='string'&&Number.isFinite(Date.parse(s))}
 async function deleteAllData(){
- if(!confirm('XÓA VĨNH VIỄN trên trình duyệt này: mọi lời nhắn, tệp đính kèm, người thân, lịch xác nhận, lịch sử chạy thử và hồ sơ. Không thể hoàn tác. Bạn chắc chắn muốn xóa?'))return
- try{await persistReplacement(emptyState());state=emptyState();modal.close();render();alert('Đã xóa toàn bộ dữ liệu trên trình duyệt này.')}catch(e){$('dataError').textContent='Không xóa được: '+e.message}
+ if(!confirm('XÓA VĨNH VIỄN trên trình duyệt này: mọi lời nhắn, tệp đính kèm, người thân, lịch xác nhận, lịch sử chạy thử, hồ sơ, quốc gia, mọi tài khoản thử và phiên đăng nhập. Không thể hoàn tác. Bạn chắc chắn muốn xóa?'))return
+ try{await persistReplacement(emptyState());state=emptyState()
+ for(const k of [accountsKey,sessionKey,'quiet-country'])localStorage.removeItem(k)
+ resetCountry()
+ modal.close();move(0);alert('Đã xóa toàn bộ dữ liệu trên trình duyệt này.')}catch(e){$('dataError').textContent='Không xóa được: '+e.message}
 }
 const delimiter=/^[ \t]*\/\/[ \t]*$/m, dmLimit=10000
 const gsmBasic=new Set(Array.from("@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà"))
@@ -732,8 +749,9 @@ function setupCountry(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();trigger.focus()}})
  document.addEventListener('click',e=>{if(!e.target.closest('#countryPicker'))close()})
  paint()
+ return ()=>{code="VN";close();paint()}
 }
-setupCountry()
+const resetCountry=setupCountry()
 function xModes(post){
  return '<div class=modes><button type=button aria-pressed="'+!post+'" data-private>Tin riêng</button><button type=button aria-pressed="'+post+'" data-post>Đăng tin</button></div>'
 }
@@ -1267,7 +1285,108 @@ function discover(){
  cta.onclick=()=>run()
 }
 
+const accountsKey='quiet-accounts-v1',sessionKey='quiet-session-v1'
+function readAccounts(){
+ const data=JSON.parse(localStorage.getItem(accountsKey)||'[]')
+ if(!Array.isArray(data)||data.some(a=>!plain(a)||typeof a.id!=='string'||!/^[a-f0-9]{32}$/.test(a.salt)||!/^[a-f0-9]{64}$/.test(a.hash)))throw Error()
+ return data
+}
+function session(){
+ try{
+  const id=localStorage.getItem(sessionKey)
+  return id&&readAccounts().some(a=>a.id===id)?id:null
+ }catch{return null}
+}
+function logout(){
+ localStorage.removeItem(sessionKey)
+ move(3)
+}
+window.addEventListener('storage',e=>{
+ if([null,accountsKey,sessionKey].includes(e.key)&&[3,5,7].includes(page))render()
+})
+function accountId(value){
+ const id=value.trim().toLowerCase()
+ return /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(id)?id:chatAddress(id,false)
+}
+const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')
+async function passwordHash(salt,password){
+ const bytes=new TextEncoder().encode(salt+':'+password)
+ return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
+}
+function auth(mode='login',prefill=''){
+ const register=mode==='register',forgot=mode==='forgot'
+ const title=forgot?'Quên mật khẩu':register?'Đăng ký':'Đăng nhập'
+ show(title,`<form id=authForm>
+ <p class=muted>Bản thử trên thiết bị. Chỉ dùng thông tin giả. Tài khoản dùng chung bản nháp với khách và không bảo vệ dữ liệu thật.</p>
+ <label>Email hoặc số điện thoại<input id=accountId type=text required maxlength=100 autocomplete=off autocapitalize=none value="${safe(prefill)}" placeholder="minh@example.com"></label>
+ ${forgot?'':`<label for=password>Mật khẩu</label><div class=passwordBox><input type=password id=password autocomplete=off required maxlength=128 placeholder="Ít nhất 8 ký tự"><button id=reveal type=button aria-label="Hiện mật khẩu" aria-pressed=false>Hiện</button></div>`}
+ <p class=danger role=alert></p>
+ <button id=authSubmit class=dark>${forgot?'Xem hướng dẫn':title}</button>
+ ${mode==='login'?'<button type=button id=forgot class=plain>Quên mật khẩu?</button>':''}
+ <button id=switchAuth type=button>${mode==='login'?'Đăng ký':'Quay lại đăng nhập'}</button></form>`)
+ const form=$('authForm'),idField=$('accountId'),password=$('password'),submit=$('authSubmit'),error=form.querySelector('[role=alert]')
+ idField.focus()
+ $('switchAuth').onclick=()=>auth(mode==='login'?'register':'login',idField.value)
+ if($('forgot'))$('forgot').onclick=()=>auth('forgot',idField.value)
+ if(password)$('reveal').onclick=e=>{
+  const shown=password.type==='password'
+  password.type=shown?'text':'password'
+  e.currentTarget.textContent=shown?'Ẩn':'Hiện'
+  e.currentTarget.setAttribute('aria-pressed',shown)
+  e.currentTarget.setAttribute('aria-label',shown?'Ẩn mật khẩu':'Hiện mật khẩu')
+ }
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const id=accountId(idField.value)
+  if(!id){error.textContent='Nhập email hoặc số điện thoại hợp lệ.';idField.focus();return}
+  if(forgot){
+   show('Khôi phục mật khẩu','<p>Bản thử không gửi liên kết và không khôi phục mật khẩu. Bạn có thể đăng ký bằng địa chỉ khác trên trình duyệt này. Bản nháp cục bộ vẫn còn.</p><button class=dark onclick="auth()">Quay lại đăng nhập</button>')
+   return
+  }
+  if(password.value.trim().length<8){error.textContent='Mật khẩu cần ít nhất 8 ký tự.';password.focus();return}
+  if(!globalThis.crypto?.subtle){error.textContent='Cần HTTPS hoặc localhost để dùng WebCrypto.';return}
+  submit.disabled=true
+  try{
+   const accounts=readAccounts(),account=accounts.find(a=>a.id===id)
+   if(register&&account){error.textContent='Tài khoản đã tồn tại trên trình duyệt này.';return}
+   const salt=account?.salt||hex(crypto.getRandomValues(new Uint8Array(16)))
+   const hash=await passwordHash(salt,password.value)
+   if(!modal.open||!form.isConnected)return
+   password.value=''
+   if(register){
+    localStorage.setItem(accountsKey,JSON.stringify([...accounts,{id,salt,hash}]))
+    auth('login',id)
+    $('authForm .muted').textContent='Đã đăng ký trên thiết bị. Đăng nhập để mở bảng quản lý thử nghiệm.'
+    $('password').focus()
+   }else{
+    if(!account||hash!==account.hash){error.textContent='Tài khoản hoặc mật khẩu không đúng.';return}
+    localStorage.setItem(sessionKey,id)
+    modal.close();move(7)
+   }
+  }catch{error.textContent='Không đọc hoặc lưu được tài khoản trên thiết bị.'}
+  finally{submit.disabled=false}
+ }
+}
+function accountLinks(){
+ return session()?item('home','Bảng quản lý',session(),'move(7)')+item('arrow','Đăng xuất','Kết thúc phiên trên thiết bị','logout()'):
+ item('me','Đăng nhập','Mở bảng quản lý thử nghiệm','auth()')+item('plus','Đăng ký','Tạo tài khoản trên thiết bị',"auth('register')")
+}
+function management(id){
+ const verified=state.letters.filter(l=>l.verifier?.verified).length
+ const stats=['SMS','Email','Tin riêng X','Bài đăng X'].map(c=>[c,state.letters.filter(l=>channelOf(l)===c).length])
+ stats.push(['Đã xác minh OTP',verified],['Bỏ qua / chưa có',state.letters.length-verified],['Lượt thử đã lưu',state.runs?.length||0],['Tạm dừng tất cả',state.pauseAll?'Bật':'Tắt'])
+ $('other').innerHTML=`<div class="row section"><h2>Bảng quản lý</h2><button id=logout onclick="logout()">Đăng xuất</button></div>
+ <p class=muted id=sessionName>${safe(id)} · Bản thử cục bộ</p>
+ <dl class=stats>${stats.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')}</dl>
+ <div class=group>${item('time','Tạm dừng tất cả',state.pauseAll?'Đang tạm dừng':'Có thể chạy thử','pauseAll()')}${item('inbox','Dữ liệu trên thiết bị','Xuất, nhập hoặc xóa toàn bộ','deviceData()')}${item('tune','Cài đặt','Giao diện và lịch xác nhận','move(5)')}</div>
+ <h2 class=section>Danh sách đã soạn</h2><div class="group managed">${state.letters.map((l,i)=>draftRow(l,i,true)).join('')||'<p>Chưa có bản nháp.</p>'}</div>`
+}
 function navContent(contacts){
+ if(page===7){
+  const id=session()
+  if(id){$('tryFeature').hidden=true;management(id);return}
+  page=3
+ }
  if(page===4){discover();return}
  $('tryFeature').hidden=true
  const actions=[
@@ -1288,7 +1407,7 @@ function navContent(contacts){
  actions.push(['tune','Cài đặt','Giao diện, lịch và dữ liệu','move(5)'],['inbox','Hộp thư','Tất cả thư và tin nhắn','move(1)'],['pen','Menu Soạn','Sắp xếp tính năng','order=[...(state.shortcuts||[0,1,2,3])];arrange()'])
  if(page>=3){
  const ids=page===3?[5,8,9,0,10,3]:[6,8,3,1,9,10,4]
- $('other').innerHTML='<h2 class=section>'+['Tài khoản','Khám phá','Cài đặt'][page-3]+'</h2><div class=group>'+ids.map(i=>item(...actions[i])).join('')+'</div>'
+ $('other').innerHTML='<h2 class=section>'+['Tài khoản','Khám phá','Cài đặt'][page-3]+'</h2><div class=group>'+accountLinks()+ids.map(i=>item(...actions[i])).join('')+'</div>'
  }
 }
 function move(n){
@@ -1304,7 +1423,7 @@ function dashboard(){
  $('moonToggle').innerHTML=sym(state.night?'sun':'moon')
  $('dock').innerHTML=['Trang chủ','Khám phá','Soạn','Thông báo','Tài khoản'].map((t,i)=>{
  const n=[0,4,-1,6,3][i]
- return i===2?`<button id=make onclick="composeNew()"><i>${sym('pen')}</i>Soạn</button>`:`<button aria-pressed="${page===n}" onclick="move(${n})">${sym(['home','compass','','bell','me'][i])}${t}</button>`
+ return i===2?`<button id=make onclick="composeNew()"><i>${sym('pen')}</i>Soạn</button>`:`<button aria-pressed="${page===n||page===7&&n===3}" onclick="move(${n})">${sym(['home','compass','','bell','me'][i])}${t}</button>`
  }).join('')
  const quick=$('quick')
  if(!quick.childElementCount){
@@ -1337,12 +1456,15 @@ function drawLetters(){
  const type=l.kind?2:l.address==='X'?3:1
  if((!page&&shown>=4)||(filter===4?!l.pause:filter&&type!==filter)||![l.subject,l.body,l.to,l.address].join(' ').toLowerCase().includes(q))return ''
  shown++
- const channel=l.kind==='dm'?'Tin riêng X':l.kind==='sms'?'SMS':type===3?'Bài đăng X':'Email'
- const sub=channel+' · '+(l.kind?l.body.replaceAll('\n',' '):l.to)+(l.files?.filter(Boolean).length?' · '+l.files.filter(Boolean).length+' tệp':'')
- return '<div class=draftRow>'+item(type===3||l.kind==='dm'?'x':l.kind?'chat':'mail',l.subject,sub,'edit('+i+')',l.pause?'Tạm dừng':l.sample?'Mẫu':'')+'<button class=runDraft onclick="runNotice('+i+')" aria-label="Chạy thử '+safe(l.subject)+'">Chạy thử</button></div>'
+ return draftRow(l,i)
  }).join('')||'<p>Không có nội dung phù hợp.</p>'
 }
-function privacy(){show('Dữ liệu trên thiết bị','<p>Thư, tệp và thông tin cá nhân được lưu trong trình duyệt này. Ai dùng cùng hồ sơ trình duyệt cũng có thể đọc. Xóa dữ liệu trang web sẽ làm mất bản nháp.</p><p>Chưa có đăng nhập, đồng bộ hoặc dịch vụ trả phí.</p>')}
+function draftRow(l,i,managed=false){
+ const type=l.kind?2:l.address==='X'?3:1
+ const channel=channelOf(l)
+ const sub=channel+' · '+(l.kind?l.body.replaceAll('\n',' '):l.to)+(l.files?.filter(Boolean).length?' · '+l.files.filter(Boolean).length+' tệp':'')
+ return '<div class=draftRow>'+item(type===3||l.kind==='dm'?'x':l.kind?'chat':'mail',l.subject,sub,'edit('+i+')',managed?'':l.pause?'Tạm dừng':l.sample?'Mẫu':'')+'<button class=runDraft onclick="runNotice('+i+')" aria-label="Chạy thử '+safe(l.subject)+'">Chạy thử</button>'+(managed?'<button class=danger aria-label="Xóa '+safe(l.subject)+'" onclick="removeLetter('+i+')">Xóa</button>':'')+'</div>'
+}
 function profile(){
  show('Hồ sơ của bạn',`<form id=personal><label>Tên hiển thị<input id=nickname required maxlength=30 value="${safe(state.name||'')}"></label><button class=dark>Lưu tên</button></form>`)
  $('personal').onsubmit=e=>{e.preventDefault();state.name=$('nickname').value.trim();save('Đã lưu hồ sơ')}

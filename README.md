@@ -33,6 +33,14 @@ Trong **Tài khoản → Dữ liệu trên thiết bị**, bạn có thể xuấ
 - [Quy trình hoạt động và cách kiểm tra](docs/quy-trinh.md)
 - [Lộ trình phát triển và ý tưởng Super VIP](docs/lo-trinh.md)
 
+## Tài khoản thử nghiệm
+
+Mở **Tài khoản → Đăng ký** bằng email hoặc số điện thoại giả và mật khẩu thử từ 8 ký tự. Đăng nhập để mở **Bảng quản lý**. Phiên được giữ trên trình duyệt đến khi đăng xuất hoặc xóa dữ liệu. Dùng localhost hoặc HTTPS để WebCrypto hoạt động.
+
+Khách và các tài khoản trên cùng trình duyệt dùng chung bản nháp. Đây chỉ là giao diện thử nghiệm. SHA-256 kèm salt không cung cấp bảo mật đăng nhập thực tế. Tệp sao lưu không chứa tài khoản, mật khẩu, salt, giá trị băm hay phiên. Xóa toàn bộ dữ liệu sẽ xóa cả tài khoản thử trên thiết bị.
+
+Chạy `node tests/local-prototype.cjs` để kiểm tra định dạng tài khoản, giá trị băm và dữ liệu người xác nhận bằng Node.js 18 trở lên.
+
 ## Cấu trúc dự án
 
 | Tệp | Vai trò |

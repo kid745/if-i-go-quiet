@@ -53,6 +53,14 @@ Nhập chỉ nhận tệp tối đa 15 MB đúng định dạng. Sau khi kiểm 
 
 Riêng bài đăng X, nếu chu kỳ cộng 7 ngày vượt 28 ngày, bản thử chặn đăng và không đổi kênh. Đây là giới hạn do ứng dụng đặt ra. X chưa được xác nhận sẽ xóa tài khoản sau khoảng thời gian này.
 
+## Đăng nhập và quản lý
+
+1. Tạo một bản nháp khi đang là khách. Mở **Tài khoản → Đăng ký**. Dùng email hoặc số điện thoại mẫu. Thử mật khẩu ngắn, hiện và ẩn mật khẩu, rồi đăng ký bằng mật khẩu thử từ 8 ký tự.
+2. Kiểm tra đăng nhập sai rồi đúng. **Quên mật khẩu** chỉ hiển thị hướng dẫn. Không gửi mã hoặc liên kết. WebCrypto băm mật khẩu bằng SHA-256 với salt ngẫu nhiên riêng cho từng tài khoản. Chỉ dùng dữ liệu giả.
+3. Đối chiếu **Bảng quản lý** với danh sách đã soạn, số bản nháp đã xác minh OTP, số bỏ qua (gồm bản cũ chưa có người xác nhận), tối đa 50 lượt thử đã lưu và trạng thái tạm dừng. Thử sửa, chạy thử, xóa một mục và tải lại trang. Mở lại bảng từ **Tài khoản**.
+4. Đăng xuất và kiểm tra bảng yêu cầu đăng nhập lại. Bản nháp vẫn dùng chung giữa khách và các tài khoản. Đăng xuất không xóa thư. Xuất và nhập bản sao lưu chỉ áp dụng cho dữ liệu ứng dụng, không chuyển tài khoản hay phiên đăng nhập.
+5. Trong hồ sơ trình duyệt thử riêng, chọn **Dữ liệu trên thiết bị → Xóa toàn bộ dữ liệu**. Kiểm tra thư trống, quốc gia về VN, phiên và mọi tài khoản thử trên trình duyệt đã bị xóa.
+
 ## Kiểm tra sau khi sửa mã
 
 - Lưu một thư mẫu, tải lại cùng địa chỉ và kiểm tra thư còn trong Hộp thư.
