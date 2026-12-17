@@ -2,6 +2,12 @@
 
 Bản hiện tại hỗ trợ soạn, lưu cục bộ và mô phỏng. Các bước dưới đây chưa triển khai.
 
+Đã thêm nút tạm dừng toàn bộ Chạy thử. Đây không phải cơ chế chặn gửi trên máy chủ vì bản thử chưa gửi thật.
+
+Đã thêm sao lưu JSON cục bộ, nhập thay thế có kiểm tra và xóa dữ liệu trên trình duyệt. Bản sao lưu chưa mã hóa và giới hạn nhập 15 MB. Hai người xác minh trong Chạy thử vẫn chỉ là vai giả lập, không phải người độc lập.
+
+Hội thoại X và SMS đã dùng bong bóng nháp. Nút **Gửi** thêm tin cục bộ, **+** mở tùy chọn đính kèm trên X, nhấn giữ hoặc bấm **•••** để quản lý tin. Các bản nháp cũ được chuyển theo thứ tự khi đọc. Cần thử Camera và bàn phím trên điện thoại thật.
+
 1. **Kiểm tra trải nghiệm.** Cho người dùng thử bằng dữ liệu giả. Kiểm tra họ có hiểu lúc nào thư bị giữ lại và cách dừng quy trình hay không.
 2. **Bảo vệ dữ liệu.** Thiết kế đăng nhập, mã hóa, quản lý khóa và khôi phục dữ liệu. Kiểm chứng ai đọc được nội dung ở từng giai đoạn trước khi đưa ra cam kết riêng tư.
 3. **Thử lịch trên máy chủ.** Mô phỏng nhắc lại, hai người xác minh độc lập và thời gian chờ. Kiểm tra hủy gửi khi người dùng quay lại, mất mạng và tránh gửi trùng.

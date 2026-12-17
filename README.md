@@ -20,6 +20,12 @@ Mở [ứng dụng](http://127.0.0.1:3000/) hoặc [trang thử giao diện](htt
 
 Chọn **Chạy thử** trên Trang chủ, chọn thư mẫu rồi bấm **Bỏ lỡ lịch xác nhận**. Làm theo từng bước đến **Kết thúc** và mở **Giao dịch** để xem kết quả. Bạn có thể xem từng tính năng ở **Khám phá** rồi bấm **Thử ngay**.
 
+Trong **Tin riêng X**, bấm **+** để chọn ảnh, tệp hoặc Camera. **Gửi (↑)** thêm bong bóng nháp trên thiết bị. Chạm để sửa, nhấn giữ hoặc bấm **•••** để sắp xếp rồi chọn **Lưu nháp**. SMS hiển thị số đoạn và chỉ nhận chữ.
+
+Trong **Tài khoản → Tạm dừng tất cả**, bạn có thể loại mọi lời nhắn khỏi Chạy thử và bật lại sau. Lịch xác nhận vẫn chạy; đây chỉ là dữ liệu thử trên thiết bị.
+
+Trong **Tài khoản → Dữ liệu trên thiết bị**, bạn có thể xuất bản sao lưu JSON, nhập để **thay thế** dữ liệu hiện tại, hoặc xóa toàn bộ. Bản sao lưu chứa cả tệp đính kèm nhưng **không mã hóa**; ai có tệp có thể đọc nội dung. Giới hạn nhập là 15 MB. Khi xóa, thư mẫu không tự xuất hiện lại.
+
 - [Quy trình hoạt động và cách kiểm tra](docs/quy-trinh.md)
 - [Lộ trình phát triển và ý tưởng Super VIP](docs/lo-trinh.md)
 

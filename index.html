@@ -34,14 +34,6 @@ dialog:has(#editor){width:min(600px,96%);padding:22px}
 #mediaError{display:block;overflow-wrap:anywhere}.tile button{z-index:1}#metrics button:disabled{color:#576e68;opacity:1}
 #chat [hidden]{display:none}
 #chat input:not([type=checkbox]),#message{font-size:16px;font-weight:400}
-#message{display:block;min-height:110px}
-#usage{margin-left:auto}
-#splitBtn{color:#126894}
-#chatPreview{max-height:200px;overflow:auto}
-.bubble{border-radius:16px 16px 3px 16px;background:#ddf1e7;padding:10px 14px;max-width:90%;width:fit-content;margin:9px 0 9px auto;overflow-wrap:anywhere;white-space:pre-wrap}
-.bubble small{display:block;font-size:11px;margin-top:4px}
-.dm .bubble{background:#e3f3ff}
-.bubble.excess{background:#ffe0de}
 #dmTab[aria-pressed=true]{background:#151719;color:white}
 .section{flex-wrap:wrap}.compose{display:flex;gap:8px}
 @media(max-width:480px){.compose{width:100%}.compose button{flex:1}}
@@ -64,20 +56,6 @@ input[type=checkbox]{width:18px;height:18px;accent-color:#185349;margin:0}
 #chat .modes{padding:5px;gap:4px}
 #chat .modes button{font-size:14px}
 #chat .modes svg{flex-shrink:0}
-#chat .frame{border:1px solid #d6ded7;border-radius:15px;overflow:hidden;margin-top:6px}
-#chat .frame:focus-within{border-color:#518f80;box-shadow:0 0 0 3px #518f801c}
-#message{border:none;outline:none;resize:vertical;padding:13px;margin:0;min-height:124px}
-#dmTools{display:flex;align-items:center;gap:4px;padding:4px 6px;border-top:1px solid #e8edea;background:#fafbfb}
-#dmTools button{font-size:13px;padding:6px;gap:5px;white-space:nowrap;color:#165e54}
-#dmTools select{width:auto;flex:1;min-width:0;padding:6px;margin:0;font-size:13px}
-#dmTools #dmRemove{color:#a34336}
-#dmCaption{overflow-wrap:anywhere}
-#dmLimits{display:none}
-#chat.dm #dmLimits{display:block;font-size:12px;font-style:italic;line-height:1.5;margin:4px 0;color:var(--dim);text-wrap:pretty}
-#usage{display:block;text-align:right;margin-top:6px;font-size:12px}
-#previewPanel{border-bottom:1px solid #e4eae7;padding:10px 0;font-size:14px}
-summary{cursor:pointer;font-weight:550}
-.bubble img,.bubble video{display:block;border-radius:10px;max-width:100%;max-height:160px;margin-bottom:4px}
 #saveChat,#storeDraft{flex:1;border-radius:12px}
 #chat .actions,#editor .actions{position:sticky;bottom:0;background:white;padding:12px 0;z-index:2;margin-top:6px}
 @media(max-width:560px){
@@ -140,7 +118,7 @@ i svg,button i svg{width:22px;height:22px}
 .x{color:white;background:#101118;font-size:20px}.chat{color:#167b5c;background:#d9f8eb}
 #filters{margin:10px 0 18px;gap:3px}#filters button{padding:8px 13px;font-size:13px}#search{border-radius:16px}
 #other{max-width:720px;margin:auto}
-#notice{z-index:10;background:var(--ink);color:var(--panel)}
+#notice{pointer-events:none;z-index:10;background:var(--ink);color:var(--panel)}
 dialog{border-radius:26px}dialog>.row button{border-radius:20px}
 .night :is(#chat .actions,#editor .actions,#pickGrid .row,#pickGrid small){background:var(--panel)}
 .night :is(.box,.modes,.bubble,.dm .bubble,.tile.doc,#dmTools,#modal>.row:first-child button){background:#272e40;color:var(--ink)}
@@ -213,6 +191,52 @@ body:has(#wheel[open]){overflow:hidden}
 #returnList{color:var(--blue);padding:6px 0}
 #tryFeature:not([hidden]){position:fixed;z-index:5;bottom:calc(116px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90%,460px);justify-content:center;min-height:48px;background:#254bdc;color:white;border:none;border-radius:30px;box-shadow:0 4px 18px #10224d35}
 #other:has(#lesson)+footer{margin-bottom:120px}
+#modal:has(#chat){height:min(820px,94dvh);padding:14px;overflow:hidden}
+#modal[open]:has(#chat),#chat{display:flex;flex-direction:column;gap:8px;min-height:0}
+#chat{flex:1;padding-bottom:env(safe-area-inset-bottom)}
+#modal:has(#chat)>.row h2{font-size:18px;margin:0}
+#modal:has(#chat)>.row button,#chat button,.chatSheet button{min-height:40px;min-width:40px}
+#chat .modes{margin:0;border-radius:26px;padding:3px;background:var(--paper)}
+.recipientRow,.recipientPill,.writeRow,.inputPill,.chatFoot,.chipFile,#tray,.outgoing{display:flex;align-items:center;gap:6px}
+.recipientRow,.chatFoot{justify-content:space-between}
+#chat .recipientPill,.inputPill,#chatOptions,#plus{background:var(--paper);border-radius:28px;border:0;margin:0;padding:4px}
+#chat .recipientPill{min-width:0;max-width:80%}
+#chat #destination,#chat #message{margin:0;background:transparent;border:0;min-width:0;min-height:0;padding:6px 10px;resize:none;line-height:22px;max-height:14dvh}
+#chat #destination{font-weight:650;width:19ch}
+#initial,#identity strong{display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#158bd9,#4650b7);color:white;width:34px;height:34px;flex:none}
+#identity{text-align:center;display:grid;justify-items:center;gap:3px;margin:18px auto 26px;overflow-wrap:anywhere}
+#identity strong{width:64px;height:64px;font-size:28px}
+#thread{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0}
+.outgoing{justify-content:flex-end;margin:3px 0;gap:2px}
+.outgoing .bubble{max-width:78%;overflow-wrap:anywhere;touch-action:pan-y;cursor:pointer;-webkit-touch-callout:none}
+.blueText,.bubble .chipFile{white-space:pre-wrap;color:white;background:#087ac7;border-radius:23px;padding:9px 15px;font-size:16px;line-height:1.4}
+.outgoing+.outgoing .blueText{border-top-right-radius:8px}
+.more{border:0;background:transparent;color:var(--dim);padding:0}
+.collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;border-radius:20px;overflow:hidden;margin-bottom:2px;width:min(320px,66vw)}
+.mediaCard{position:relative;display:grid;min-width:0}
+.mediaCard span{position:absolute;top:6px;left:6px;background:#101820cc;color:white;border-radius:16px;padding:2px 8px;font-size:12px;pointer-events:none}
+.collage>:only-child,.collage>:last-child:nth-child(odd){grid-column:1/-1}
+.collage :is(img,video),.thumbDraft :is(img,video){width:100%;height:100%;object-fit:cover;min-height:0;aspect-ratio:1;max-height:220px}
+#chat .inputPill{flex:1;min-width:0}
+#chat #sendDraft,#chat #acceptMedia{background:#087ac7;color:white;border:0;padding:0 10px}
+#chat #plus,#chat #chatOptions{width:42px}
+#plus,#addMore{font-size:24px}
+#tray{overflow-x:auto;flex:none}
+.thumbDraft{position:relative;flex:none;border-radius:14px;overflow:hidden;background:var(--paper)}
+.thumbDraft:has(img),.thumbDraft:has(video){width:84px;height:78px}
+.thumbDraft button,.thumbDraft b{position:absolute;top:0;right:0;background:#101820cc;color:white;border:0;padding:0}
+.thumbDraft b{left:4px;right:auto;top:5px;border-radius:50%;padding:1px 7px}
+.thumbDraft .chipFile{padding:8px 48px 8px 10px;max-width:68vw;overflow-wrap:anywhere}
+.chipFile svg{flex:none}
+#addMore{border:2px dashed var(--dim);width:66px;height:66px;flex:none}
+#acceptMedia{white-space:nowrap}
+.chatSheet{width:min(340px,92vw);padding:10px}
+.chatSheet button{width:100%;border:0;padding:12px}
+#usage{font-size:12px}
+#chatError:empty{display:none}
+#chat :focus-visible,.chatSheet :focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media(max-width:560px){#modal:has(#chat){height:100dvh;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;padding:10px}}
+@media(max-height:530px){#modal:has(#chat)>.row h2,#identity{display:none}#modal:has(#chat)>.row{position:absolute;right:10px;top:12px}#chat .modes{margin-right:50px}#chat{gap:3px}}
 </style>
 <div id="boot" class="box" role="alert">Nếu các nút không phản hồi, hãy mở đường dẫn web bằng Chrome hoặc Safari và bật JavaScript. Trình xem tệp có thể chỉ hiển thị giao diện.</div><header><div class=brand><svg viewBox="0 0 36 32" fill="none"><path d="M18 16C12 3 2 6 2 16S12 29 18 16 34 3 34 16 24 29 18 16" stroke="#406bff" stroke-width="4.6"/></svg>If I Go Quiet</div>
 <label id=finder><span id=lens></span><input id=search type=search placeholder="Tìm thư, tin nhắn…" oninput="searchAll()" onkeydown="if(event.key==='Enter'){searchAll();this.blur()}" aria-label="Tìm kiếm"></label><div class=tools><button id=bell onclick="alerts()" aria-label="Thông báo"></button><button id=moonToggle onclick="toggleNight()" aria-label="Đổi sáng tối"></button></div></header>
@@ -236,7 +260,46 @@ let state={days:7,last:null,letters:[
 {to:'Mẹ',subject:'Những điều con chưa kể',address:'me@example.com',body:'Mẹ ơi, con vẫn nhớ những buổi chiều mẹ đón con về, trên giỏ xe lúc nào cũng có một chiếc bánh nhỏ.',sample:true},
 {to:'Minh',subject:'Hẹn nhau ở Đà Lạt',address:'minh@example.com',body:'Minh còn nhớ buổi sáng hai đứa đi bộ quanh hồ, trời lạnh đến mức chẳng ai muốn bỏ tay ra khỏi túi không?',sample:true},
 {to:'Mọi người',subject:'Một lời cảm ơn',address:'X',body:'Cảm ơn mọi người vì những ngày mình đã cùng nhau đi qua.',sample:true}]}
-try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+const emptyState=()=>({days:7,last:null,letters:[],contacts:[],runs:[],pauseAll:false})
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+function normalizeState(raw,importing=false){
+ if(!plain(raw)||!Array.isArray(raw.letters)||!Number.isInteger(raw.days)||![1,3,7,14,28,30,60].includes(raw.days)||!(raw.last===null||Number.isFinite(raw.last)&&raw.last>=0))throw Error('Cấu trúc lịch hoặc lời nhắn không hợp lệ.')
+ if(raw.letters.length>1000)throw Error('Quá nhiều lời nhắn.')
+ const str=(v,max)=>typeof v==='string'&&v.length<=max
+ const letters=raw.letters.map(l=>{
+  if(!plain(l)||(l.messages!==undefined&&l.splitVersion!==3)||!str(l.subject,500)||typeof l.body!=='string'||!str(l.to,500)||!str(l.address,500)||!['sms','dm',undefined].includes(l.kind)||(l.files!==undefined&&!Array.isArray(l.files)))throw Error('Có lời nhắn không hợp lệ.')
+  const files=(l.files||[]).map(f=>{
+   if(f===null&&l.kind==="dm"&&l.splitVersion!==3)return null
+   if(importing){if(!plain(f)||!str(f.name,255)||!str(f.type,100)||!str(f.data,21000000)||!/^data:[^;,]*;base64,[A-Za-z0-9+/]*={0,2}$/.test(f.data))throw Error('Có tệp đính kèm không hợp lệ.');return f}
+   if(!(f instanceof Blob)||!str(f.name,255)||!str(f.type,100))throw Error('Có tệp đính kèm không hợp lệ.')
+   return f
+  })
+  if(l.pause!==undefined&&typeof l.pause!=='boolean')throw Error('Trạng thái tạm dừng không hợp lệ.')
+  if(l.sample!==undefined&&typeof l.sample!=='boolean')throw Error('Dữ liệu mẫu không hợp lệ.')
+  if(l.splitVersion!==undefined&&l.splitVersion!==2&&!(l.kind&&l.splitVersion===3))throw Error('Định dạng tin riêng không hợp lệ.')
+  let thread={}
+  if(l.kind){
+   if(l.kind==='sms'&&files.length)throw Error('SMS không hỗ trợ tệp.')
+   const rows=unpackThread({...l,files})
+   if(!rows.length)throw Error('Hội thoại trống.')
+   if(!importing)for(const row of rows){
+    const issue=attachmentIssue(row.files,row.file)
+    if(issue)throw Error(issue)
+   }
+   thread=packThread(rows)
+  }
+  return {subject:l.subject,body:l.body,to:l.to,address:l.address,files,pause:!!l.pause,...(l.kind?{kind:l.kind}:{}),...(l.sample?{sample:true}:{}),...thread}
+ })
+ const contacts=raw.contacts===undefined?[]:raw.contacts
+ if(!Array.isArray(contacts)||contacts.length>100||contacts.some(c=>!str(c,30)))throw Error('Danh sách người thân không hợp lệ.')
+ const runs=raw.runs===undefined?[]:raw.runs
+ if(!Array.isArray(runs)||runs.length>50||runs.some(r=>!plain(r)||!str(r.channel,100)||typeof r.blocked!=='boolean'||!Number.isFinite(r.time)))throw Error('Lịch sử chạy thử không hợp lệ.')
+ if(raw.name!==undefined&&!str(raw.name,30))throw Error('Tên hồ sơ không hợp lệ.')
+ if(raw.pauseAll!==undefined&&typeof raw.pauseAll!=='boolean')throw Error('Trạng thái tạm dừng không hợp lệ.')
+ if(raw.night!==undefined&&typeof raw.night!=='boolean')throw Error('Giao diện không hợp lệ.')
+ if(raw.shortcuts!==undefined&&(!Array.isArray(raw.shortcuts)||raw.shortcuts.length>7||raw.shortcuts.some(n=>!Number.isInteger(n)||n<0||n>8)||new Set(raw.shortcuts).size!==raw.shortcuts.length))throw Error('Menu Soạn không hợp lệ.')
+ return {...emptyState(),days:raw.days,last:raw.last,letters,contacts,runs,pauseAll:!!raw.pauseAll,night:!!raw.night,...(raw.name!==undefined?{name:raw.name}:{}),...(raw.shortcuts!==undefined?{shortcuts:raw.shortcuts}:{})}
+}
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const date=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'})
 function render(){
@@ -254,7 +317,7 @@ dashboard()
 let timer
 let db,files=[],urls=[]
 function clearURLs(){urls.forEach(url=>URL.revokeObjectURL(url));urls=[]}
-modal.addEventListener('close',()=>{if(!modal.open){clearURLs();files=[];dmFiles=[]}})
+modal.addEventListener('close',()=>{if(!modal.open){clearURLs();files=[]}})
 const postTypes=['image/jpeg','image/png','image/webp','image/gif','video/mp4']
 const MB=1000000
 const bytes=items=>items.reduce((sum,f)=>sum+f.size,0)
@@ -400,12 +463,8 @@ async function start(){
  })
  const r=db.transaction('drafts').objectStore('drafts').get(key)
  const saved=await new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=reject})
- if(saved)state=saved
- for(const l of state.letters)if(l.kind==='dm'&&!l.splitVersion){
-  l.body=l.body.replaceAll('*#%%','\n//\n')
-  l.splitVersion=2
- }
- }catch{db=null}
+ if(saved)state=normalizeState(saved)
+ }catch{db=null;try{const saved=localStorage.getItem(key);state=saved?normalizeState(JSON.parse(saved)):emptyState()}catch{state=emptyState()}}
  render();$('boot').remove();document.body.inert=false;setInterval(render,60000)
 }
 async function save(msg){
@@ -427,6 +486,60 @@ async function save(msg){
 function show(title,inner){modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=plain aria-label="Đóng" onclick="modal.close()">✕</button></div>'+inner;if(!modal.open)modal.showModal();modal.scrollTop=0}
 function checkin(){state.last=Date.now();save('Đã đặt lại lịch xác nhận')}
 function settings(){show('Lịch xác nhận',`<label>Bao lâu bạn muốn xác nhận một lần?<select id=days>${[1,3,7,14,28,30,60].map(d=>'<option '+(d===state.days?'selected':'')+' value='+d+'>'+d+' ngày</option>').join('')}</select></label><p>Đổi lịch sẽ tính từ lần xác nhận gần nhất. Bản thử chỉ hiển thị hạn khi mở app, chưa gửi nhắc nhở.</p><button class=dark onclick="state.days=+$('days').value;save('Đã lưu lịch')">Lưu lịch</button>`)}
+function pauseAll(){
+ const paused=!!state.pauseAll
+ show('Tạm dừng tất cả',`<p>${paused?'Mọi lời nhắn đang bị loại khỏi Chạy thử.':'Tạm dừng sẽ loại mọi lời nhắn khỏi Chạy thử, kể cả thư mới lưu. Lịch xác nhận vẫn tiếp tục.'}</p><button class="${paused?'dark':'danger'}" id=pauseAllButton>${paused?'Tiếp tục Chạy thử':'Tạm dừng tất cả'}</button>`)
+ $('pauseAllButton').onclick=()=>{state.pauseAll=!paused;save(state.pauseAll?'Đã tạm dừng tất cả lời nhắn':'Đã tiếp tục Chạy thử')}
+}
+const backupLimit=15*1000000
+const fileData=f=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Không đọc được tệp '+f.name));r.readAsDataURL(f)})
+async function exportBackup(){
+ if(!confirm('Bản sao lưu KHÔNG MÃ HÓA, chứa nội dung lời nhắn và tệp đính kèm. Ai có tệp đều có thể đọc. Bạn muốn xuất không?'))return
+ try{
+  let encodedSize=0
+  for(const l of state.letters)for(const f of l.files||[]){
+   encodedSize+=4*Math.ceil(f.size/3)
+   if(encodedSize>backupLimit)throw Error('Thêm '+f.name+' sẽ vượt 15 MB. Chưa xuất bản sao lưu.')
+  }
+  const letters=[]
+  for(const l of state.letters){const attachments=[];for(const f of l.files||[])attachments.push({name:f.name,type:f.type,data:await fileData(f)});letters.push({...l,files:attachments})}
+  const body=JSON.stringify({app:'if-i-go-quiet',version:1,exportedAt:new Date().toISOString(),state:{...state,letters}})
+  if(new Blob([body]).size>backupLimit)throw Error('Bản sao lưu vượt 15 MB nên không thể nhập lại. Chưa xuất tệp; hãy gỡ bớt tệp đính kèm rồi thử lại.')
+  const url=URL.createObjectURL(new Blob([body],{type:'application/json'})),a=document.createElement('a')
+  a.href=url;a.download='if-i-go-quiet-backup-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)
+ }catch(e){alert('Không xuất được bản sao lưu: '+e.message+' Không có tệp đính kèm nào bị bỏ qua.')}
+}
+function deviceData(){show('Dữ liệu trên thiết bị','<p>Thư và tệp lưu trên trình duyệt này, chưa mã hóa. Bản sao lưu cũng KHÔNG MÃ HÓA.</p><div class=actions><button id=exportData>Xuất bản sao lưu</button><button id=importData>Nhập và thay thế</button><button class=danger id=deleteData>Xóa toàn bộ dữ liệu</button></div><input id=importFile type=file accept=".json,application/json" hidden><p id=dataError class=danger role=alert></p>');$('exportData').onclick=exportBackup;$('importData').onclick=()=>$('importFile').click();$('importFile').onchange=importBackup;$('deleteData').onclick=deleteAllData}
+async function persistReplacement(next){
+ if(db){const tx=db.transaction('drafts','readwrite');tx.objectStore('drafts').put(next,key);await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(Error('Không ghi được IndexedDB.'));tx.onerror=()=>reject(Error('Không ghi được IndexedDB.'))});try{localStorage.removeItem(key)}catch{}}
+ else{if(next.letters.some(l=>l.files.length))throw Error('Trình duyệt không hỗ trợ lưu tệp đính kèm lúc này.');localStorage.setItem(key,JSON.stringify(next))}
+}
+async function importBackup(){
+ const input=$('importFile'),f=input.files[0];input.value='';if(!f)return
+ const error=$('dataError');error.textContent=''
+ try{
+  if(f.size>backupLimit)throw Error('Tệp vượt 15 MB.')
+  let pack;try{pack=JSON.parse(await f.text())}catch{throw Error('Tệp không phải JSON hợp lệ.')}
+  if(!plain(pack)||pack.app!=='if-i-go-quiet'||pack.version!==1||!strDate(pack.exportedAt))throw Error('Sai định dạng hoặc phiên bản bản sao lưu.')
+  const checked=normalizeState(pack.state,true)
+  for(const l of checked.letters)l.files=l.files.map(f=>{const data=f.data.split(',')[1];const binary=atob(data);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return new File([bytes],f.name,{type:f.type})})
+  normalizeState(checked)
+  for(const l of checked.letters)if(l.kind==='dm')for(const row of unpackThread(l)){
+   if(!row.file)for(const f of row.files)if(f.type==='video/mp4'){
+    const issue=await videoCheck(f)
+    if(issue)throw Error(issue)
+   }
+  }
+  const fileCount=checked.letters.reduce((n,l)=>n+l.files.length,0)
+  if(!confirm(`Nhập sẽ THAY THẾ toàn bộ dữ liệu hiện tại trên trình duyệt này, không gộp.\nTrong tệp: ${checked.letters.length} lời nhắn, ${fileCount} tệp, ${checked.contacts.length} liên hệ, ${checked.runs.length} lượt chạy thử.\nHiện tại: ${state.letters.length} lời nhắn, ${state.letters.reduce((n,l)=>n+(l.files||[]).length,0)} tệp, ${(state.contacts||[]).length} liên hệ, ${(state.runs||[]).length} lượt chạy thử.\nTiếp tục?`))return
+  await persistReplacement(checked);state=checked;modal.close();render();alert('Đã nhập và thay thế dữ liệu trên thiết bị.')
+ }catch(e){error.textContent='Không nhập được: '+e.message+' Dữ liệu hiện tại chưa thay đổi.'}
+}
+function strDate(s){return typeof s==='string'&&Number.isFinite(Date.parse(s))}
+async function deleteAllData(){
+ if(!confirm('XÓA VĨNH VIỄN trên trình duyệt này: mọi lời nhắn, tệp đính kèm, người thân, lịch xác nhận, lịch sử chạy thử và hồ sơ. Không thể hoàn tác. Bạn chắc chắn muốn xóa?'))return
+ try{await persistReplacement(emptyState());state=emptyState();modal.close();render();alert('Đã xóa toàn bộ dữ liệu trên trình duyệt này.')}catch(e){$('dataError').textContent='Không xóa được: '+e.message}
+}
 const delimiter=/^[ \t]*\/\/[ \t]*$/m, dmLimit=10000
 const gsmBasic=new Set(Array.from("@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà"))
 const gsmExtra=new Set(Array.from("^{}\\[~]|€\f"))
@@ -442,133 +555,227 @@ function smsStats(text){
  }
  return {used,limit,parts}
 }
-function splitDM(text){return text.split(delimiter).map(s=>s.trim()).filter(Boolean)}
 const icon=path=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'
 const chatIcon=icon('M6 3H18Q22 3 22 7V14Q22 18 18 18H10L4 22V17Q2 16 2 14V7Q2 3 6 3Z M7 9H17M7 13H13')
 const paperclip=icon('M20 11L11 20A6 6 0 0 1 2.5 11.5L13 1a4 4 0 0 1 5.7 5.7L8.5 17a2 2 0 0 1-2.8-2.8L15 5')
-let dmFiles=[]
-function dmParts(text,attachments){
- const parts=text.split(delimiter).map(s=>s.trim())
- while(parts.length<attachments.length)parts.push('')
- return parts
+function packThread(rows){
+ return {splitVersion:3,body:rows.map(r=>r.text).join('\n'),files:rows.flatMap(r=>r.files),
+  messages:rows.map(r=>({text:r.text,count:r.files.length,file:r.file}))}
 }
-function dmTools(){
- const parts=dmParts($('message').value,dmFiles)
- const picker=$('dmTarget'),prev=picker.selectedIndex
- if(picker.options.length!==parts.length){
-  picker.replaceChildren(...parts.map((_,i)=>new Option('Tin '+(i+1),i)))
-  picker.selectedIndex=prev>=0&&prev<parts.length?prev:parts.length-1
+function unpackThread(l){
+ const files=l.files||[]
+ if(l.splitVersion!==3){
+  const parts=l.kind==='dm'?(l.splitVersion?l.body:l.body.replaceAll('*#%%','\n//\n')).split(delimiter):[l.body]
+  return Array.from({length:Math.max(parts.length,files.length)},(_,i)=>({
+   text:parts[i]?.trim()||'',files:files[i]?[files[i]]:[],file:false
+  })).filter(r=>r.text||r.files.length)
  }
- picker.hidden=parts.length===1
- const f=dmFiles[picker.selectedIndex]
- $('dmAttach').disabled=!!f
- $('dmAttach').title=f?'Gỡ tệp hiện tại để chọn lại':'Đính kèm'
- $('dmRemove').hidden=!f
- $('dmCaption').textContent=f?f.name:''
+ let offset=0
+ const invalid=()=>{throw Error('Cấu trúc hội thoại không hợp lệ.')}
+ if(!Array.isArray(l.messages)||!l.messages.length)invalid()
+ const rows=l.messages.map(m=>{
+  if(!plain(m)||typeof m.text!=='string'||typeof m.file!=='boolean'||!Number.isInteger(m.count)||
+   m.count<0||m.count>10||(m.file&&m.count!==1)||(l.kind==='sms'&&m.count)||(!m.text.trim()&&!m.count))invalid()
+  const batch=files.slice(offset,offset+m.count)
+  offset+=m.count
+  if(batch.some(f=>!f)||batch.length!==m.count)invalid()
+  return {text:m.text,files:batch,file:m.file}
+ })
+ if(offset!==files.length||rows.map(r=>r.text).join('\n')!==l.body)invalid()
+ return rows
 }
-async function attachDM(input){
- const f=input.files[0],i=$('dmTarget').selectedIndex,form=$('chat')
- input.value=''
- if(!f||i<0||dmFiles[i])return
- form.inert=true
- try{
-  const err=fileProblem([f],true)||(f.type==='video/mp4'?await videoCheck(f):'')
-  if(!modal.open||!input.isConnected)return
-  if(err){$('chatError').textContent=err;return}
-  dmFiles[i]=f
-  $('previewPanel').open=true
-  countMessages()
-  $('chatPreview').lastElementChild?.scrollIntoView({block:'nearest'})
- }finally{form.inert=false}
+function changeRow(rows,i,target){
+ const [row]=rows.splice(i,1)
+ if(target!==null)rows.splice(target,0,row)
 }
-function detachDM(){
- delete dmFiles[$('dmTarget').selectedIndex]
- while(dmFiles.length&&!dmFiles.at(-1))dmFiles.pop()
- countMessages()
+function attachmentIssue(batch,file){
+ if(!batch.length)return ''
+ if(file){
+  if(batch.some(f=>postTypes.includes(f.type)))return 'Hãy thêm ảnh hoặc video qua mục Ảnh.'
+  if(batch.length!==1)return 'Chỉ chọn một tệp, không kèm ảnh hoặc video.'
+  if(batch[0].size>15*MB)return 'Tệp vượt giới hạn 15 MB.'
+  return fileProblem(batch,false)
+ }
+ if(batch.length>10)return 'Mỗi tin có tối đa 10 ảnh hoặc video.'
+ for(const f of batch){const issue=fileProblem([f],true);if(issue)return issue}
+ return ''
 }
-function bubbles(text,dm,counts=false,attachments=[]){
- const parts=dm?dmParts(text,attachments):[text]
- return parts.map((s,i)=>{
-  const file=attachments[i]
-  if(!s&&!file)return ''
-  let media=''
-  if(file){
-   const url=URL.createObjectURL(file);urls.push(url)
-   media=file.type.startsWith('video/')?'<video controls playsinline src="'+url+'"></video>':'<img alt="Tệp tin '+(i+1)+'" src="'+url+'">'
-  }
-  return '<div class="bubble'+(dm&&s.length>dmLimit?' excess':'')+'">'+media+safe(s)+(counts&&dm?'<small>Tin '+(i+1)+' · '+s.length+' / 10.000</small>':'')+'</div>'
+function mediaTile(f){
+ const url=URL.createObjectURL(f);urls.push(url)
+ return f.type==='video/mp4'?'<video playsinline controls preload="metadata" src="'+url+'"></video>':'<img alt="'+safe(f.name)+'" src="'+url+'">'
+}
+function fileChip(f){
+ return '<span class=chipFile>'+paperclip+'<span>'+safe(f.name)+'<br>'+Math.ceil(f.size/1000)+' KB</span></span>'
+}
+function bubbles(rows,editable=false){
+ clearURLs()
+ return rows.map((r,i)=>{
+  const media=r.file?fileChip(r.files[0]):r.files.length?'<div class=collage>'+r.files.map((f,j)=>
+   '<div class=mediaCard>'+mediaTile(f)+(r.files.length>1?'<span>'+(j+1)+' / '+r.files.length+'</span>':'')+'</div>').join('')+'</div>':''
+  const content=media+(r.text?'<div class=blueText>'+safe(r.text)+'</div>':'')
+  return '<div class=outgoing>'+(editable?'<button class=more aria-label="Tùy chọn tin '+(i+1)+'" data-more="'+i+'">•••</button>':'')+
+   '<div class=bubble '+(editable?'tabindex=0 role=button aria-label="Sửa tin '+(i+1)+'" data-row="'+i+'"':'')+'>'+content+'</div></div>'
  }).join('')
 }
-function messageEditor(i=-1){
- const l=state.letters[i]||{body:''}
- dmFiles=[...(l.files||[])]
- show('Soạn tin nhắn',`<form id=chat>
- <div class=modes><button type=button id=smsTab onclick="messageMode(false)">${chatIcon} SMS điện thoại</button><button type=button id=dmTab onclick="messageMode(true)">𝕏 Tin riêng</button></div>
- <label id=phoneLabel>Số điện thoại<input type=tel id=phone required placeholder="+84…" value="${l.kind==='sms'?safe(l.address):''}"></label>
- <label id=userLabel>Người nhận trên X<input id=handle placeholder="@tennguoidung" autocapitalize=none value="${l.kind==='dm'?safe(l.address):''}"></label>
- <label for=message style="margin-bottom:0">Nội dung</label><div class=frame><textarea id=message aria-label="Nội dung tin nhắn" required placeholder="Viết tin nhắn…" oninput="countMessages()">${safe(l.body)}</textarea>
- <div id=dmTools>
- <input hidden id=dmFile type=file accept="${postTypes.join(',')}" onchange="attachDM(this)">
- <button type=button class=plain id=dmAttach aria-describedby=dmLimits onclick="$('dmFile').click()">${paperclip} Đính kèm</button>
- <select id=dmTarget aria-label="Tin cần đính kèm" onchange="dmTools()"></select>
- <button type=button id=dmRemove class=plain onclick="detachDM()">Gỡ</button>
- <button type=button id=splitBtn class=plain onclick="insertSplit()">＋ Tách tin</button></div></div>
- <small id=usage aria-live=polite></small><small id=dmLimits>Mỗi tin tối đa 10.000 ký tự và 1 tệp · Ảnh 5 MB, GIF 15 MB hoặc MP4 512 MB (140 giây).</small><small id=dmCaption></small>
- <details id=previewPanel><summary>Xem trước tin nhắn</summary><div id=chatPreview></div></details>
- <details style="font-size:13px;margin-top:12px;color:#52625d"><summary>Giới hạn và cách soạn</summary>
- <small id=splitHelp>Chèn // trên dòng riêng để tách tin. Tệp gắn theo số thứ tự tin.</small>
- <small id=smsHelp>SMS thường chứa 160 ký tự, tin dùng Unicode chứa 70. Tin dài có thể tính phí nhiều phần.</small></details>
- <small class=danger id=chatError role=alert></small>
- <label class=hold><input type=checkbox id=paused ${l.pause?'checked':''}> Tạm dừng khi chạy thử</label>
- <small>Chỉ lưu trên thiết bị, chưa mã hóa. Không gửi thật.</small>
- <div class=actions><button class=dark id=saveChat>Lưu tin nhắn</button>${i<0?'':'<button type=button class=danger onclick="removeLetter('+i+')">Xóa</button>'}</div></form>`)
- messageMode(l.kind==='dm')
- $('chat').onsubmit=e=>{
-  e.preventDefault()
-  if(!countMessages())return
-  const dm=$('phone').disabled,body=$('message').value.trim().normalize('NFC')
-  const address=dm?'@'+$('handle').value.trim().replace(/^@/,''):$('phone').value.replace(/[ ()-]/g,'')
-  if(!(dm?/^@[a-zA-Z0-9_]{1,15}$/:/^\+?[0-9]{7,15}$/).test(address)){
-   $('chatError').textContent=dm?'Kiểm tra lại tên tài khoản X.':'Kiểm tra lại số điện thoại.';return
-  }
-  if(!dm&&dmFiles.some(Boolean)&&!confirm('SMS không có tệp. Lưu SMS và bỏ tệp X?'))return
-  const item={files:dm?dmFiles:[],splitVersion:2,kind:dm?'dm':'sms',address,to:address,subject:(dm?'Tin riêng X':'SMS')+' · '+address,body,pause:$('paused').checked}
-  if(i<0)state.letters.unshift(item);else state.letters[i]=item
-  save('Đã lưu tin nhắn trên thiết bị')
+function sheet(title,actions){
+ const panel=document.createElement('dialog')
+ panel.className='chatSheet';panel.setAttribute('aria-label',title)
+ document.body.append(panel)
+ for(const [label,run] of [...actions,['Hủy',()=>{}]]){
+  const b=document.createElement('button')
+  b.textContent=label;b.onclick=()=>{panel.close();run()};panel.append(b)
  }
+ panel.onclose=()=>panel.remove()
+ panel.showModal()
 }
-function messageMode(dm){
- $('dmTools').hidden=$('dmCaption').hidden=!dm
- $('phoneLabel').hidden=$('phone').disabled=$('smsHelp').hidden=dm
- $('userLabel').hidden=$('handle').disabled=$('splitHelp').hidden=$('splitBtn').hidden=!dm
- $('handle').required=dm
- $('smsTab').setAttribute('aria-pressed',!dm)
- $('dmTab').setAttribute('aria-pressed',dm)
- $('chat').classList.toggle('dm',dm)
- countMessages()
+function messageEditor(i=-1,dm=false){
+ const original=state.letters[i]
+ if(original)dm=original.kind==='dm'
+ const rows=original?unpackThread(original):[]
+ let editing=-1,pending=[],file=false,busy=false
+ show('Tin nhắn',`<div id=chat>
+ <div class=modes><button id=smsTab>${chatIcon} SMS</button><button id=dmTab>𝕏 Tin riêng</button></div>
+ <div class=recipientRow><label class=recipientPill><span id=initial></span><input id=destination autocomplete=off></label>
+ <button id=chatOptions aria-label="Tùy chọn hội thoại">•••</button></div>
+ <div id=thread tabindex=0 aria-label="Hội thoại nháp"><div id=identity></div><div id=messages></div></div>
+ <div id=tray></div><small id=chatError role=alert class=danger></small>
+ <div class=writeRow><button id=plus aria-label="Thêm đính kèm">${sym('plus')}</button>
+ <div class=inputPill><textarea rows=1 id=message placeholder="Tin nhắn" aria-label="Tin nhắn"></textarea>
+ <button id=sendDraft title="Gửi" aria-label="Gửi vào bản nháp">${icon('M12 20V4M5 11L12 4L19 11')}</button></div></div>
+ <div class=chatFoot><small id=usage aria-live=polite></small><button id=cancelEdit>Hủy</button><button id=saveChat>Lưu nháp</button></div>
+ <input hidden type=file id=photos multiple accept="${postTypes.join(',')}">
+ <input hidden type=file id=documentFile><input hidden type=file id=camera capture=environment accept="image/*">
+ </div>`)
+ const input=$('message'),dest=$('destination'),error=$('chatError'),thread=$('thread')
+ let paused=!!original?.pause
+ dest.value=original?.address||''
+ function identity(){
+  const name=dest.value.trim()||(dm?'@người_nhận':'Số điện thoại')
+  const letter=Array.from(name.replace(/^@/,''))[0]?.toUpperCase()||'?'
+  $('initial').textContent=letter
+  $('identity').innerHTML='<strong>'+safe(letter)+'</strong><b>'+safe(name)+'</b><small>Bản nháp · Gửi chỉ thêm tin, chưa gửi đi</small>'
+ }
+ function mode(next){
+  if(next!==dm&&(rows.length||pending.length||input.value)&&!confirm('Đổi kênh sẽ bỏ nội dung đang soạn trong cửa sổ này. Tiếp tục?'))return
+  if(next!==dm){dest.value='';rows.length=0;reset()}
+  dm=next
+  $('smsTab').setAttribute('aria-pressed',!dm);$('dmTab').setAttribute('aria-pressed',dm)
+  dest.placeholder=dm?'@người_nhận':'Số điện thoại';dest.type=dm?'text':'tel'
+  dest.setAttribute('aria-label',dest.placeholder)
+  $('plus').hidden=!dm
+  identity();paint();dest.focus()
+ }
+ function reset(){editing=-1;pending=[];file=false;input.value='';error.textContent=''}
+ function over(text){return dm?Array.from(text).length>dmLimit:smsStats(text).used>1600}
+ function count(){
+  const t=input.value.trim(),stats=smsStats(t),dirty=!!(t||pending.length)
+  $('usage').textContent=(editing>=0?'Tin '+(editing+1)+' · ':'')+(dm?Array.from(t).length+' / 10.000':stats.used+' / 1.600 · '+stats.parts+' SMS')
+  $('usage').classList.toggle('danger',over(t))
+  if($('acceptMedia'))$('acceptMedia').disabled=busy||over(t)
+  $('sendDraft').disabled=busy||!dirty||over(t)
+  $('sendDraft').innerHTML=editing<0?icon('M12 20V4M5 11L12 4L19 11'):'✓'
+  $('sendDraft').title=editing<0?'Gửi':'Lưu sửa đổi'
+  $('sendDraft').setAttribute('aria-label',editing<0?'Gửi vào bản nháp':'Lưu sửa đổi')
+  $('cancelEdit').hidden=editing<0
+  $('saveChat').disabled=busy||editing>=0||over(t)||rows.some(r=>over(r.text))
+  input.style.height='auto';input.style.height=input.scrollHeight+'px'
+ }
+ function editRow(j){
+  if(editing===j){input.focus();return}
+  if((input.value||pending.length)&&!confirm('Bỏ phần đang nhập để sửa tin này?'))return
+  editing=j;pending=[...rows[j].files];file=rows[j].file;input.value=rows[j].text
+  paint(false);input.focus()
+ }
+ function menu(j){
+  if(editing>=0){error.textContent='Hãy lưu hoặc hủy chỉnh sửa trước.';return}
+  function change(target){
+   changeRow(rows,j,target);paint(false)
+   const k=target??Math.min(j,rows.length-1)
+   ;(modal.querySelector('[data-more="'+k+'"]')||input).focus()
+  }
+  const actions=[['Sửa',()=>editRow(j)],['Xóa',()=>change(null)]]
+  if(rows[j].files.length)actions.push(['Bỏ đính kèm',()=>{
+   if(!rows[j].text){if(confirm('Tin chỉ chứa tệp. Xóa tin này?'))change(null);return}
+   rows[j]={...rows[j],files:[],file:false};paint(false)
+  }])
+  if(j)actions.push(['Di chuyển lên',()=>change(j-1)])
+  if(j<rows.length-1)actions.push(['Di chuyển xuống',()=>change(j+1)])
+  sheet('Tùy chọn tin',actions)
+ }
+ function paint(bottom=true){
+  $('messages').innerHTML=bubbles(rows,true)
+  modal.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>menu(+b.dataset.more))
+  modal.querySelectorAll('[data-row]').forEach(b=>{
+   const j=+b.dataset.row
+   let hold,long=false
+   b.onpointerdown=e=>{
+    long=false
+    if(e.target.closest('video'))return
+    hold=setTimeout(()=>{long=true;menu(j)},550)
+   }
+   b.onpointerup=b.onpointercancel=b.onpointerleave=()=>clearTimeout(hold)
+   b.oncontextmenu=e=>{e.preventDefault();if(!long){clearTimeout(hold);long=true;menu(j)}}
+   b.onclick=e=>{if(!long&&!e.target.closest('video'))editRow(j)}
+   b.onkeydown=e=>{if(e.target===b&&['Enter',' '].includes(e.key)){e.preventDefault();editRow(j)}}
+  })
+  const tray=$('tray')
+  tray.innerHTML=pending.map((f,j)=>'<div class=thumbDraft>'+(file?fileChip(f):mediaTile(f)+'<b>'+(j+1)+'</b>')+'<button aria-label="Bỏ '+safe(f.name)+'">×</button></div>').join('')
+  tray.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{pending.splice(j,1);if(!pending.length)file=false;paint(false);input.focus()})
+  if(pending.length&&!file&&pending.length<10)tray.insertAdjacentHTML('beforeend','<button id=addMore aria-label="Thêm ảnh hoặc video">'+sym('plus')+'</button>')
+  if($('addMore'))$('addMore').onclick=()=>$('photos').click()
+  if(pending.length&&!file)tray.insertAdjacentHTML('afterbegin','<button id=acceptMedia>Thêm '+pending.length+'</button>')
+  if($('acceptMedia'))$('acceptMedia').onclick=append
+  error.textContent=rows.some(r=>over(r.text))?'Có tin quá dài. Chạm vào tin để rút ngắn.':''
+  count()
+  if(bottom)thread.scrollTop=thread.scrollHeight
+ }
+ function append(){
+  const text=input.value.trim()
+  if(busy||over(text)||(!text&&!pending.length))return
+  rows[editing<0?rows.length:editing]={text,files:pending,file}
+  reset();paint();input.focus()
+ }
+ async function attach(picker){
+  const batch=Array.from(picker.files),doc=picker.id==='documentFile'
+  picker.value=''
+  if(!batch.length||busy)return
+  if(pending.length&&(doc||file)){error.textContent='Chỉ một tệp mỗi tin. Không thể kết hợp với ảnh hoặc video.';return}
+  if(doc&&postTypes.includes(batch[0].type)){
+   error.textContent='Hãy chọn ảnh hoặc video qua mục Ảnh để kiểm tra định dạng và dung lượng.';return
+  }
+  const next=pending.concat(batch)
+  let issue=attachmentIssue(next,doc)
+  busy=true;$('chat').inert=true
+  try{
+   if(!doc&&!issue)for(const f of batch)if(f.type==='video/mp4'&&(issue=await videoCheck(f)))break
+   if(!picker.isConnected||!modal.open)return
+   if(issue){error.textContent=issue;return}
+   file=doc;pending=next;paint()
+  }finally{if(picker.isConnected){busy=false;$('chat').inert=false;count();input.focus()}}
+ }
+ $('plus').onclick=()=>sheet('Đính kèm',[['Ảnh',()=>$('photos').click()],['Tệp',()=>$('documentFile').click()],['Camera',()=>$('camera').click()]])
+ for(const id of ['photos','documentFile','camera'])$(id).onchange=e=>attach(e.target)
+ $('chatOptions').onclick=()=>sheet('Hội thoại',[
+  [paused?'Tiếp tục khi chạy thử':'Tạm dừng khi chạy thử',()=>{paused=!paused;error.textContent=paused?'Đã chọn tạm dừng. Bấm Lưu nháp để áp dụng.':'Đã chọn tiếp tục. Bấm Lưu nháp để áp dụng.'}],
+  ...(original?[['Xóa hội thoại',()=>removeLetter(i)]]:[])
+ ])
+ $('smsTab').onclick=()=>mode(false);$('dmTab').onclick=()=>mode(true)
+ dest.oninput=identity;input.oninput=count
+ $('cancelEdit').onclick=()=>{reset();paint(false);input.focus()}
+ $('sendDraft').onclick=append
+ $('saveChat').onclick=()=>{
+  const address=dm?'@'+dest.value.trim().replace(/^@/,''):dest.value.replace(/[ ()-]/g,'')
+  if(!(dm?/^@[a-zA-Z0-9_]{1,15}$/:/^\+?[0-9]{7,15}$/).test(address)){
+   error.textContent=dm?'Kiểm tra tên tài khoản X.':'Kiểm tra số điện thoại.';dest.focus();return
+  }
+  append()
+  if(!rows.length){error.textContent='Hãy thêm ít nhất một tin.';return}
+  const item={...packThread(rows),kind:dm?'dm':'sms',address,to:address,subject:(dm?'Tin riêng X':'SMS')+' · '+address,pause:paused}
+  if(i<0)state.letters.unshift(item);else state.letters[i]=item
+  save('Đã lưu hội thoại trên thiết bị')
+ }
+ mode(dm)
 }
-function insertSplit(){
- const el=$('message')
- el.setRangeText('\n//\n',el.selectionStart,el.selectionEnd,'end')
- el.focus();countMessages()
- $('dmTarget').selectedIndex=el.value.slice(0,el.selectionStart).split(delimiter).length-1
- dmTools()
-}
-function countMessages(){
- const dm=$('phone').disabled,text=$('message').value.trim().normalize('NFC')
- const items=dmParts(text,dmFiles).filter((s,j)=>s||dmFiles[j]),sms=smsStats(text)
- if(dm)dmTools()
- $('message').required=!dm||!dmFiles.some(Boolean)
- clearURLs()
- const over=dm?items.some(s=>s.length>dmLimit):sms.used>1600
- $('usage').textContent=dm?items.length+' tin · '+(text.split(delimiter).pop().trim().length)+' / 10.000':sms.used+' / '+sms.limit+' · '+sms.parts+' phần SMS'
- $('usage').classList.toggle('danger',over)
- $('chatPreview').innerHTML=bubbles(text,dm,true,dm?dmFiles:[])
- $('chatError').textContent=over?(dm?'Tin quá dài. Dùng Tách tin để chia nhỏ.':'Bản thử giới hạn 1.600 đơn vị SMS.'):''
- $('saveChat').disabled=over||(dm?!items.length:!text)
- return !$('saveChat').disabled
-}
-
 function edit(i=-1){
 if(state.letters[i]?.kind)return messageEditor(i)
 const l=state.letters[i]||{address:'',to:'',body:'',subject:''},x=l.address==='X'
@@ -641,15 +848,16 @@ function updateCount(){
  $('storeDraft').disabled=over
 }
 function removeLetter(i){if(confirm('Xóa nội dung này khỏi trình duyệt?')){state.letters.splice(i,1);save('Đã xóa thư')}}
-function guide(){show('Cách dùng','<p>1. Từ Trang chủ, chọn Gửi tin để soạn SMS hoặc tin riêng X. Dùng // trên một dòng riêng để tách tin X. Viết thư thử hoặc sửa một thư mẫu.</p><p>2. Chọn lịch rồi bấm “Tôi vẫn ổn” để bắt đầu đếm ngày trên thiết bị này.</p><p>3. Bấm “Chạy thử” để đi nhanh qua các tình huống giả định. Mọi xác minh đều do bạn đóng vai.</p><div class=box>Trễ lịch không chứng minh người dùng đã qua đời. Không có thư hay cảnh báo thật nào được gửi. Xóa dữ liệu trình duyệt sẽ làm mất thư.</div>')}
+function guide(){show('Cách dùng','<p>1. Từ Trang chủ, chọn Gửi tin để soạn SMS hoặc tin riêng X. Bấm Gửi để thêm bong bóng nháp. Dấu + mở Ảnh, Tệp, Camera. Nhấn giữ hoặc bấm ••• để sửa, xóa hoặc di chuyển tin. Viết thư thử hoặc sửa một thư mẫu.</p><p>2. Chọn lịch rồi bấm “Tôi vẫn ổn” để bắt đầu đếm ngày trên thiết bị này.</p><p>3. Bấm “Chạy thử” để đi nhanh qua các tình huống giả định. Mọi xác minh đều do bạn đóng vai.</p><div class=box>Trễ lịch không chứng minh người dùng đã qua đời. Không có thư hay cảnh báo thật nào được gửi. Xóa dữ liệu trình duyệt sẽ làm mất thư.</div>')}
 function simulate(step=0,i=0){
+if(state.pauseAll)return show('Chạy thử đang tạm dừng','<p>Mọi lời nhắn đã được tạm dừng. Vào Tài khoản → Tạm dừng tất cả để tiếp tục.</p>')
 let list=state.letters.filter(l=>!l.pause),l=list[i],d=state.days
 if(!l)return show('Chạy thử','<p>Hãy tạo thư hoặc bỏ tạm dừng ít nhất một thư.</p>')
 const x=l.address==='X',blocked=x&&d+7>28
-let stages=[['Chọn thư để thử','Bạn sẽ đóng vai người gửi và hai người xác minh. Mô phỏng bắt đầu ở ngày 0, độc lập với lịch thật.','Bỏ lỡ lịch xác nhận'],['Ngày '+d+' · Trễ lịch','Giả lập nhắc lại và liên hệ người thân. Thư vẫn được giữ kín.','Giả lập người thứ nhất xác minh'],['Đã xác minh 1/2','Chỉ một người xác minh. Thư vẫn bị giữ lại.','Giả lập người thứ hai xác minh'],['Chờ thêm 7 ngày','Giả sử hai người đã xác minh cùng ngày. Trong thời gian chờ, bạn có thể hủy.', 'Tua nhanh 7 ngày'],['Ngày '+(d+7)+(blocked?' · Dừng đăng X':' · Xem trước'),blocked?'Đã vượt giới hạn thử nghiệm 28 ngày của app. Không đăng và không tự đổi kênh.':l.kind?'Gửi đến '+safe(l.address)+(step===4?bubbles(l.body,l.kind==='dm',false,l.files||[]):''):(x?'Bản xem trước trên X':'Thư thử đến '+safe(l.address))+'<div class=box>'+safe(l.body)+'</div><div class=gallery>'+(step===4&&!blocked?gallery(l.files||[]):'')+'</div>','Kết thúc']]
-if([1,2].includes(step)&&state.contacts?.[step-1])stages[step][2]='Giả lập '+safe(state.contacts[step-1])+' xác minh'
+let stages=[['Chọn thư để thử','Bạn sẽ đóng vai người gửi và hai người xác minh. Mô phỏng bắt đầu ở ngày 0, độc lập với lịch thật.','Bỏ lỡ lịch xác nhận'],['Ngày '+d+' · Trễ lịch','Giả lập nhắc lại và liên hệ người thân. Thư vẫn được giữ kín.','Giả lập người thứ nhất xác minh'],['Đã xác minh 1/2','Chỉ một người xác minh. Thư vẫn bị giữ lại.','Giả lập người thứ hai xác minh'],['Chờ thêm 7 ngày','Giả sử hai người đã xác minh cùng ngày. Trong thời gian chờ, bạn có thể hủy.', 'Tua nhanh 7 ngày'],['Ngày '+(d+7)+(blocked?' · Dừng đăng X':' · Xem trước'),blocked?'Đã vượt giới hạn thử nghiệm 28 ngày của app. Không đăng và không tự đổi kênh.':l.kind?'Gửi đến '+safe(l.address)+(step===4?bubbles(unpackThread(l)):''):(x?'Bản xem trước trên X':'Thư thử đến '+safe(l.address))+'<div class=box>'+safe(l.body)+'</div><div class=gallery>'+(step===4&&!blocked?gallery(l.files||[]):'')+'</div>','Kết thúc']]
+if([1,2].includes(step)&&state.contacts?.[step-1])stages[step][2]='Đóng vai '+safe(state.contacts[step-1])+' xác minh'
 const [title,msg,next]=stages[step]
-show(title,`<p class=muted>Mô phỏng · Không gửi thật</p>${step?'<b>'+safe(l.subject)+'</b>':'<select aria-label="Chọn thư" id=choice>'+list.map((a,j)=>'<option value='+j+'>'+safe(a.subject)+'</option>').join('')+'</select>'}<p>${msg}</p><div class=actions><button class=dark id=next>${next}</button>${step>0&&step<4?'<button onclick="show(\'Đã hủy mô phỏng\',\'<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>\')">Tôi vẫn ổn · Hủy</button>':''}</div>`)
+show(title,`<p class=muted>Mô phỏng · Không gửi thật · Bạn đóng vai cả hai người xác minh</p>${(state.contacts||[]).length<2?'<p role=status>Chưa có đủ hai biệt danh mẫu; bạn vẫn có thể thử cả hai vai.</p>':''}${step?'<b>'+safe(l.subject)+'</b>':'<select aria-label="Chọn thư" id=choice>'+list.map((a,j)=>'<option value='+j+'>'+safe(a.subject)+'</option>').join('')+'</select>'}<div>${msg}</div><div class=actions><button class=dark id=next>${next}</button>${step>0&&step<4?'<button onclick="show(\'Đã hủy mô phỏng\',\'<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>\')">Tôi vẫn ổn · Hủy</button>':''}</div>`)
 $('next').onclick=()=>step===4?finishTest(l,blocked):simulate(step+1,step?i:+$('choice').value)
 }
 function cancelDemo(){show('Đã hủy mô phỏng','<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>')}
@@ -686,7 +894,7 @@ const shortcuts=[
  ['Email','mail',()=>edit()],
  ['SMS','chat',()=>messageEditor()],
  ['Bài đăng X','pen',()=>{edit();switchMode(true)}],
- ['Tin riêng X','x',()=>{messageEditor();messageMode(true)}],
+ ['Tin riêng X','x',()=>messageEditor(-1,true)],
  ['Người thân','people',()=>move(2)],
  ['Hộp thư','inbox',()=>move(1)],
  ['Chạy thử','play',()=>simulate()],
@@ -770,15 +978,15 @@ const features=[
  ['chat','SMS','Viết tin ngắn cho số điện thoại','Bạn muốn để lại một lời nhắn ngắn chỉ gồm chữ, chẳng hạn một lời cảm ơn.',[
  'Nhập số điện thoại mẫu ở mục SMS điện thoại.',
  'Viết tin nhắn và theo dõi bộ đếm. Dấu tiếng Việt có thể làm giảm số ký tự vừa một SMS.',
- 'Đọc lại số nhận rồi nhấn Lưu tin nhắn.'],'Bản thử không dùng SIM và không tính phí SMS.',shortcuts[1][2]],
+ 'Bấm Gửi để thêm từng tin, kiểm tra số rồi bấm Lưu nháp.'],'Bản thử không dùng SIM và không tính phí SMS.',shortcuts[1][2]],
  ['x','Bài đăng X','Soạn lời nhắn công khai','Bạn muốn viết một lời cảm ơn chung cho bạn bè thay vì gửi riêng từng người.',[
  'Viết nội dung và theo dõi bộ đếm ký tự.',
  'Thêm ảnh hoặc video nếu cần. Kiểm tra phần xem trước và gỡ tệp chọn nhầm.',
  'Chọn Lưu bài đăng rồi tìm lại ở bộ lọc Bài X trong Hộp thư.'],'Bài đăng chỉ được lưu trên thiết bị. Không đưa thông tin riêng tư vào bài viết công khai.',shortcuts[2][2]],
- ['x','Tin riêng X','Tách lời nhắn thành nhiều tin','Bạn muốn gửi riêng cho một người và chia câu chuyện dài thành từng đoạn dễ đọc.',[
+ ['x','Tin riêng X','Soạn hội thoại nháp','Bạn muốn gửi riêng cho một người và chia câu chuyện dài thành từng đoạn dễ đọc.',[
  'Nhập tên người nhận mẫu bắt đầu bằng @.',
- 'Viết đoạn đầu, bấm Tách tin rồi viết tiếp. Bạn cũng có thể gõ // trên một dòng riêng.',
- 'Mở Xem trước tin nhắn, kiểm tra thứ tự các đoạn rồi lưu.'],'Xem bộ đếm của từng đoạn để biết tin nào cần rút ngắn.',shortcuts[3][2]]
+ 'Chọn + để thêm ảnh, tệp hoặc dùng Camera. Bấm Gửi (↑) để thêm một tin nháp.',
+ 'Chạm để sửa, nhấn giữ hoặc bấm ••• để xóa hay di chuyển tin rồi bấm Lưu nháp.'],'Xem bộ đếm của từng đoạn để biết tin nào cần rút ngắn.',shortcuts[3][2]]
 ]
 function readFeature(i){
  listY=scrollY
@@ -812,19 +1020,20 @@ function navContent(contacts){
  ['people','Người thân',contacts.length+' liên hệ mẫu','move(2)'],
  ['time','Lịch xác nhận','Mỗi '+state.days+' ngày','settings()'],
  ['play','Chạy thử','Mô phỏng quá trình chuyển thư','simulate()'],
- ['inbox','Dữ liệu và bảo mật','Kiểm tra cách lưu bản nháp','privacy()'],
+['inbox','Dữ liệu trên thiết bị','Xuất, nhập hoặc xóa toàn bộ','deviceData()'],
  ['compass','Hướng dẫn','Cách soạn và chạy thử','guide()'],
  ['me','Hồ sơ',state.name||'Đặt tên hiển thị','profile()'],
  [state.night?'moon':'sun','Giao diện',state.night?'Chuyển sang sáng':'Chuyển sang tối','toggleNight()'],
  ['pen','Nội dung tạm dừng',state.letters.filter(l=>l.pause).length+' mục','move(1);filter=4;drawLetters()']
  ]
+ actions.push(['time','Tạm dừng tất cả',state.pauseAll?'Đang tạm dừng':'Chạy thử đang bật','pauseAll()'])
  if(page===6){
  $('other').innerHTML='<h2 class=section>Giao dịch</h2><p class=muted>Lịch sử 50 lần chạy thử gần nhất trên thiết bị. Không gửi thật hoặc thu phí.</p><div class=group>'+(state.runs?.map(r=>'<p><b>'+safe(r.channel)+' · '+(r.blocked?'Đã chặn':'Đã mô phỏng')+'</b><br><small>'+date(r.time)+'</small></p>').join('')||'<p>Chưa có lần chạy thử nào hoàn tất.</p>')+'</div><button class=dark onclick="simulate()">Chạy thử</button>'
  return
  }
  actions.push(['tune','Cài đặt','Giao diện, lịch và dữ liệu','move(5)'],['inbox','Hộp thư','Tất cả thư và tin nhắn','move(1)'],['pen','Menu Soạn','Sắp xếp tính năng','order=[...(state.shortcuts||[0,1,2,3])];arrange()'])
  if(page>=3){
- const ids=page===3?[5,8,0,9,3]:[6,10,1,5,3,4]
+ const ids=page===3?[5,8,9,0,10,3]:[6,8,3,1,9,10,4]
  $('other').innerHTML='<h2 class=section>'+['Tài khoản','Khám phá','Cài đặt'][page-3]+'</h2><div class=group>'+ids.map(i=>item(...actions[i])).join('')+'</div>'
  }
 }
@@ -894,5 +1103,6 @@ function contact(i=-1){
  cs[i<0?cs.length:i]=n;save('Đã lưu liên hệ mẫu')}
  if(i>=0)$('remove').onclick=()=>{if(confirm('Xóa liên hệ mẫu?')){cs.splice(i,1);save('Đã xóa liên hệ')}}
 }
+try{const saved=localStorage.getItem(key);if(saved)state=normalizeState(JSON.parse(saved))}catch{state=emptyState()}
 document.body.inert=true;start()
 </script></html>
