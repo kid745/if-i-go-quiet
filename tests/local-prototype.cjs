@@ -15,7 +15,7 @@ function load(start, end) {
 load('const emptyState=', 'const safe=')
 load('function chatAddress(', 'const maxRecipients')
 load('const methods=', 'function verifyDraft')
-load('function accountId(', 'function auth(')
+load('function accountId(', 'let accountKey=')
 const {accountId, passwordHash, normalizeState} = context
 assert.equal(accountId(' Demo@Example.com '), 'demo@example.com')
 assert.equal(accountId('+84 901-234-567'), '+84901234567')

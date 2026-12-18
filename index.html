@@ -1,4 +1,4 @@
-<!doctype html><html lang="vi"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>If I Go Quiet · Hộp thư</title>
+<!doctype html><html lang="vi" class=locked><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>If I Go Quiet · Hộp thư</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#193e39;font:15px/1.55 Arial,sans-serif}main,header{width:min(1080px,91%);margin:auto}header,.row,nav,button,.brand{display:flex;align-items:center;gap:12px}header,.row{justify-content:space-between}header{height:92px}.brand,h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0;line-height:1.18}.brand{font-size:26px;letter-spacing:-1px}.brand svg{width:38px}button,input,textarea,select{font:inherit;color:inherit;border-radius:11px;border:1px solid #d6ded7;background:white;padding:11px 16px}button{cursor:pointer;font-weight:600;font-size:14px;justify-content:center}button:hover{filter:brightness(.95)}button:active{transform:translateY(1px)}.dark{background:#185349;color:white;border-color:transparent}.plain{background:transparent;border:none;padding:8px}.hero{background:linear-gradient(110deg,#e4eee5,#f5ecd6);position:relative;border-radius:24px;overflow:hidden;padding:42px 5%}.hero>svg{position:absolute;right:0;bottom:0;height:100%;width:70%}.content{position:relative}h1{font-size:clamp(35px,4.4vw,56px);letter-spacing:-1.6px;margin:13px 0}small,.muted,footer{color:#576e68;font-size:13px}.label{font-size:11px;letter-spacing:2px;font-weight:bold}.dot{display:inline-block;width:9px;height:9px;background:#42806a;border-radius:50%;margin-right:7px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.section{margin:38px 0 20px}h2{font-size:31px;letter-spacing:-.7px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}article{background:#fff;border:1px solid #e3e4de;border-radius:19px;padding:23px;min-width:0;overflow-wrap:anywhere}article h3{font-size:24px;margin:20px 0 7px}article p{margin:0;color:#60726e}.stamp{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:#fae6d6;color:#9b5837}article:nth-child(2n) .stamp{background:#e1eee6;color:#32604e}article:nth-child(3n) .stamp{background:#eae6f5;color:#71648c}.tag{padding:4px 11px;border-radius:30px;background:#f5f4ef;font-size:12px}.bottom{border-top:1px solid #eee;padding-top:13px;margin-top:22px}footer{text-align:center;padding:28px 0}dialog{border:none;border-radius:22px;padding:28px;color:inherit;width:min(510px,94%);max-height:92dvh}dialog::backdrop{background:#132f2c77;backdrop-filter:blur(3px)}label{display:block;font-weight:bold;font-size:14px;margin:15px 0}input,textarea,select{margin-top:5px;width:100%;font-weight:400;padding:10px}textarea{resize:vertical;min-height:125px}.danger{color:#a34336}.box{background:#f4f6f1;border-radius:13px;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173e36;color:white;border-radius:14px;padding:12px 18px;width:max-content;max-width:90%}button svg{width:19px;height:19px}input[type=checkbox]{width:auto} @media(max-width:680px){header{height:76px}.brand{font-size:21px;gap:6px}.brand svg{width:29px}nav{gap:0}nav button{padding:8px;font-size:12px}.hero{padding:26px 20px 126px}.hero>svg{height:155px;width:100%}.section{margin:26px 0 15px}h2{font-size:25px}button{padding:10px 12px}.actions{gap:6px}dialog{padding:20px}}
 dialog:has(#editor){width:min(600px,96%);padding:22px}
@@ -135,7 +135,7 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 #quick i{width:52px;height:52px;background:var(--panel);color:var(--ink)}
 }
 @media(max-width:630px){
-header{height:70px}.brand{font-size:20px}.tools button{width:37px;min-height:37px}.hero{padding:24px 19px;min-height:229px;border-radius:24px}
+header{height:80px;padding-bottom:10px}.brand{font-size:20px}.tools button{width:37px;min-height:37px}.hero{padding:24px 19px;min-height:229px;border-radius:24px}
 .hero img{width:44%;right:-6%;top:0;height:65%}
 .hero .content{max-width:100%;width:100%}.hero .label{font-size:12px}
 h1{font-size:clamp(23px,6.6vw,34px);max-width:65%;line-height:1.12;margin-top:17px}
@@ -150,9 +150,16 @@ header{gap:14px}
 #finder svg{flex:none}#search{font-size:16px;min-width:0;background:transparent;margin:0;border:0;padding:12px 3px;color:var(--ink)}
 #finder:focus-within{box-shadow:0 0 0 2px #82a9ff}
 #countryPicker{position:relative}
-#countryPicker svg{width:26px;background:white;box-shadow:0 0 0 1px #8883;border-radius:3px}
-#country{flex-direction:column;gap:2px;font-size:11px;min-width:40px}
-#countries{position:absolute;right:0;top:100%;padding:6px;background:var(--panel);border-radius:16px;box-shadow:0 5px 25px #0003;z-index:20}
+#countryPicker svg{width:26px;height:26px;flex:none;background:white;box-shadow:0 0 0 1px #8883;border-radius:50%;overflow:hidden}
+.tools{--tool-size:42px}
+@media(max-width:630px){.tools{--tool-size:37px}}
+#country,#moonToggle{width:var(--tool-size);height:var(--tool-size);min-height:0;border-radius:50%}
+#countryPicker #country svg{width:100%;height:100%}
+#country{position:relative;background:transparent}
+#country span{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;font-size:11px;line-height:13px;font-weight:600;color:var(--ink)}
+#country span:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+#country[aria-expanded=true] span:after{transform:translateY(1px) rotate(225deg)}
+#countries{position:absolute;right:0;top:calc(100% + 21px);padding:6px;background:var(--panel);border-radius:16px;box-shadow:0 5px 25px #0003;z-index:20}
 #countries button{width:96px;padding:8px}
 #countries [aria-checked=true],.runDraft{color:var(--blue);background:var(--chip)}
 .draftRow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
@@ -281,11 +288,6 @@ body:has(#wheel[open]){overflow:hidden}
 #chat :focus-visible,.chatSheet :focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 @media(max-width:560px){#modal:has(#chat){height:100dvh;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;padding:10px}}
 @media(max-height:530px){#modal:has(#chat)>.row h2,#identity{display:none}#modal:has(#chat)>.row{position:absolute;right:10px;top:12px}#chat .modes{margin-right:50px}#chat{gap:3px}}
-#authForm button{width:100%;margin:8px 0;min-height:44px}
-#authForm input{font-size:16px}
-.passwordBox{display:flex;align-items:center;gap:6px}
-#authForm #reveal{width:72px}
-#authForm [role=alert]:empty{display:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .stats div{background:var(--panel);border-radius:16px;padding:12px 14px}
 .stats dt{color:var(--dim);font-size:13px}
@@ -295,10 +297,103 @@ body:has(#wheel[open]){overflow:hidden}
 .managed .entry i{display:none}
 .managed .danger{padding:6px;border:none}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
-</style>
-<div id="boot" class="box" role="alert">Nếu các nút không phản hồi, hãy mở đường dẫn web bằng Chrome hoặc Safari và bật JavaScript. Trình xem tệp có thể chỉ hiển thị giao diện.</div><header><div class=brand><svg viewBox="0 0 36 32" fill="none"><path d="M18 16C12 3 2 6 2 16S12 29 18 16 34 3 34 16 24 29 18 16" stroke="#406bff" stroke-width="4.6"/></svg>If I Go Quiet</div>
+.runInfo,.runBody{background:var(--paper);padding:16px;border-radius:18px;margin:14px 0;overflow-wrap:anywhere}
+.runInfo small,.runInfo b{display:block;color:var(--blue)}
+.runInfo p{margin:8px 0 0}.runBody{white-space:pre-wrap;max-height:25dvh;overflow:auto}
+.runActions button{min-height:46px;justify-content:center}.runActions .dark{flex:1}
+
+html.locked body>:not(#gate){display:none!important}
+#gate:not([open]){display:none}
+#gate[open]{display:grid;place-items:center;max-width:none;max-height:none;width:100%;height:100dvh;margin:0;padding:18px;background:var(--paper);border-radius:0}
+#unlockForm button{margin-top:10px;min-height:44px}
+#modal .group{background:var(--paper);padding:0 14px;margin-block:12px}
+#modal .group .entry{background:transparent}
+#modal .group .entry small{white-space:normal}
+#modal .group .entry b{overflow-wrap:anywhere}
+#modal .group p{padding:10px 0}
+#modal .group p+p{border-top:1px solid var(--line)}
+#modal .actions{flex-wrap:wrap}
+#unlockForm{width:min(380px,100%);padding:26px;border-radius:26px;background:var(--panel);box-shadow:0 12px 42px #13224c0c}
+#unlockForm i{display:grid;place-items:center;border-radius:50%;width:52px;height:52px;background:var(--chip);color:var(--blue)}
+#unlockForm button,#personal>.dark,#lockForm button{width:100%;justify-content:center}
+#gate input,#lockForm input,#personal input,#linkForm input{font-size:16px}
+#modal:has(#linkForm) .actions{flex-wrap:wrap}
+#modal h3{overflow-wrap:anywhere}
+#dayChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+#dayChoices button{padding:8px 0;justify-content:center;font-size:13px;background:var(--paper);border:0;min-height:41px}
+#dayChoices [aria-pressed=true]{background:#214dde;color:white}
+#schedule input{font-size:16px}
+#schedule .dark{width:100%;justify-content:center}
+#dayPreview{font-size:14px;color:var(--dim)}
+#waitFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#waitFields input{min-width:0;width:100%;text-align:center;padding:12px 4px;font-size:16px}
+#waitPreview{font-size:14px;color:var(--dim)}
+.accountBack{display:inline-flex;gap:6px;background:transparent;color:var(--blue);border:0;padding:6px 0;margin:6px 0 0;min-height:40px;font-size:15px}
+.accountBack svg{width:17px;height:17px;transform:rotate(180deg)}
+.accountBack+.section{margin:6px 0 16px}
+.accountPanel{border-radius:22px;background:var(--panel);padding:20px;overflow-wrap:anywhere}
+.accountPanel form>label:first-child{margin-top:0}
+.accountPanel input{margin-top:6px}
+.accountPanel .dark{min-height:46px;justify-content:center}
+.accountPanel .group{padding:0;background:transparent}
+.accountPanel .runInfo{margin-top:0}
+.accountPanel h3{font-size:17px}
+#addPerson{width:100%;justify-content:center}
+#personForm input,#personForm select{font-size:16px}
+#personForm .dark{flex:1;justify-content:center}
+#verifierForm select,#verifierForm input:not([type=checkbox]){font-size:16px;min-width:0;width:100%}
+#verifierForm h3{font-size:15px;margin:18px 0 0;color:var(--blue)}
+#verifierForm .rememberPerson{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer}
+.rememberPerson input{width:19px;height:19px;flex:none;margin:0;accent-color:#214dde}
+#verifierForm .muted{font-size:14px;line-height:1.5}
+#verifierForm .actions{justify-content:space-between}
+#verifierForm .dark{flex:1;justify-content:center}
+#addNewVerifier{margin-top:12px;color:var(--blue);background:var(--chip);border:0}
+.badge.sos,.sosNote,#sosBanner{background:#ffeedf;color:#893a13}
+.night :is(.badge.sos,.sosNote,#sosBanner){background:#37251e;color:#ffc69e}
+#emergency{max-width:620px;margin:auto}
+#emergency>p:first-child{margin-top:0}
+.sosNote,#sosBanner{padding:14px;border-radius:17px;font-size:14px}
+#emergency h3{margin:24px 0 10px}
+.sosTimes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sosTimes button,#emergency>button{justify-content:center;min-height:44px}
+.sosTimes button{background:var(--paper);border:0;padding:6px}
+.sosTimes [aria-pressed=true]{background:#214dde;color:white}
+#emergency>button{width:100%;margin-bottom:10px}
+#emergency input,#emergency textarea,#emergency select{font-size:16px}
+#emergency .sosToggle,#sosBanner{display:flex;align-items:center;gap:10px}
+#emergency .sosToggle{min-height:44px;margin:0;font-weight:550}
+.sosToggle input{margin:0;width:20px;height:20px;accent-color:#214dde}
+.sosToggle:has(:disabled){opacity:.4}
+#emergency small{display:block;color:var(--dim)}
+#sosBanner,.sosStrip{position:sticky;top:0;z-index:30;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;box-shadow:0 3px 12px #10182912}
+#sosBanner{margin:auto;width:min(100%,1000px);border-radius:0 0 17px 17px}
+#sosView,.sosStrip span{display:flex;align-items:center;gap:8px;font-weight:600}
+#sosTime,.sosStrip strong{font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+#sosBanner #sosStop,.sosStrip button{border:0;border-radius:24px;color:white;background:#214dde;font-size:13px;min-height:40px;padding:8px 12px;white-space:nowrap}
+.sosStrip{display:flex;align-items:center;flex:none;font-size:13px;background:#ffeedf;color:#893a13;border-radius:14px;margin-bottom:6px}
+.night .sosStrip{background:#37251e;color:#ffc69e}
+html:has(#sosBanner:not([hidden])){scroll-padding-top:70px}
+@media(max-width:350px){#sosBanner,.sosStrip{gap:2px;padding-inline:5px}#sosTime,.sosStrip strong{font-size:17px}}
+#sosView{background:transparent;color:inherit;border:0}
+#sosBanner button{padding:8px;font-size:13px}
+#sosClock{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:16px;color:var(--blue)}
+.sosTarget{padding:10px 0;border-bottom:1px solid var(--line)}
+#sosPage{max-width:540px;margin:auto}
+.sosHero{border-radius:26px;padding:24px 16px;text-align:center;background:var(--panel)}
+#sosPage .sosNote{margin:16px 0}
+#sosPage #sosClock{font-size:clamp(54px,16vw,84px);line-height:1.25;letter-spacing:-.04em}
+.sosHero button{background:#214dde;color:white;width:100%;justify-content:center;padding:15px;border:0}
+#dock #make[aria-pressed=true]{color:var(--blue)}
+.entry.betaNetwork:disabled{opacity:1;cursor:not-allowed;color:var(--dim)}
+.betaNetwork .badge{opacity:.65}
+.entry.betaNetwork em{color:var(--blue);background:var(--chip);font-style:normal}
+</style><dialog id=gate></dialog>
+<div id="boot" class="box" role="alert">Nếu các nút không phản hồi, hãy mở đường dẫn web bằng Chrome hoặc Safari và bật JavaScript. Trình xem tệp có thể chỉ hiển thị giao diện.</div> <div id=sosBanner hidden><button id=sosView onclick="move(14)"><span id=sosText>Khẩn cấp · Thử</span><strong id=sosTime role=timer></strong></button><button id=sosStop onclick="stopEmergency(true)">Tôi vẫn ổn</button></div>
+<header><div class=brand><svg viewBox="0 0 36 32" fill="none"><path d="M18 16C12 3 2 6 2 16S12 29 18 16 34 3 34 16 24 29 18 16" stroke="#406bff" stroke-width="4.6"/></svg>If I Go Quiet</div>
 <label id=finder><span id=lens></span><input id=search type=search placeholder="Tìm thư, tin nhắn…" oninput="searchAll()" onkeydown="if(event.key==='Enter'){searchAll();this.blur()}" aria-label="Tìm kiếm"></label><div class=tools><div id=countryPicker><button id=country aria-haspopup=menu aria-expanded=false aria-controls=countries></button><div hidden id=countries role=menu aria-label="Quốc gia"></div></div><button id=moonToggle onclick="toggleNight()" aria-label="Đổi sáng tối"></button></div></header>
 <main>
+
 <div id=dashboard>
 <div class=hero><img src="loop.webp" alt=""><div class=content>
 <div class=label><span class=dot></span><span id=period></span></div>
@@ -321,7 +416,7 @@ let state={days:7,last:null,letters:[
 const emptyState=()=>({days:7,last:null,letters:[],contacts:[],runs:[],pauseAll:false})
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
 function normalizeState(raw,importing=false){
- if(!plain(raw)||!Array.isArray(raw.letters)||!Number.isInteger(raw.days)||![1,3,7,14,28,30,60].includes(raw.days)||!(raw.last===null||Number.isFinite(raw.last)&&raw.last>=0))throw Error('Cấu trúc lịch hoặc lời nhắn không hợp lệ.')
+ if(!plain(raw)||!Array.isArray(raw.letters)||!Number.isInteger(raw.days)||raw.days<1||raw.days>365||!(raw.last===null||Number.isFinite(raw.last)&&raw.last>=0))throw Error('Cấu trúc lịch hoặc lời nhắn không hợp lệ.')
  if(raw.letters.length>1000)throw Error('Quá nhiều lời nhắn.')
  const str=(v,max)=>typeof v==='string'&&v.length<=max
  const letters=raw.letters.map(l=>{
@@ -363,12 +458,17 @@ const date=t=>new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit
 function render(){
 const due=state.last+state.days*day
 const confirmed=!!state.last && Date.now()<due
-$('checkButton').disabled=confirmed
-$('checkButton').style.display=confirmed?'none':''
-$('thanks').hidden=!confirmed
+const ownDue=state.last&&!state.pauseAll&&state.letters.some(l=>!l.pause&&l.waitMinutes&&Date.now()>=state.last+l.waitMinutes*60000)
+$('checkButton').disabled=confirmed&&!ownDue
+$('checkButton').style.display=confirmed&&!ownDue?'none':''
+$('thanks').hidden=!confirmed||!!ownDue
 $('status').textContent=confirmed?'Cảm ơn đã xác nhận.':state.last?'Đến lúc xác nhận rồi':'Bạn vẫn ổn chứ?'
 $('sub').textContent=state.last?'Hẹn bạn lần tới vào '+date(due):'Xác nhận mỗi '+state.days+' ngày để bắt đầu lịch cá nhân.'
 if(!state.last)$('sub').textContent='Chạm để bắt đầu lịch của bạn.'
+else if(confirmed&&ownDue){
+ $('status').textContent='Có lời nhắn đến hạn'
+ $('sub').textContent='Thời gian chờ riêng đã hết. Lịch chung vẫn giữ nguyên.'
+}
 else if(!confirmed)$('sub').textContent='Đã đến hạn '+date(due)
 dashboard()
 }
@@ -541,9 +641,34 @@ async function save(msg){
  document.body.inert=false;modal.close();render()
  $('notice').textContent=msg;$('notice').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('notice').hidden=true,5000)
 }
-function show(title,inner){modal.setAttribute("aria-label",title);modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=plain aria-label="Đóng" onclick="modal.close()">✕</button></div>'+inner;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function show(title,inner){modal.setAttribute("aria-label",title);modal.innerHTML='<div class=row><h2>'+title+'</h2><button class=plain aria-label="Đóng" onclick="modal.close()">✕</button></div>'+inner;if(!modal.open)modal.showModal();syncEmergencyStrip($('sosBanner').hidden?'':$('sosTime').textContent);modal.scrollTop=0}
 function checkin(){state.last=Date.now();save('Đã đặt lại lịch xác nhận')}
-function settings(){show('Lịch xác nhận',`<label>Bao lâu bạn muốn xác nhận một lần?<select id=days>${[1,3,7,14,28,30,60].map(d=>'<option '+(d===state.days?'selected':'')+' value='+d+'>'+d+' ngày</option>').join('')}</select></label><p>Đổi lịch sẽ tính từ lần xác nhận gần nhất. Bản thử chỉ hiển thị hạn khi mở app, chưa gửi nhắc nhở.</p><button class=dark onclick="state.days=+$('days').value;save('Đã lưu lịch')">Lưu lịch</button>`)}
+function settings(){
+ show('Lịch xác nhận',`<form id=schedule novalidate>
+ <p>Bạn muốn ứng dụng chờ bao nhiêu ngày kể từ lần cuối bạn bấm “Tôi vẫn ổn”?</p>
+ <div id=dayChoices>${[1,3,7,10,14,28,30,60].map(n=>'<button type=button data-days="'+n+'">'+n+' ngày</button>').join('')}</div>
+ <label>Số ngày chờ<input id=days type=number inputmode=numeric min=1 max=365 step=1 required value="${state.days}" aria-describedby=dayPreview></label>
+ <p id=dayPreview aria-live=polite></p><button class=dark>Lưu lịch</button></form>`)
+ const field=$('days'),choices=$('dayChoices').querySelectorAll('button')
+ function preview(){
+  const n=field.valueAsNumber,valid=field.validity.valid&&Number.isInteger(n)
+  choices.forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.days===n))
+  field.setAttribute('aria-invalid',!valid)
+  $('schedule').querySelector('.dark').disabled=!valid
+  const due=state.last+n*day
+  $('dayPreview').textContent=!valid?'Nhập số ngày nguyên từ 1 đến 365.':!state.last?'Lịch bắt đầu khi bạn bấm “Tôi vẫn ổn” lần đầu.':(due<=Date.now()?'Lịch mới đã đến hạn từ ':'Hạn xác nhận tiếp theo là ')+date(due)+'.'
+  return valid
+ }
+ choices.forEach(btn=>btn.onclick=()=>{field.value=btn.dataset.days;preview()})
+ field.oninput=preview
+ $('schedule').onsubmit=e=>{
+  e.preventDefault()
+  if(!preview())return
+  state.days=field.valueAsNumber
+  save('Đã lưu lịch xác nhận mỗi '+state.days+' ngày')
+ }
+ preview()
+}
 function pauseAll(){
  const paused=!!state.pauseAll
  show('Tạm dừng tất cả',`<p>${paused?'Mọi lời nhắn đang bị loại khỏi Chạy thử.':'Tạm dừng sẽ loại mọi lời nhắn khỏi Chạy thử, kể cả thư mới lưu. Lịch xác nhận vẫn tiếp tục.'}</p><button class="${paused?'dark':'danger'}" id=pauseAllButton>${paused?'Tiếp tục Chạy thử':'Tạm dừng tất cả'}</button>`)
@@ -597,8 +722,10 @@ function strDate(s){return typeof s==='string'&&Number.isFinite(Date.parse(s))}
 async function deleteAllData(){
  if(!confirm('XÓA VĨNH VIỄN trên trình duyệt này: mọi lời nhắn, tệp đính kèm, người thân, lịch xác nhận, lịch sử chạy thử, hồ sơ, quốc gia, mọi tài khoản thử và phiên đăng nhập. Không thể hoàn tác. Bạn chắc chắn muốn xóa?'))return
  try{await persistReplacement(emptyState());state=emptyState()
+ for(const k of Object.keys(localStorage))if(k.startsWith('quiet-profile-v2:'))localStorage.removeItem(k)
  for(const k of [accountsKey,sessionKey,'quiet-country'])localStorage.removeItem(k)
- resetCountry()
+ accountKey='quiet-profile-v2:demo'
+ scheduleIdle();resetCountry()
  modal.close();move(0);alert('Đã xóa toàn bộ dữ liệu trên trình duyệt này.')}catch(e){$('dataError').textContent='Không xóa được: '+e.message}
 }
 const delimiter=/^[ \t]*\/\/[ \t]*$/m, dmLimit=10000
@@ -721,12 +848,12 @@ const flags={
 }
 function setupCountry(){
  const trigger=$('country'),menu=$('countries')
- const flag=c=>'<svg aria-hidden="true" viewBox="0 0 30 20">'+flags[c]+'</svg>'
+ const flag=c=>'<svg aria-hidden="true" viewBox="5 0 20 20">'+(c==='CN'?'<g transform="translate(5 3)">'+flags[c]+'</g><rect x="5" width="20" height="3.1" fill="#de2910"/>':c==='KR'?'<g transform="translate(3 2) scale(.8)">'+flags[c]+'</g>':flags[c])+'</svg>'
  let code='VN'
  try{const saved=localStorage.getItem('quiet-country');if(Object.hasOwn(flags,saved))code=saved}catch{}
  function close(){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
  function paint(){
-  trigger.innerHTML=flag(code)+'<span>'+code+' ▾</span>'
+  trigger.innerHTML=flag(code)+'<span>'+code+'</span>'
   trigger.setAttribute('aria-label','Chọn quốc gia, hiện tại '+code)
   menu.innerHTML=Object.keys(flags).map(c=>'<button role=menuitemradio aria-checked="'+(c===code)+'" data-code="'+c+'">'+flag(c)+c+'</button>').join('')
  }
@@ -763,10 +890,10 @@ function wireX(post,dirty){
   else edit(-1,true)
  }
 }
-const methods={phone:'Số điện thoại',gmail:'Gmail',x:'Tên X'}
+const methods={phone:'Số điện thoại',gmail:'Email',x:'X'}
 function validIdentifier(method,id){
  return typeof id==='string'&&id.length<=100&&(
-  method==='gmail'?/^[a-z0-9](?:[a-z0-9.]*[a-z0-9])?@gmail\.com$/i.test(id)&&!id.includes('..'):
+  method==='gmail'?/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(id)&&!id.includes('..'):
   method==='phone'||method==='x'?!!id&&chatAddress(id,method==='x')===id:false)
 }
 function channelOf(l){
@@ -776,9 +903,15 @@ function draftFields(l){
  const channel=channelOf(l),type=l.kind||(l.address==='X'?'post':'email')
  if((l.channel!==undefined&&l.channel!==channel)||(l.type!==undefined&&l.type!==type))throw Error('Kênh của bản nháp không hợp lệ.')
  const v=l.verifier
+ if(l.waitMinutes!==undefined&&(!Number.isSafeInteger(l.waitMinutes)||l.waitMinutes<1||!Number.isFinite(new Date(Date.now()+l.waitMinutes*60000).getTime())))throw Error('Thời gian chờ không hợp lệ.')
  if(v!==undefined&&(!plain(v)||v.verified!==true||!validIdentifier(v.method,v.identifier)))throw Error('Người xác nhận thay không hợp lệ.')
- return {channel,type,...(v?{verifier:{method:v.method,identifier:v.identifier,verified:true}}:{})}
+ return {channel,type,...(l.waitMinutes!==undefined?{waitMinutes:l.waitMinutes}:{}),...(v?{verifier:{method:v.method,identifier:v.identifier,verified:true}}:{})}
 }
+function waitParts(n){return [Math.floor(n/1440),Math.floor(n/60)%24,n%60]}
+function waitLabel(n){
+ return waitParts(n).map((v,i)=>v?v+' '+['ngày','giờ','phút'][i]:'').filter(Boolean).join(' ')
+}
+function draftWait(l){return l.waitMinutes??state.days*1440}
 function verifyDraft(draft,i){
  const panel=document.createElement('dialog')
  panel.setAttribute('aria-labelledby','verifyTitle')
@@ -786,34 +919,129 @@ function verifyDraft(draft,i){
  document.body.append(panel)
  let interval,method=state.letters[i]?.verifier?.method||'phone',identifier=state.letters[i]?.verifier?.identifier||''
  panel.onclose=()=>{clearInterval(interval);panel.remove()}
+ let wait=state.letters[i]?.waitMinutes
+ const post=draft.address==='X',action=post?'Đăng ngay':'Gửi ngay'
+ function immediate(){
+  if(state.pauseAll||draft.pause){
+   $('waitPreview').textContent='Đang tạm dừng. Hãy bỏ tạm dừng để tiếp tục.'
+   return
+  }
+  const body=draft.kind?unpackThread(draft).map(r=>r.text).join('\n'):draft.body
+  panel.innerHTML=`<h2 id=verifyTitle>${action}?</h2>
+  <div class=runInfo><small>${channelOf(draft)}</small><b>${post?'Công khai trên X':safe(draft.address)}</b></div>
+  <div class=runBody>${safe(body)}</div>
+  ${draft.files?.length?'<p>'+draft.files.length+' tệp đính kèm</p>':''}
+  <p>Không chờ xác nhận. Đây là thao tác mô phỏng.</p>
+  <div class=actions><button id=cancelNow>Quay lại</button><button class=dark id=confirmNow>${action}</button></div>`
+  $('cancelNow').onclick=schedule
+  $('confirmNow').onclick=()=>{
+   if(state.pauseAll||draft.pause)return schedule()
+   $('confirmNow').disabled=true
+   recordEvent((post?'Đăng bài X':'Gửi '+channelOf(draft))+' · Mô phỏng')
+   panel.close()
+   completeSimulation(draft)
+  }
+ }
+ function schedule(){
+  const parts=waitParts(wait||0)
+  panel.innerHTML=`<h2 id=verifyTitle>Thời gian chờ</h2>
+  <p>Chỉ áp dụng cho <b>${safe(draft.subject)}</b>, tính từ lần cuối bạn bấm “Tôi vẫn ổn”.</p>
+  <form novalidate>
+  <div class=modes><button type=button id=useDefault>Lịch chung · ${state.days} ngày</button><button type=button id=useCustom>Đặt riêng</button></div>
+  <div id=waitFields>${['Ngày','Giờ','Phút'].map((label,j)=>`<label>${label}<input type=number inputmode=numeric min=0 step=1 placeholder="0" value="${parts[j]||(wait===0&&j===2?'0':'')}"></label>`).join('')}</div>
+  <p id=waitPreview aria-live=polite></p>
+  <div class=actions><button type=button id=editAgain>Quay lại</button><button class=dark id=nextWait>Tiếp</button></div></form>`
+  let custom=wait!==undefined
+  const fields=Array.from($('waitFields').querySelectorAll('input'))
+  function preview(){
+   $('useDefault').setAttribute('aria-pressed',!custom)
+   $('useCustom').setAttribute('aria-pressed',custom)
+   $('waitFields').hidden=!custom
+   const n=custom?fields.reduce((total,f,j)=>total+Number(f.value)*[1440,60,1][j],0):state.days*1440
+   const error=custom&&fields.every(f=>!f.value&&!f.validity.badInput)?'Nhập thời gian chờ hoặc nhập 0 để không chờ.':custom&&fields.some(f=>!f.validity.valid)?'Hãy nhập số nguyên không âm.':!Number.isFinite(new Date(Date.now()+n*60000).getTime())?'Thời gian chờ quá dài.':''
+   $('nextWait').disabled=!!error
+   if(!error&&!n){$('waitPreview').textContent='Không chờ xác nhận.';return 0}
+   const due=state.last+n*60000
+   $('waitPreview').textContent=error||('Chờ '+waitLabel(n)+'. '+(state.last?(due<=Date.now()?'Đã đến hạn từ ':'Đến hạn lúc ')+date(due)+'.':'Lịch bắt đầu từ lần xác nhận đầu tiên.'))
+   return error?0:n
+  }
+  $('useDefault').onclick=()=>{custom=false;preview()}
+  $('useCustom').onclick=()=>{custom=true;preview()}
+  $('editAgain').onclick=()=>panel.close()
+  const form=panel.querySelector('form')
+  form.oninput=preview
+  form.onsubmit=e=>{e.preventDefault();const n=preview();if(n){wait=custom?n:undefined;choose()}else if(!$('nextWait').disabled){wait=0;immediate()}}
+  preview()
+ }
  function finish(verifier){
+  if(wait===undefined)delete draft.waitMinutes
+  else draft.waitMinutes=wait
+  delete draft.verifier
   Object.assign(draft,draftFields({...draft,verifier}))
   if(i<0)state.letters.unshift(draft);else state.letters[i]=draft
   panel.close()
   save('Đã lưu '+draft.channel+' · '+(verifier?'Đã xác nhận bằng OTP mô phỏng':'Không có người xác nhận thay'))
  }
+ let remember=false,nickname=''
  function choose(){
   clearInterval(interval)
-  panel.innerHTML=`<h2 id=verifyTitle>Người xác nhận thay</h2><p>Khi bạn không ổn, ai có thể xác nhận thay bạn?</p>
-  <form><label>Phương thức<select id=method>${Object.entries(methods).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></label>
-  <label><span id=idLabel></span><input id=identifier maxlength=100 required autocomplete=off></label>
-  <small>Chỉ mô phỏng trên thiết bị. Bỏ qua sẽ lưu bản nháp không có người xác nhận thay.</small>
+  const people=savedPeople()
+  panel.innerHTML=`<h2 id=verifyTitle>Người xác nhận thay</h2>
+  <p>Nếu bạn không ổn, người này sẽ là người cuối cùng xác nhận có thực hiện lệnh hay không.</p>
+  <form id=verifierForm novalidate>
+  <label>Chọn người xác nhận thay đã lưu
+   <select id=savedVerifier ${people.length?'':'disabled'}><option value="">${people.length?'Chọn từ danh sách':'Chưa có người nào được lưu'}</option>
+   ${people.map((v,j)=>`<option value="${j}">${safe(v.name||methods[v.method])} · ${safe(v.identifier)}</option>`).join('')}</select>
+  </label>
+  <button id=addNewVerifier type=button>＋ Nhập người xác nhận mới</button>
+  <div id=newVerifier>
+   <h3>Hoặc nhập người xác nhận mới</h3>
+   <label>Phương thức<select id=method>${Object.entries(methods).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></label>
+   <label><span id=idLabel></span><input id=identifier maxlength=100 autocomplete=off autocapitalize=none spellcheck=false></label>
+   <label class=rememberPerson><input id=rememberPerson type=checkbox>Lưu vào danh sách người xác nhận thay</label>
+   <label id=nicknameRow>Tên gợi nhớ (tùy chọn)<input id=verifierName maxlength=40 placeholder="Ví dụ: Chị Mai"></label>
+  </div>
+  <p class=muted>Nếu bạn không cần ai xác nhận lần cuối khi bạn không ổn, hãy chọn <b>Bỏ qua</b>.</p>
   <p class=danger role=alert></p><div class=actions><button type=button id=previous>Quay lại</button><button type=button id=skip>Bỏ qua</button><button class=dark>Tiếp</button></div></form>`
+  const list=$('savedVerifier'),field=$('identifier'),check=$('rememberPerson'),name=$('verifierName')
+  const error=panel.querySelector('[role=alert]')
+  const selected=people.findIndex(p=>samePerson(p,{method,identifier}))
+  list.value=selected<0?'':String(selected)
+  list.onchange=()=>{
+   $('newVerifier').hidden=list.value!==''
+   $('addNewVerifier').hidden=list.value===''
+   error.textContent=''
+  }
+  list.onchange()
+  $('addNewVerifier').onclick=()=>{list.value='';list.onchange();field.value='';field.focus()}
+  check.checked=remember
+  name.value=nickname
+  check.onchange=()=>{$('nicknameRow').hidden=!check.checked}
+  check.onchange()
   $('method').value=method
   $('method').onchange=()=>{
-   method=$('method').value;$('idLabel').textContent=methods[method]
-   $('identifier').value='';$('identifier').type=method==='phone'?'tel':'text'
-   $('identifier').placeholder={phone:'0901234567',gmail:'tenmau@gmail.com',x:'@tenmau'}[method]
+   const m=$('method').value
+   $('idLabel').textContent=m==='x'?'Tên người dùng X':methods[m]
+   field.value='';field.type=m==='phone'?'tel':m==='gmail'?'email':'text'
+   field.placeholder={phone:'0901234567',gmail:'ten@example.com',x:'@tenmau'}[m]
+   error.textContent=''
   }
-  $('method').onchange();$('identifier').value=identifier
-  $('previous').onclick=()=>panel.close()
+  $('method').onchange();field.value=identifier
+  function readChoice(){
+   const person=people[list.value]
+   method=person?.method||$('method').value
+   identifier=person?.identifier||field.value.trim()
+   remember=!person&&check.checked
+   nickname=name.value.trim()
+  }
+  $('previous').onclick=()=>{readChoice();schedule()}
   $('skip').onclick=()=>finish()
-  panel.querySelector('form').onsubmit=e=>{
+  $('verifierForm').onsubmit=e=>{
    e.preventDefault()
-   const value=$('identifier').value.trim()
-   identifier=method==='gmail'?value:chatAddress(value,method==='x')
+   readChoice()
+   identifier=method==='gmail'?identifier.toLowerCase():chatAddress(identifier,method==='x')
    if(!validIdentifier(method,identifier)){
-    panel.querySelector('[role=alert]').textContent='Vui lòng kiểm tra lại '+methods[method].toLowerCase()+'.';$('identifier').focus();return
+    error.textContent='Vui lòng kiểm tra lại '+methods[method].toLowerCase()+'.';field.focus();return
    }
    otp()
   }
@@ -842,15 +1070,58 @@ function verifyDraft(draft,i){
   panel.querySelector('form').onsubmit=e=>{
    e.preventDefault()
    if($('otp').value!==code){panel.querySelector('[role=alert]').textContent='Mã OTP không đúng. Hãy thử lại.';$('otp').select();return}
+   if(remember){
+    try{
+     const people=savedPeople(),person={method,identifier,name:nickname}
+     if(!people.some(p=>samePerson(p,person))){
+      localStorage.setItem(accountKey,JSON.stringify({...preferences(),people:[...people,person]}))
+      recordEvent('Thêm người xác nhận')
+     }
+    }catch{panel.querySelector('[role=alert]').textContent='Không lưu được liên hệ. Hãy quay lại và bỏ chọn lưu vào danh sách.';return}
+   }
    finish({method,identifier,verified:true})
   }
   generate()
  }
- choose();panel.showModal()
+ schedule();panel.showModal()
 }
 function runNotice(i){
- show('Chạy thử','<p>Ứng dụng sẽ giả lập việc bạn không ổn với bản nháp <b>'+safe(state.letters[i].subject)+'</b>. Không liên hệ ai và không thay đổi lịch của bạn.</p><div class=actions><button onclick="modal.close()">Bỏ qua</button><button id=continueRun class=dark>Tiếp</button></div>')
- $('continueRun').onclick=()=>simulate(0,i)
+ const l=state.letters[i]
+ if(!l||state.pauseAll||l.pause)return show('Đang tạm dừng','<p>Hãy bật lại lời nhắn trước khi chạy thử.</p>')
+ const interval=draftWait(l),v=l.verifier
+ const target=v?v.identifier:l.address==='X'?'Trang cá nhân trên X':l.address
+ const action=v?'Thông báo cho người xác nhận':l.address==='X'?'Đăng bài trên X':'Gửi '+channelOf(l)
+ if(!v&&l.kind&&target.split(', ').some(t=>!chatAddress(t,l.kind==='dm')))return show('Kiểm tra người nhận','<p>Hãy sửa người nhận trước khi chạy thử.</p>')
+ const summary=`<div class="runInfo"><small>${action}</small><b>${safe(target)}</b><p>${v?'Chỉ gửi yêu cầu xác nhận. Nội dung bản nháp vẫn được giữ kín.':'Không có người xác nhận thay. Bạn có thể gửi trực tiếp ngay sau khi xác nhận.'}</p></div>`
+ function buttons(label){
+  return `<div class="actions runActions"><button onclick="modal.close()">${label==='Tiếp'?'Bỏ qua':'Hủy'}</button><button class=dark id=runNext>${label}</button></div>`
+ }
+ show('Chạy thử',`<p>Ứng dụng sẽ xử lý như khi bạn không thể xác nhận mình vẫn ổn trong <b>${waitLabel(interval)}</b>.</p><b>${safe(l.subject)}</b>${summary}<p>Đây là bản thử nghiệm. Không có tin nào được gửi thật.</p>${buttons('Tiếp')}`)
+ $('runNext').onclick=()=>{
+  show('Bỏ lỡ '+waitLabel(interval),`<p>Bạn có thể thử ngay mà không cần đợi đủ ${waitLabel(interval)}. Lịch xác nhận của bạn vẫn giữ nguyên.</p>${summary}${buttons('Bỏ lỡ '+waitLabel(interval))}`)
+  $('runNext').onclick=()=>{
+   const body=v?'Đây là lần chạy thử của If I Go Quiet. Bạn được nhờ xác nhận tình trạng của người gửi. Vui lòng liên hệ trực tiếp với họ.':l.kind?unpackThread(l).map(r=>r.text).join('\n'):l.body
+   confirmRun({l,i,interval,v,summary,body,buttons})
+  }
+ }
+}
+async function completeSimulation(l,v){
+ if($('runNext'))$('runNext').disabled=true
+ const channel=channelOf(l)
+ state.runs=[{channel,blocked:false,time:Date.now()},...(state.runs||[])].slice(0,50)
+ await save('Đã ghi lại lượt mô phỏng')
+ show('Đã mô phỏng', '<p>'+ (v?'Yêu cầu xác nhận':'Bản nháp '+channel)+' chỉ được mô phỏng trên thiết bị. Không gửi hoặc đăng thật.</p>')
+}
+function confirmRun({l,i,interval,v,summary,body,buttons}){
+ const files=v?[]:l.files||[]
+ show('Bạn có chắc muốn thử?',`<p>Bỏ lỡ ${waitLabel(interval)} sẽ kích hoạt lệnh sau.</p>${summary}
+ <div class=runBody>${safe(body)}</div>
+ ${files.length?'<p>'+files.length+' tệp đính kèm</p>':''}
+ ${buttons(!v&&l.address==='X'?'Đăng ngay':'Gửi ngay')}`)
+ $('runNext').onclick=()=>{
+  if(state.pauseAll||l.pause||state.letters[i]!==l||draftWait(l)!==interval)return show('Đã dừng','<p>Thông tin đã thay đổi. Hãy kiểm tra lại bản nháp.</p>')
+  completeSimulation(l,v)
+ }
 }
 function askRecipient(dm,switching=false,existing=[]){
  const panel=document.createElement('dialog')
@@ -1120,21 +1391,13 @@ function updateCount(){
  $('storeDraft').disabled=over
 }
 async function removeLetter(i){if(await chatConfirm('Xóa lời nhắn?','Nội dung này sẽ bị xóa khỏi trình duyệt.','Xóa')){state.letters.splice(i,1);save('Đã xóa thư')}}
-function guide(){show('Cách dùng','<p>1. Từ Trang chủ, chọn SMS, Email hoặc X. Bấm Gửi để thêm bong bóng nháp. Dấu + mở Ảnh, Tệp, Camera. Nhấn giữ hoặc bấm ••• để sửa, xóa hoặc di chuyển tin. Viết thư thử hoặc sửa một thư mẫu.</p><p>2. Chọn lịch rồi bấm “Tôi vẫn ổn” để bắt đầu đếm ngày trên thiết bị này.</p><p>3. Bấm “Chạy thử” cạnh bản nháp rồi chọn Tiếp để đi nhanh qua các tình huống giả định. Mọi xác minh đều do bạn đóng vai.</p><div class=box>Trễ lịch không chứng minh người dùng đã qua đời. Không có thư hay cảnh báo thật nào được gửi. Xóa dữ liệu trình duyệt sẽ làm mất thư.</div>')}
-function simulate(step=0,i=0){
-if(state.pauseAll)return show('Chạy thử đang tạm dừng','<p>Mọi lời nhắn đã được tạm dừng. Vào Tài khoản → Tạm dừng tất cả để tiếp tục.</p>')
-let l=state.letters[i],d=state.days
-if(!l||l.pause)return show('Chạy thử','<p>Bản nháp này đang tạm dừng. Mở bản nháp và bỏ tạm dừng để chạy thử.</p>')
-const x=l.address==='X',blocked=x&&d+7>28
-let stages=[[channelOf(l)+' · Ngày 0','Bạn sẽ đóng vai người gửi và hai người xác minh. Mô phỏng bắt đầu ở ngày 0, độc lập với lịch thật.','Bỏ lỡ lịch xác nhận'],['Ngày '+d+' · Trễ lịch','Giả lập nhắc lại và liên hệ người thân. Thư vẫn được giữ kín.','Giả lập người thứ nhất xác minh'],['Đã xác minh 1/2','Chỉ một người xác minh. Thư vẫn bị giữ lại.','Giả lập người thứ hai xác minh'],['Chờ thêm 7 ngày','Giả sử hai người đã xác minh cùng ngày. Trong thời gian chờ, bạn có thể hủy.', 'Tua nhanh 7 ngày'],['Ngày '+(d+7)+(blocked?' · Dừng đăng X':' · Xem trước'),blocked?'Đã vượt giới hạn thử nghiệm 28 ngày của app. Không đăng và không tự đổi kênh.':l.kind?'Gửi đến '+safe(l.address)+(step===4?bubbles(unpackThread(l)):''):(x?'Bản xem trước trên X':'Thư thử đến '+safe(l.address))+'<div class=box>'+safe(l.body)+'</div><div class=gallery>'+(step===4&&!blocked?gallery(l.files||[]):'')+'</div>','Kết thúc']]
-if([1,2].includes(step)&&state.contacts?.[step-1])stages[step][2]='Đóng vai '+safe(state.contacts[step-1])+' xác minh'
-const [title,msg,next]=stages[step]
-show(title,`<p class=muted>Mô phỏng · Không gửi thật · Bạn đóng vai cả hai người xác minh</p>${(state.contacts||[]).length<2?'<p role=status>Chưa có đủ hai biệt danh mẫu; bạn vẫn có thể thử cả hai vai.</p>':''}<b>${safe(l.subject)}</b><p>${l.verifier?'Người xác nhận thay · '+safe(l.verifier.identifier)+' (OTP mô phỏng)':'Chưa có người xác nhận thay.'}</p><div>${msg}</div><div class=actions><button class=dark id=next>${next}</button>${step>0&&step<4?'<button onclick="show(\'Đã hủy mô phỏng\',\'<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>\')">Tôi vẫn ổn · Hủy</button>':''}</div>`)
-$('next').onclick=()=>step===4?finishTest(l,blocked):simulate(step+1,i)
-}
-function cancelDemo(){show('Đã hủy mô phỏng','<p>Không chuyển thư. Lịch thật vẫn giữ nguyên.</p>')}
+function guide(){show('Cách dùng','<p>1. Từ Trang chủ, chọn SMS, Email hoặc X. Bấm Gửi để thêm bong bóng nháp. Dấu + mở Ảnh, Tệp, Camera. Nhấn giữ hoặc bấm ••• để sửa, xóa hoặc di chuyển tin. Viết thư thử hoặc sửa một thư mẫu.</p><p>2. Chọn lịch rồi bấm “Tôi vẫn ổn” để bắt đầu đếm ngày trên thiết bị này.</p><p>3. Chọn Chạy thử, kiểm tra người nhận rồi xác nhận bỏ lỡ lịch.</p><div class=box>Chọn “Gửi ngay” hoặc “Đăng ngay” để xem kết quả mô phỏng. Người xác nhận chỉ nhận yêu cầu liên hệ.</div>')}
 let page=0,filter=0
 const paths={
+ sos:'M12 3L22 21H2Z M12 9V14 M12 17V17.2',
+ lock:'M5 10H19V21H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 14V17',
+ card:'M2 5H22V19H2Z M2 10H22 M6 15H10',
+ link:'M10 14L14 10 M8 10L5 13A4 4 0 0 0 11 19L14 16 M10 8L13 5A4 4 0 0 1 19 11L16 14',
  home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',
  inbox:'M3 14L6 4H18L21 14V20H3Z M3 14H9L10 16H14L15 14H21',
  people:'M3 21V19C3 12 16 12 16 19V21 M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7 M16 4Q22 7 16 11M18 14Q23 15 22 20',
@@ -1167,7 +1430,7 @@ const shortcuts=[
  ['SMS','chat',()=>messageEditor()],
  ['Bài đăng X','pen',()=>edit(-1,true)],
  ['Tin riêng X','x',()=>messageEditor(-1,true)],
- ['Người thân','people',()=>move(2)],
+ ['Người xác nhận','people',verifiers],
  ['Hộp thư','inbox',()=>move(1)],
  ['Danh sách đã soạn','inbox',()=>move(1)],
  ['Lịch nhắc','time',()=>settings()],
@@ -1205,11 +1468,6 @@ function layout(){
  (order.length<7?`<select id=addSlot aria-label="Thêm tính năng" onchange="order.push(+this.value);layout()"><option disabled selected>＋ Thêm tính năng</option>${spare.map(j=>'<option value="'+j+'">'+shortcuts[j][0]+'</option>').join('')}</select>`:'<small>Đã đủ 7 vị trí.</small>')
 }
 function shiftSlot(i,d){order.splice(i+d,0,order.splice(i,1)[0]);layout()}
-function finishTest(l,blocked){
- const channel=l.kind==='sms'?'SMS':l.kind==='dm'?'Tin riêng X':l.address==='X'?'Bài đăng X':'Email'
- state.runs=[{channel,blocked,time:Date.now()},...(state.runs||[])].slice(0,50)
- save('Đã ghi lại lần chạy thử')
-}
 function alerts(){
  const due=state.last+state.days*day
  const late=state.last&&Date.now()>=due
@@ -1223,20 +1481,18 @@ const features=[
  'Mở Hộp thư để xem cả những lời nhắn không còn hiện ở Trang chủ.',
  'Chọn loại nội dung hoặc nhập vài chữ trong tiêu đề vào ô tìm kiếm.',
  'Chạm vào lời nhắn, sửa nội dung rồi bấm lưu. Mở lại để kiểm tra.'],'Thử tìm “Đà Lạt” nếu bạn vẫn còn thư mẫu.',()=>move(1)],
- ['people','Người thân','Chọn người xác minh trong bản thử','Bạn muốn xem chuyện gì xảy ra nếu mình bỏ lỡ lịch và chỉ một trong hai người thân xác nhận.',[
- 'Nhấn Thêm và nhập một biệt danh mẫu, chẳng hạn “Chị Hai”.',
- 'Lưu rồi thêm người thứ hai với biệt danh khác.',
- 'Chọn Chạy thử cạnh bản nháp rồi bấm Tiếp. Bạn sẽ lần lượt đóng vai từng người để xem kết quả.'],'Ứng dụng không gửi lời mời hay liên hệ với ai.',()=>move(2)],
+ ['people','Người xác nhận','Xem người đã lưu','Chọn người liên hệ khi bạn không ổn.',[
+ 'Khi lưu bản nháp, chọn người xác nhận.', 'Xác minh bằng OTP mô phỏng.'],'Bạn có thể chọn lại người đã lưu.',verifiers],
  ['pen','Nội dung tạm dừng','Giữ bản nháp ngoài lần chạy thử','Bạn đang viết dở một lời nhắn và chưa muốn đưa nó vào mô phỏng.',[
  'Mở thư trong Hộp thư hoặc soạn một lời nhắn mới.',
  'Đánh dấu “Tạm dừng khi chạy thử” rồi lưu lại.',
  'Để dùng lại, mở mục Tạm dừng, chọn lời nhắn, bỏ dấu tích rồi lưu.'],'Nút bên dưới mở danh sách tạm dừng. Nếu danh sách trống, chọn Tất cả để tìm thư.',()=>{move(1);filter=4;drawLetters()}],
  ['play','Chạy thử','Xem điều gì xảy ra khi bạn trễ lịch','Bạn muốn biết liệu bỏ lỡ một lần xác nhận có khiến thư được chuyển ngay không.',[
- 'Bấm Chạy thử cạnh bản nháp chưa tạm dừng rồi chọn Tiếp.',
- 'Bấm “Bỏ lỡ lịch xác nhận”. Đọc trạng thái của thư sau mỗi lượt xác minh.',
- 'Đi đến cuối mô phỏng rồi mở Thông báo để xem kết quả.'],'Bạn không cần đợi nhiều ngày. Chạy thử không thay đổi lịch cá nhân và không gửi thư thật.',()=>move(1)],
+ 'Bấm Chạy thử cạnh bản nháp rồi chọn Tiếp.',
+ 'Kiểm tra người nhận và nội dung trước khi xác nhận.',
+ 'Chọn “Gửi ngay” hoặc “Đăng ngay” để xem kết quả.'],'Đây là mô phỏng. Lịch cá nhân vẫn giữ nguyên.',()=>move(1)],
  ['pen','Menu Soạn','Đặt thao tác hay dùng vào giữa vòng tròn','Bạn thường viết SMS và muốn mở trình soạn tin ngay ở giữa menu.',[
- 'Mở menu Soạn rồi chọn Sắp xếp tính năng.',
+ 'Vào Tài khoản → Cài đặt → Menu Soạn, chọn Sắp xếp tính năng.',
  'Dùng mũi tên đưa SMS lên đầu. Bạn cũng có thể thay, thêm hoặc gỡ lối tắt.',
  'Bấm Lưu sắp xếp rồi chạm vào biểu tượng ở giữa vòng tròn.'],'Gỡ lối tắt không xóa những tin đã lưu.',composeNew],
  ['time','Lịch nhắc','Chọn khoảng cách giữa các lần xác nhận','Bạn thường đi công tác vài ngày và muốn xác nhận mỗi tuần một lần.',[
@@ -1294,24 +1550,30 @@ function readAccounts(){
 function session(){
  try{
   const id=localStorage.getItem(sessionKey)
-  return id&&readAccounts().some(a=>a.id===id)?id:null
- }catch{return null}
+  return id&&readAccounts().some(a=>a.id===id)?id:"demo"
+ }catch{return "demo"}
 }
-function logout(){
- localStorage.removeItem(sessionKey)
- move(3)
-}
-window.addEventListener('storage',e=>{
- if([null,accountsKey,sessionKey].includes(e.key)&&[3,5,7].includes(page))render()
-})
 function accountId(value){
  const id=value.trim().toLowerCase()
  return /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(id)?id:chatAddress(id,false)
 }
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('')
 async function passwordHash(salt,password){
- const bytes=new TextEncoder().encode(salt+':'+password)
- return hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)))
+ const enc=new TextEncoder()
+ const key=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits'])
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode(salt)},key,256)
+ return hex(new Uint8Array(bits))
+}
+let accountKey='quiet-profile-v2:'+session()
+function switchProfile(target){
+ accountKey='quiet-profile-v2:'+session()
+ move(target)
+ if(preferences().lock)lockNow()
+ else scheduleIdle()
+}
+function logout(){
+ localStorage.removeItem(sessionKey)
+ switchProfile(3)
 }
 function auth(mode='login',prefill=''){
  const register=mode==='register',forgot=mode==='forgot'
@@ -1350,64 +1612,625 @@ function auth(mode='login',prefill=''){
    const accounts=readAccounts(),account=accounts.find(a=>a.id===id)
    if(register&&account){error.textContent='Tài khoản đã tồn tại trên trình duyệt này.';return}
    const salt=account?.salt||hex(crypto.getRandomValues(new Uint8Array(16)))
-   const hash=await passwordHash(salt,password.value)
+   const hash=account&&!account.kdf?hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+password.value)))):await passwordHash(salt,password.value)
    if(!modal.open||!form.isConnected)return
    password.value=''
    if(register){
-    localStorage.setItem(accountsKey,JSON.stringify([...accounts,{id,salt,hash}]))
+    localStorage.setItem(accountsKey,JSON.stringify([...accounts,{id,salt,hash,kdf:'PBKDF2'}]))
     auth('login',id)
     $('authForm .muted').textContent='Đã đăng ký trên thiết bị. Đăng nhập để mở bảng quản lý thử nghiệm.'
     $('password').focus()
    }else{
     if(!account||hash!==account.hash){error.textContent='Tài khoản hoặc mật khẩu không đúng.';return}
     localStorage.setItem(sessionKey,id)
-    modal.close();move(7)
+    modal.close();switchProfile(7)
    }
   }catch{error.textContent='Không đọc hoặc lưu được tài khoản trên thiết bị.'}
   finally{submit.disabled=false}
  }
 }
-function accountLinks(){
- return session()?item('home','Bảng quản lý',session(),'move(7)')+item('arrow','Đăng xuất','Kết thúc phiên trên thiết bị','logout()'):
- item('me','Đăng nhập','Mở bảng quản lý thử nghiệm','auth()')+item('plus','Đăng ký','Tạo tài khoản trên thiết bị',"auth('register')")
+
+const networks=['X','Gmail','Facebook','Zalo']
+const betaNetworks=new Set(['Facebook','Zalo'])
+function preferences(){
+ return JSON.parse(localStorage.getItem(accountKey)||'{}')
 }
+function updatePrefs(patch,event){
+ try{
+  localStorage.setItem(accountKey,JSON.stringify({...preferences(),...patch}))
+  if(event)recordEvent(event)
+  scheduleIdle();modal.close();render();return true
+ }catch{
+  const error=(modal.open?modal:$('other')).querySelector('[role=alert]')
+  if(error)error.textContent='Không lưu được. Hãy kiểm tra dung lượng trình duyệt.'
+  return false
+ }
+}
+function samePerson(a,b){
+ return a?.method===b.method&&a.identifier.toLowerCase()===b.identifier.toLowerCase()
+}
+function savedPeople(){
+ return preferences().people||[]
+}
+function draftPeople(){
+ const people=[]
+ for(const {verifier:v} of state.letters){
+  if(v?.verified&&!people.some(p=>p.method===v.method&&p.identifier.toLowerCase()===v.identifier.toLowerCase()))people.push(v)
+ }
+ return people
+}
+function accountHeading(title){
+ return '<button class=accountBack onclick="move(3)" aria-label="Quay về Tài khoản">'+sym('arrow')+'Tài khoản</button><h2 class=section>'+title+'</h2>'
+}
+function accountPanel(title,body){
+ $('other').innerHTML=accountHeading(title)+'<div class=accountPanel>'+body+'</div>'
+}
+const emergencyTimes=[3,5,10,15,30,60]
+const emergencyLabel=m=>m===60?'1 giờ':m+' phút'
+let emergencyTimer
+const emergencyNote='<div class=sosNote><b>Chế độ thử nghiệm</b><br>Không gửi tin, đăng bài hay báo cảnh sát thật. Nếu đang gặp nguy hiểm, hãy gọi trực tiếp dịch vụ khẩn cấp tại địa phương.</div>'
+function activeEmergency(p=preferences()){
+ return p.emergencyRun||((p.emergency?.until||p.emergency?.expired)?p.emergency:null)
+}
+function emergencyStatus(){
+ const e=preferences().emergency
+ return e?emergencyLabel(e.minutes)+' · Liên hệ và hành động':'Liên hệ và thời gian phản hồi'
+}
+function emergencyPage(){
+ const e=activeEmergency()
+ if(!e)return move(0)
+ const targets=[e.sms?'SMS · '+e.phone:'',e.email?'Email · '+e.mail:'',e.post?'Bài đăng công khai trên X':'',e.police?'Cảnh sát địa phương':''].filter(Boolean)
+ $('other').innerHTML=`<section id=sosPage>
+ <button class=accountBack onclick="move(0)">${sym('arrow')}Trang chủ</button>
+ <h2 class=section>Khẩn cấp</h2>
+ <div class=sosHero>
+ <strong>${e.until?'Thời gian còn lại':'Đã hết thời gian phản hồi'}</strong>
+ ${e.until?'<div id=sosClock role=timer></div><button id=sosSafe>Tôi vẫn ổn · Dừng đếm</button>':'<p>Kết quả mô phỏng · '+date(e.expired)+'</p><button id=sosReset>Về Trang chủ</button>'}
+ </div>
+ ${emergencyNote}
+ <div class=accountPanel><b>${e.until?'Nếu bạn không phản hồi':'Hành động đã mô phỏng'}</b>
+ ${targets.map(t=>'<div class=sosTarget>'+safe(t)+'</div>').join('')}
+ <p>${safe(e.text)}</p>
+ ${e.location?'<small>Vị trí không được đăng công khai.</small>':''}</div></section>`
+ if(e.until)$('sosSafe').onclick=()=>stopEmergency(true)
+ else $('sosReset').onclick=()=>stopEmergency(false)
+}
+function drawEmergency(){
+ const e=preferences().emergency||{minutes:5,sms:true}
+ const people=savedPeople().filter(p=>p.method!=='x')
+ const intro=emergencyNote+(activeEmergency()?'<p>Thay đổi sẽ áp dụng từ lần kích hoạt tiếp theo.</p>':'')
+ const toggle=(k,label)=>`<label class=sosToggle><input type=checkbox name="${k}" ${e[k]?'checked':''}>${label}</label>`
+ accountPanel('Thiết lập khẩn cấp',`<form id=emergency novalidate>
+ <p>Dùng khi bạn đi một mình hoặc sắp gặp tình huống có thể xảy ra sự cố. Sau khi lưu, chọn “Khẩn cấp” trên thanh dưới để bắt đầu. Bấm “Tôi vẫn ổn” trước khi hết hạn.</p>
+ ${intro}
+ <h3>Thời gian chờ phản hồi</h3>
+ <div class=sosTimes>${emergencyTimes.map(m=>`<button type=button data-time="${m}" aria-pressed="${e.minutes===m}">${emergencyLabel(m)}</button>`).join('')}</div>
+ <h3>Liên hệ khẩn cấp</h3>
+ ${people.length?`<label>Chọn từ người đã lưu<select name=person><option value="">Nhập thông tin mới</option>${people.map((v,i)=>`<option value="${i}">${safe(v.name||v.identifier)} · ${safe(v.identifier)}</option>`).join('')}</select></label>`:''}
+ <label>Tên liên hệ (tùy chọn)<input name=contactName maxlength=50 value="${safe(e.contactName||'')}" placeholder="Ví dụ: Chị Mai"></label>
+ <label>Số điện thoại<input name=phone type=tel placeholder="090 123 4567" value="${safe(e.phone||'')}"></label>
+ <label>Email<input name=mail type=email placeholder="ten@example.com" value="${safe(e.mail||'')}"></label>
+ <h3>Ngay khi hết giờ</h3>
+ ${toggle('sms','Gửi SMS')}${toggle('email','Gửi email')}${toggle('post','Đăng bài công khai trên X')}
+ <label>Nội dung liên hệ<textarea name=message rows=3 maxlength=280>${safe(e.text&&e.text!=='Mình chưa xác nhận an toàn đúng giờ. Hãy liên hệ với mình ngay nhé.'?e.text:'Tôi đang gặp nguy hiểm. Xin hãy hỗ trợ khẩn cấp')}</textarea></label>
+ <h3>Vị trí và hỗ trợ</h3>
+ ${toggle('location','Lấy vị trí hiện tại')}
+ <small id=geoNote role=status></small>
+ ${toggle('police','Báo cảnh sát địa phương')}
+ <small>Cho phép lấy vị trí để bật tùy chọn báo cảnh sát. Vị trí chỉ dùng cho bản thử, không đưa lên X.</small>
+ <p class=danger role=alert></p>
+ <button class=dark type=submit id=sosSave>Lưu thiết lập</button>
+ <small>Giữ trang mở để theo dõi. Khi trang bị đóng hoặc tạm ngưng, kết quả sẽ cập nhật khi bạn mở lại.</small></form>`)
+ const form=$('emergency'),f=form.elements,error=form.querySelector('[role=alert]')
+ let minutes=e.minutes,position=null,request=0
+ form.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{
+  minutes=Number(b.dataset.time)
+  form.querySelectorAll('[data-time]').forEach(t=>t.setAttribute('aria-pressed',t===b))
+ })
+ if(f.person)f.person.onchange=()=>{
+  const v=people[f.person.value]
+  f.contactName.value=v?.name||''
+  f.phone.value=v?.method==='phone'?v.identifier:''
+  f.mail.value=v?.method==='gmail'?v.identifier:''
+  f.sms.checked=v?.method==='phone';f.email.checked=v?.method==='gmail'
+ }
+ function syncPolice(){
+  f.police.disabled=!position
+  if(!position)f.police.checked=false
+ }
+ function locate(restore=false){
+  const id=++request,note=$('geoNote')
+  position=null;syncPolice()
+  note.textContent=''
+  if(!f.location.checked)return
+  note.textContent='Đang lấy vị trí…'
+  function failed(){
+   if(id!==request||!form.isConnected)return
+   f.location.checked=false
+   note.textContent='Không lấy được vị trí. Hãy cấp quyền vị trí trong trình duyệt rồi thử lại.'
+  }
+  if(!navigator.geolocation)return failed()
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+   if(id!==request||!form.isConnected)return
+   position=coords
+   note.textContent='Đã lấy vị trí · Độ chính xác khoảng '+Math.round(coords.accuracy)+' m'
+   syncPolice()
+   if(restore)f.police.checked=!!e.police
+  },failed,{timeout:12000,enableHighAccuracy:true,maximumAge:0})
+ }
+ f.location.onchange=()=>locate()
+ locate(true)
+ function saveEmergency(){
+  const phone=chatAddress(f.phone.value,false),mail=f.mail.value.trim(),text=f.message.value.trim()
+  if(f.location.checked&&!position){error.textContent='Vui lòng đợi lấy vị trí.';return}
+  if(![f.sms,f.email,f.post,f.police].some(x=>x.checked)){error.textContent='Chọn ít nhất một hành động khi hết giờ.';return}
+  if(f.sms.checked&&!phone){error.textContent='Nhập số điện thoại để gửi SMS.';f.phone.focus();return}
+  if(f.email.checked&&!validIdentifier('gmail',mail)){error.textContent='Nhập địa chỉ email hợp lệ.';f.mail.focus();return}
+  if(!text){error.textContent='Nhập nội dung liên hệ.';f.message.focus();return}
+  const emergency={minutes,phone:phone||f.phone.value.trim(),mail,text,contactName:f.contactName.value.trim(),sms:f.sms.checked,email:f.email.checked,post:f.post.checked,location:!!position,police:!!position&&f.police.checked,until:0}
+  if(writeEmergency(emergency,'Lưu thiết lập khẩn cấp',true))move(3)
+ }
+ form.onsubmit=event=>{event.preventDefault();saveEmergency()}
+}
+function emergencyShortcut(){
+ const e=preferences().emergency
+ if(!e){
+  show('Chưa thiết lập khẩn cấp',`<p>Hãy chọn thời gian chờ, người liên hệ và hành động khi hết giờ trước khi dùng tính năng này.</p>
+  <div class=actions><button onclick="modal.close()">Để sau</button><button class=dark id=setupSOS>Thiết lập ngay</button></div>`)
+  $('setupSOS').onclick=()=>{modal.close();move(13)}
+  return
+ }
+ if(activeEmergency())return move(14)
+ show('Khẩn cấp',`<p>Bắt đầu đếm ngược ${emergencyLabel(e.minutes)} theo thiết lập đã lưu?</p>
+ <p class=sosNote>Chỉ mô phỏng. Không gửi tin, đăng bài hoặc liên hệ cảnh sát thật.</p>
+ <p role=alert></p><div class=actions><button onclick="modal.close()">Hủy</button><button class=dark id=activateSOS>Kích hoạt</button></div>`)
+ const button=$('activateSOS'),error=modal.querySelector('[role=alert]')
+ button.onclick=()=>{
+  button.disabled=true
+  const active=()=>button.isConnected&&modal.open&&!isLocked()
+  function startCountdown(){
+   if(!active())return
+   if(writeEmergency({...e,until:Date.now()+e.minutes*60000},'Kích hoạt khẩn cấp · Mô phỏng')){
+    modal.close();move(14)
+   }
+  }
+  if(!e.location)return startCountdown()
+  error.textContent='Đang lấy vị trí…'
+  function failed(){
+   if(!active())return
+   error.textContent='Chưa thể lấy vị trí. Hãy cấp quyền vị trí hoặc cập nhật thiết lập khẩn cấp.'
+   button.disabled=false
+  }
+  if(!navigator.geolocation)return failed()
+  navigator.geolocation.getCurrentPosition(startCountdown,failed,{enableHighAccuracy:true,timeout:12000,maximumAge:0})
+ }
+}
+function writeEmergency(emergency,event,settingsOnly=false){
+ try{
+  const p=preferences()
+  const run=settingsOnly?activeEmergency(p):emergency
+  const config=settingsOnly?emergency:{...p.emergency,until:0,expired:0}
+  localStorage.setItem(accountKey,JSON.stringify({...p,emergency:config,emergencyRun:run}))
+  recordEvent(event)
+  return true
+ }catch{
+  show('Không lưu được','<p>Hãy kiểm tra bộ nhớ trình duyệt rồi thử lại.</p>')
+  return false
+ }
+}
+function stopEmergency(safeNow){
+ const e=activeEmergency()
+ if(!e)return
+ if(safeNow&&e.until<=Date.now()){tickEmergency();return}
+ if(writeEmergency(null,safeNow?'Đã xác nhận an toàn':'Đóng kết quả thử')){
+  if(page===14)move(0)
+  else render()
+  tickEmergency()
+ }
+}
+function syncEmergencyStrip(clock){
+ let strip=modal.querySelector('.sosStrip')
+ if(!clock||!modal.open||!modal.querySelector('#chat,#editor')){strip?.remove();return}
+ if(!strip){
+  strip=document.createElement('div')
+  strip.className='sosStrip'
+  strip.innerHTML='<span>Khẩn cấp · Thử <strong role=timer></strong></span><button type=button>Tôi vẫn ổn</button>'
+  strip.querySelector('button').onclick=()=>stopEmergency(true)
+  modal.prepend(strip)
+ }
+ strip.querySelector('strong').textContent=clock
+}
+function tickEmergency(){
+ clearTimeout(emergencyTimer)
+ const banner=$('sosBanner')
+ if(!banner||isLocked()||!started)return
+ const e=activeEmergency()
+ if(!e?.until)modal.querySelector('.sosStrip')?.remove()
+ if(!e?.until&&!e?.expired){banner.hidden=true;return}
+ if(e.until&&Date.now()>=e.until){
+  e.expired=e.until;e.until=0
+  if(!writeEmergency(e,'Hết giờ khẩn cấp · Mô phỏng'))return
+  if(page===14)emergencyPage()
+  else if(page===3)render()
+ }
+ const seconds=Math.max(0,Math.ceil((e.until-Date.now())/1000))
+ const clock=[Math.floor(seconds/60),seconds%60].map(x=>String(x).padStart(2,'0')).join(':')
+ if($('sosClock'))$('sosClock').textContent=clock
+ banner.hidden=page===14
+ $('sosText').textContent=e.until?'Khẩn cấp · Thử':'Hết giờ · Xem mô phỏng'
+ $('sosTime').textContent=e.until?clock:''
+ syncEmergencyStrip(e.until?clock:'')
+ $('sosStop').hidden=!e.until
+ if(e.until)emergencyTimer=setTimeout(tickEmergency,Math.min(1000,Math.max(1,e.until-Date.now())))
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickEmergency()})
+
+function accountLinks(){
+ const p=preferences(),count=savedPeople().length
+ return (session()==='demo'?item('me','Đăng nhập','Bảng quản lý thử nghiệm','auth()')+item('plus','Đăng ký','Tạo tài khoản thử',"auth('register')"):item('arrow','Đăng xuất','Kết thúc phiên','logout()'))+
+ item('me','Cập nhật thông tin',p.name||state.name||'Tên, email và số điện thoại','profile()')+
+ item('card','Gói và thanh toán',p.plus?'Plus':'Miễn phí','planDetails()')+
+ item('link','Kết nối',Object.keys(p.links||{}).length+' / 4 · X, Gmail, Facebook, Zalo','connections()')+
+ item('people','Người xác nhận',count?count+' người đã lưu':'Chưa lưu người xác nhận','verifiers()')+
+ item('sos','Thiết lập khẩn cấp',emergencyStatus(),'move(13)')+
+ item('lock','Bảo mật',p.lock?'Đã bật khóa ứng dụng':'Mật khẩu, thiết bị và hoạt động','security()')+
+ item('home','Bảng quản lý','Thống kê và bản nháp','move(7)')
+}
+function profile(){
+ if(modal.open)modal.close()
+ move(8)
+}
+function drawProfile(){
+ const p=preferences()
+ accountPanel('Cập nhật thông tin',`<form id=personal>
+ <label>Tên hiển thị<input name=nickname required maxlength=30 value="${safe(p.name||state.name||'')}"></label>
+ <label>Email<input type=email name=email maxlength=100 value="${safe(p.email||'')}"></label>
+ <label>Số điện thoại<input type=tel name=phone maxlength=22 value="${safe(p.phone||'')}"></label>
+ <p role=alert class=danger></p><button class=dark>Lưu thông tin</button></form>`)
+ $('personal').onsubmit=e=>{
+  e.preventDefault()
+  const f=e.currentTarget,fields=f.elements,name=fields.nickname.value.trim(),phone=fields.phone.value.trim()
+  if(!name||phone&&!chatAddress(phone,false)){f.querySelector('[role=alert]').textContent=!name?'Hãy nhập tên hiển thị.':'Kiểm tra số điện thoại.';return}
+  if(updatePrefs({name,email:fields.email.value.trim(),phone},'Cập nhật hồ sơ'))move(3)
+ }
+}
+function recordEvent(label){
+ try{
+  const events=JSON.parse(localStorage.getItem(accountKey+':events')||'[]')
+  localStorage.setItem(accountKey+':events',JSON.stringify([{label,time:Date.now()},...events].slice(0,50)))
+ }catch{}
+}
+function security(){
+ if(modal.open)modal.close()
+ move(12)
+}
+function drawSecurity(){
+ const p=preferences()
+ accountPanel('Bảo mật',`<div class=group>
+ ${item('lock','Mật khẩu ứng dụng',p.lock?'Đổi hoặc tắt mật khẩu':'Chưa bật','lockSettings()')}
+ ${p.lock?item('time','Tự động khóa',p.minutes?'Sau '+p.minutes+' phút không hoạt động':'Tắt','idleSettings()')+
+ item('me','Vân tay hoặc Face ID',p.credential?'Đã bật':'Tùy theo thiết bị','biometricSettings()')+
+ item('mail','Mã khôi phục một lần',p.recovery?'Đã tạo · Có thể thay mã':'Tạo mã dự phòng','makeRecovery()')+
+ item('lock','Khóa ngay','Giữ nguyên nội dung đang soạn','lockNow()'):'<p class=muted>Bật mật khẩu để tự động khóa, mở bằng sinh trắc học và tạo mã khôi phục.</p>'}
+ </div><div class=group>
+ ${item('home','Thiết bị đăng nhập',p.device||'Trình duyệt hiện tại','devices()')}
+ ${item('time','Lịch sử hoạt động','50 hoạt động gần nhất','activityLog()')}</div>`)
+}
+function activityLog(){
+ const events=JSON.parse(localStorage.getItem(accountKey+':events')||'[]')
+ show('Lịch sử hoạt động','<div class=group>'+events.map(e=>'<p><b>'+safe(e.label)+'</b><br><small>'+date(e.time)+'</small></p>').join('')+'</div>'+backSecurity)
+}
+const backSecurity='<button onclick="security()">Quay lại Bảo mật</button>'
+function devices(){
+ const p=preferences()
+ show('Thiết bị đăng nhập',`<p>Phiên hiện tại · ${safe(navigator.userAgentData?.platform||navigator.platform||'Trình duyệt')}</p>
+ <form id=deviceForm><label>Tên thiết bị<input maxlength=40 required value="${safe(p.device||'Thiết bị của tôi')}"></label>
+ <p class=muted>Bản thử chỉ quản lý phiên trên trình duyệt này.</p><p role=alert></p>
+ <div class=actions><button class=dark>Lưu tên</button><button type=button onclick="${p.lock?'lockNow()':'lockSettings()'}">${p.lock?'Khóa thiết bị':'Đặt mật khẩu'}</button></div></form>${backSecurity}`)
+ $('deviceForm').onsubmit=e=>{e.preventDefault();const device=e.target.querySelector('input').value.trim();if(device&&updatePrefs({device},'Đổi tên thiết bị'))security()}
+}
+function idleSettings(){
+ show('Tự động khóa','<p>Khóa ứng dụng khi bạn không thao tác trong khoảng thời gian đã chọn.</p><div class=group>'+[0,1,5,15].map(n=>item('time',n?n+' phút':'Tắt',(preferences().minutes||0)===n?'Đang chọn':'','setIdle('+n+')')).join('')+'</div>'+backSecurity)
+}
+function setIdle(minutes){
+ if(updatePrefs({minutes},'Cập nhật tự động khóa'))security()
+}
+function confirmPassword(title,detail,run){
+ show(title,`<form id=verifyLock><p>${detail}</p>${passwordField('verifyPass','Mật khẩu hiện tại')}<p class=danger role=alert></p><button class=dark>Tiếp tục</button></form>${backSecurity}`)
+ $('verifyLock').onsubmit=async e=>{
+  e.preventDefault()
+  const f=e.currentTarget,button=f.querySelector('button'),error=f.querySelector('[role=alert]'),lock=preferences().lock
+  button.disabled=true
+  try{
+   if(await passwordHash(lock.salt,$('verifyPass').value)!==lock.hash){error.textContent='Mật khẩu chưa đúng.';return}
+   if(f.isConnected&&modal.open&&!isLocked())await run()
+  }catch{error.textContent='Không thể hoàn tất. Hãy kiểm tra thiết bị và thử lại.'}
+  finally{button.disabled=false}
+ }
+}
+const randomBytes=()=>crypto.getRandomValues(new Uint8Array(32))
+function makeRecovery(){
+ confirmPassword('Mã khôi phục','Mã mới sẽ thay thế mã cũ. Hãy lưu mã ở nơi riêng tư để dùng khi quên mật khẩu.',async()=>{
+  const code=hex(randomBytes()).slice(0,12).toUpperCase(),salt=hex(randomBytes())
+  const recovery={salt,hash:await passwordHash(salt,code)}
+  if(updatePrefs({recovery},'Tạo mã khôi phục'))show('Lưu mã khôi phục',`<p>Mã chỉ hiện một lần và chỉ dùng được một lần.</p><h2 class=runInfo>${code}</h2><button class=dark onclick="security()">Đã lưu mã</button>`)
+ })
+}
+function biometricSettings(){
+ const credential=preferences().credential
+ const title=credential?'Tắt mở khóa sinh trắc học':'Bật mở khóa sinh trắc học'
+ if(!credential&&!window.PublicKeyCredential)return show(title,'<p>Trình duyệt chưa hỗ trợ. Hãy mở bằng Safari hoặc Chrome trên thiết bị có khóa màn hình.</p>'+backSecurity)
+ confirmPassword(title,'Thiết bị sẽ xác minh bằng vân tay, khuôn mặt hoặc mã khóa màn hình. Bạn vẫn có thể dùng mật khẩu ứng dụng.',async()=>{
+  if(credential){if(updatePrefs({credential:null},title))security();return}
+  const key=await navigator.credentials.create({publicKey:{challenge:randomBytes(),rp:{name:'If I Go Quiet'},user:{id:randomBytes(),name:preferences().name||'If I Go Quiet',displayName:preferences().name||'Tài khoản của tôi'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}})
+  if(!isLocked()&&modal.open&&$('verifyLock')&&updatePrefs({credential:Array.from(new Uint8Array(key.rawId))},title))security()
+ })
+}
+function planDetails(){
+ if(modal.open)modal.close()
+ move(9)
+}
+function drawPlanDetails(){
+ const p=preferences(),paid=p.plus
+ accountPanel('Gói và thanh toán',`<div class=runInfo><small>Gói đang sử dụng</small><h2>${paid?'Plus':'Miễn phí'}</h2>
+ <p>${paid?'Đang dùng thử Plus. Không tự động gia hạn.':'Soạn tin, lưu bản nháp và chọn người xác nhận.'}</p></div>
+ <p class=muted>Thử quy trình đổi gói. Không thu tiền hoặc thay đổi giới hạn sử dụng.</p>
+ <button class=dark onclick="checkout()">${paid?'Về gói Miễn phí':'Nâng cấp Plus'}</button>
+ <h3>Lịch sử thanh toán</h3>${(p.billing||[]).map(x=>'<p>'+safe(x.label)+' · 0 đ<br><small>'+date(x.time)+'</small></p>').join('')||'<p class=muted>Chưa có giao dịch.</p>'}`)
+}
+function checkout(){
+ const p=preferences(),plus=!p.plus,label=plus?'Dùng thử Plus':'Về gói Miễn phí'
+ show(label,`<form id=checkout>${plus?'<label>Phương thức thanh toán thử<select><option>Thẻ mẫu</option><option>Ví điện tử mẫu</option></select></label>':''}
+ <p>Tổng thanh toán hôm nay <b>0 đ</b></p><p class=muted>Giao dịch mô phỏng. Không thu phí.</p><p role=alert></p>
+ <div class=actions><button type=button onclick="planDetails()">Hủy</button><button class=dark>Xác nhận</button></div></form>`)
+ $('checkout').onsubmit=e=>{
+  e.preventDefault()
+  const method=e.target.querySelector('select')?.value
+  const billing=[{label:label+(method?' · '+method:''),time:Date.now()},...(p.billing||[])].slice(0,30)
+  if(updatePrefs({plus,billing},label))planDetails()
+ }
+}
+function connections(){
+ if(modal.open)modal.close()
+ move(10)
+}
+function drawConnections(){
+ const links=preferences().links||{}
+ accountPanel('Kết nối','<p class=muted>Kết nối thử trên thiết bị. Không cần mật khẩu mạng xã hội.</p><div class=group>'+networks.map((n,i)=>betaNetworks.has(n)?
+  `<button class="entry betaNetwork" disabled><i class="badge ${n==='Facebook'?'link':'chat'}">${sym(n==='Facebook'?'link':'chat')}</i><span><b>${n}</b></span><em>Beta</em></button>`:
+  item(['x','mail','link','chat'][i],n,links[n]||'Chưa kết nối','connectAccount('+i+')',links[n]?'Đã kết nối':'')).join('')+'</div>')
+}
+function connectAccount(i){
+ if(betaNetworks.has(networks[i]))return
+ const n=networks[i],links={...preferences().links},label=['Tên người dùng X','Địa chỉ Gmail','Tên người dùng Facebook','Số điện thoại Zalo'][i]
+ show(n,`<form id=linkForm><label>${label}<input required maxlength=100 type=${['text','email','text','tel'][i]} value="${safe(links[n]||'')}"></label><p class=muted>Kết nối mô phỏng trên thiết bị.</p>
+ <p class=danger role=alert></p><div class=actions><button class=dark>${links[n]?'Cập nhật':'Kết nối'}</button>${links[n]?'<button type=button id=unlink>Ngắt kết nối</button>':''}</div></form>`)
+ const saveLinks=()=>{if(updatePrefs({links},(links[n]?'Kết nối ':'Ngắt kết nối ')+n))connections()}
+ $('linkForm').onsubmit=e=>{
+  e.preventDefault()
+  const val=e.currentTarget.querySelector('input').value.trim()
+  const id=i===0?chatAddress(val,true):i===3?chatAddress(val,false):i===1&&(!validIdentifier('gmail',val)||!/@gmail\.com$/i.test(val))?'':val
+  if(!id){e.currentTarget.querySelector('[role=alert]').textContent='Kiểm tra lại thông tin kết nối.';return}
+  links[n]=id;saveLinks()
+ }
+ if($('unlink'))$('unlink').onclick=()=>{delete links[n];saveLinks()}
+}
+function verifiers(){
+ if(modal.open)modal.close()
+ move(11)
+}
+function drawVerifiers(){
+ const people=savedPeople()
+ const rows=people.map((v,i)=>item('people',v.name||v.identifier,methods[v.method]+(v.name?' · '+v.identifier:''),'editPerson('+i+')')).join('')
+ const linked=draftPeople().map((v,index)=>{
+  const person=people.find(p=>samePerson(p,v))
+  const drafts=state.letters.map((l,i)=>samePerson(l.verifier,v)?item('inbox',l.subject,channelOf(l),'edit('+i+')'):'').join('')
+  return '<h3>'+safe(person?.name||v.identifier)+'</h3>'+(person?'':'<button onclick="saveDraftPerson('+index+')">Lưu vào danh sách</button>')+'<div class=group>'+drafts+'</div>'
+ }).join('')
+ accountPanel('Người xác nhận',`<button id=addPerson class=dark onclick="editPerson()">＋ Thêm người xác nhận</button>
+ <p class=muted>Lưu trước những người bạn thường nhờ xác nhận để chọn nhanh khi soạn tin.</p>
+ ${rows?'<div class=group>'+rows+'</div>':''}
+ ${linked?'<h3 class=section>Đang dùng trong bản nháp</h3>'+linked:''}`)
+}
+function saveDraftPerson(i){editPerson(-1,draftPeople()[i])}
+function editPerson(i=-1,seed){
+ const people=savedPeople(),original=people[i]||seed
+ show(i<0?'Thêm người xác nhận':'Sửa người xác nhận',`<form id=personForm>
+ <label>Tên gợi nhớ (tùy chọn)<input id=personName maxlength=40 placeholder="Ví dụ: Chị Mai" value="${safe(original?.name||'')}"></label>
+ <label>Phương thức liên hệ<select id=personMethod>${Object.entries(methods).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')}</select></label>
+ <label><span id=personLabel></span><input id=personId required maxlength=100 autocapitalize=none autocomplete=off></label>
+ <p class=muted>${i<0?'Lưu liên hệ không gửi thông báo. Bạn sẽ xác minh khi chọn người này cho bản nháp.':'Thay đổi ở đây chỉ áp dụng cho danh sách chọn nhanh. Bản nháp đã lưu vẫn dùng thông tin cũ.'}</p>
+ <p class=danger role=alert></p><div class=actions>${i<0?'':'<button type=button class=danger id=deletePerson>Xóa</button>'}<button class=dark>Lưu người xác nhận</button></div></form>`)
+ const method=$('personMethod'),field=$('personId'),error=$('personForm').querySelector('[role=alert]')
+ method.value=original?.method||'phone'
+ method.onchange=()=>{
+  $('personLabel').textContent=methods[method.value]
+  field.type=method.value==='phone'?'tel':method.value==='gmail'?'email':'text'
+  field.placeholder={phone:'0901234567',gmail:'ten@example.com',x:'@tennguoidung'}[method.value]
+  field.value=method.value===original?.method?original.identifier:''
+  error.textContent=''
+ }
+ method.onchange()
+ $('personForm').onsubmit=e=>{
+  e.preventDefault()
+  const value=field.value.trim(),m=method.value
+  const identifier=m==='gmail'?value.toLowerCase():chatAddress(value,m==='x')
+  if(!validIdentifier(m,identifier)){error.textContent='Kiểm tra lại '+methods[m]+'.';field.focus();return}
+  const person={name:$('personName').value.trim(),method:m,identifier}
+  if(people.some((p,j)=>i!==j&&samePerson(p,person))){error.textContent='Liên hệ này đã có trong danh sách.';return}
+  people[i<0?people.length:i]=person
+  updatePrefs({people},i<0?'Thêm người xác nhận':'Sửa người xác nhận')
+ }
+ if(i>=0)$('deletePerson').onclick=async()=>{
+  if(await chatConfirm('Xóa người xác nhận?','Gỡ liên hệ khỏi danh sách chọn nhanh. Bản nháp đã lưu vẫn giữ người xác nhận này.','Xóa')){
+   updatePrefs({people:people.filter((_,j)=>j!==i)},'Xóa người xác nhận')
+  }
+ }
+}
+function lockSettings(){
+ const enabled=!!preferences().lock
+ show('Mật khẩu vào ứng dụng',`<p>${enabled?'Đã bật. Bạn cần nhập mật khẩu mỗi khi mở ứng dụng.':'Bật để yêu cầu mật khẩu trước khi vào ứng dụng.'}</p>
+ <p class=muted>Khóa trên trình duyệt này. Bản thử chưa mã hóa dữ liệu. Sau khi bật, hãy tạo mã khôi phục trong Bảo mật.</p>
+ <div class=actions>${enabled?'<button class=dark onclick="passwordForm()">Đổi mật khẩu</button><button onclick="passwordForm(true)">Tắt mật khẩu</button>':'<button class=dark id=enableLock onclick="passwordForm()">Bật mật khẩu</button>'}</div>`+backSecurity)
+}
+function passwordField(id,label,fresh=false){
+ return `<label>${label}<input type=password required id="${id}" autocomplete="${fresh?'new':'current'}-password" maxlength=128></label>`
+}
+function passwordForm(disable=false){
+ const lock=preferences().lock
+ show(disable?'Tắt mật khẩu':lock?'Đổi mật khẩu':'Đặt mật khẩu',`<form id=lockForm>
+ ${lock?passwordField('currentPass','Mật khẩu hiện tại'):''}
+ ${disable?'':passwordField('newPass','Mật khẩu mới · Ít nhất 8 ký tự',true)+passwordField('repeatPass','Xác nhận mật khẩu',true)}
+ <p role=alert class=danger></p><button class=dark>${disable?'Tắt mật khẩu':'Lưu mật khẩu'}</button></form>`)
+ $('lockForm').onsubmit=async e=>{
+  e.preventDefault()
+  const f=e.currentTarget,error=f.querySelector('[role=alert]'),submit=f.querySelector('button')
+  const value=f.elements.newPass?.value,old=f.elements.currentPass?.value
+  if(!disable&&value.length<8){error.textContent='Mật khẩu cần ít nhất 8 ký tự.';return}
+  if(!disable&&value!==f.elements.repeatPass.value){error.textContent='Mật khẩu xác nhận không khớp.';return}
+  submit.disabled=true
+  try{
+   if(lock&&await passwordHash(lock.salt,old)!==lock.hash){error.textContent='Mật khẩu hiện tại chưa đúng.';return}
+   const salt=hex(crypto.getRandomValues(new Uint8Array(16)))
+   const next=disable?null:{salt,hash:await passwordHash(salt,value)}
+   if(modal.open&&f.isConnected&&updatePrefs({lock:next,recovery:null,credential:null,...(disable?{minutes:0}:{})},disable?'Tắt mật khẩu':lock?'Đổi mật khẩu':'Bật mật khẩu'))security()
+  }catch{error.textContent='Không thể cập nhật mật khẩu trên trình duyệt này.'}
+  finally{submit.disabled=false}
+ }
+}
+let idleTimer,deadline=0,started=false
+const isLocked=()=>document.documentElement.classList.contains('locked')
+function scheduleIdle(){
+ clearTimeout(idleTimer)
+ const p=preferences()
+ deadline=started&&!isLocked()&&p.lock&&p.minutes?Date.now()+60000*p.minutes:0
+ if(deadline)idleTimer=setTimeout(lockNow,deadline-Date.now())
+}
+function checkIdle(e){
+ if(!deadline)return
+ if(Date.now()>=deadline){e.preventDefault();e.stopImmediatePropagation();lockNow()}
+ else if(e.type!=='visibilitychange')scheduleIdle()
+}
+for(const type of ['pointerdown','keydown','wheel','input','visibilitychange'])document.addEventListener(type,checkIdle,true)
+function lockNow(){
+ if(!preferences().lock||isLocked())return
+ clearTimeout(idleTimer);deadline=0
+ document.documentElement.classList.add('locked')
+ recordEvent('Khóa ứng dụng')
+ enterApp()
+}
+function enterApp(){
+ let p
+ try{p=preferences()}catch{
+  $('gate').textContent='Không đọc được cài đặt khóa. Hãy cho phép trình duyệt lưu dữ liệu rồi tải lại trang.'
+  return
+ }
+ const gate=$('gate'),lock=p.lock
+ function open(){
+  if(!isLocked())return
+  if(gate.open)gate.close()
+  gate.innerHTML=''
+  document.documentElement.classList.remove('locked')
+  if(started&&$('verifyLock'))security()
+  if(!started){started=true;document.body.inert=true;start()}
+  recordEvent(lock?'Mở khóa ứng dụng':'Mở ứng dụng')
+  scheduleIdle()
+  tickEmergency()
+ }
+ if(!lock)return open()
+ document.body.classList.toggle('night',!!state.night)
+ gate.oncancel=e=>e.preventDefault()
+ if(!gate.open)gate.showModal()
+ function draw(recover=false){
+  gate.innerHTML=`<form id=unlockForm><i>${sym('lock')}</i><h2>${recover?'Khôi phục mật khẩu':'If I Go Quiet'}</h2>
+  ${recover?'<label>Mã khôi phục một lần<input required id=recoveryCode autocomplete=one-time-code></label>'+passwordField('resetA','Mật khẩu mới · Ít nhất 8 ký tự',true)+passwordField('resetB','Xác nhận mật khẩu',true):passwordField('unlockPass','Mật khẩu vào ứng dụng')}
+  <p role=alert class=danger></p><button class=dark>${recover?'Đặt lại mật khẩu':'Mở khóa'}</button>
+  ${!recover&&p.credential?'<button type=button id=bioUnlock>Vân tay hoặc Face ID</button>':''}
+  ${p.recovery?'<button type=button id=forgotLock>'+(recover?'Quay lại':'Quên mật khẩu?')+'</button>':''}</form>`
+  const form=$('unlockForm'),error=form.querySelector('[role=alert]')
+  if($('forgotLock'))$('forgotLock').onclick=()=>draw(!recover)
+  if($('bioUnlock'))$('bioUnlock').onclick=async()=>{
+   try{
+    const result=await navigator.credentials.get({publicKey:{challenge:randomBytes(),allowCredentials:[{type:'public-key',id:new Uint8Array(p.credential)}],userVerification:'required',timeout:60000}})
+    if(form.isConnected&&result&&hex(new Uint8Array(result.rawId))===hex(p.credential))open()
+   }catch{error.textContent='Chưa xác minh được. Bạn có thể dùng mật khẩu.'}
+  }
+  form.onsubmit=async e=>{
+   e.preventDefault()
+   const button=form.querySelector('button')
+   button.disabled=true
+   try{
+    if(recover){
+     const code=$('recoveryCode').value.trim().toUpperCase(),value=$('resetA').value
+     if(value.length<8||value!==$('resetB').value){error.textContent='Cần ít nhất 8 ký tự và hai mật khẩu trùng nhau.';return}
+     if(await passwordHash(p.recovery.salt,code)!==p.recovery.hash){error.textContent='Mã khôi phục chưa đúng.';return}
+     const salt=hex(randomBytes()),hash=await passwordHash(salt,value)
+     if(!form.isConnected||preferences().recovery?.hash!==p.recovery.hash)return
+     localStorage.setItem(accountKey,JSON.stringify({...preferences(),lock:{salt,hash},recovery:null,credential:null}))
+     recordEvent('Đặt lại mật khẩu bằng mã khôi phục')
+     return open()
+    }
+    if(await passwordHash(lock.salt,$('unlockPass').value)===lock.hash&&form.isConnected)return open()
+    error.textContent='Mật khẩu chưa đúng. Hãy thử lại.'
+   }catch{error.textContent='Không thể kiểm tra mật khẩu.'}
+   finally{button.disabled=false}
+  }
+ }
+ draw()
+}
+window.addEventListener('storage',e=>{
+ if(!e.key||[accountsKey,sessionKey].includes(e.key))return location.reload()
+ if(e.key===accountKey){
+  if(JSON.parse(e.oldValue||'{}').lock?.hash!==preferences().lock?.hash||isLocked())location.reload()
+  else{scheduleIdle();render()}
+ }
+})
+window.addEventListener('pageshow',e=>{if(e.persisted&&preferences().lock)location.reload()})
 function management(id){
  const verified=state.letters.filter(l=>l.verifier?.verified).length
  const stats=['SMS','Email','Tin riêng X','Bài đăng X'].map(c=>[c,state.letters.filter(l=>channelOf(l)===c).length])
  stats.push(['Đã xác minh OTP',verified],['Bỏ qua / chưa có',state.letters.length-verified],['Lượt thử đã lưu',state.runs?.length||0],['Tạm dừng tất cả',state.pauseAll?'Bật':'Tắt'])
- $('other').innerHTML=`<div class="row section"><h2>Bảng quản lý</h2><button id=logout onclick="logout()">Đăng xuất</button></div>
- <p class=muted id=sessionName>${safe(id)} · Bản thử cục bộ</p>
+ $('other').innerHTML=`${accountHeading('Bảng quản lý')}
+ <p class=muted id=sessionName>${safe(preferences().name||state.name||(id==="demo"?"Tài khoản của bạn":id))} · ${preferences().plus?'Plus':'Miễn phí'}</p>
+ <button id=logout onclick="logout()">Đăng xuất</button>
  <dl class=stats>${stats.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')}</dl>
- <div class=group>${item('time','Tạm dừng tất cả',state.pauseAll?'Đang tạm dừng':'Có thể chạy thử','pauseAll()')}${item('inbox','Dữ liệu trên thiết bị','Xuất, nhập hoặc xóa toàn bộ','deviceData()')}${item('tune','Cài đặt','Giao diện và lịch xác nhận','move(5)')}</div>
  <h2 class=section>Danh sách đã soạn</h2><div class="group managed">${state.letters.map((l,i)=>draftRow(l,i,true)).join('')||'<p>Chưa có bản nháp.</p>'}</div>`
 }
-function navContent(contacts){
+const accountViews={8:drawProfile,9:drawPlanDetails,10:drawConnections,11:drawVerifiers,12:drawSecurity,13:drawEmergency}
+function navContent(){
+ if(page===14){$('tryFeature').hidden=true;emergencyPage();return}
+ if(accountViews[page]){
+  $('tryFeature').hidden=true
+  if(page===13&&$('emergency')&&$('emergency').dataset.status===emergencyStatus())return
+  if(page!==8||!$('personal'))accountViews[page]()
+  if(page===13)$('emergency').dataset.status=emergencyStatus()
+  return
+ }
  if(page===7){
   const id=session()
-  if(id){$('tryFeature').hidden=true;management(id);return}
-  page=3
+  if(id!=='demo'){$('tryFeature').hidden=true;management(id);return}
+  page=3;auth()
  }
  if(page===4){discover();return}
  $('tryFeature').hidden=true
- const actions=[
- ['people','Người thân',contacts.length+' liên hệ mẫu','move(2)'],
- ['time','Lịch xác nhận','Mỗi '+state.days+' ngày','settings()'],
- ['play','Đã soạn','Chọn bản nháp để chạy thử','move(1)'],
-['inbox','Dữ liệu trên thiết bị','Xuất, nhập hoặc xóa toàn bộ','deviceData()'],
- ['compass','Hướng dẫn','Cách soạn và chạy thử','guide()'],
- ['me','Hồ sơ',state.name||'Đặt tên hiển thị','profile()'],
- [state.night?'moon':'sun','Giao diện',state.night?'Chuyển sang sáng':'Chuyển sang tối','toggleNight()'],
- ['pen','Nội dung tạm dừng',state.letters.filter(l=>l.pause).length+' mục','move(1);filter=4;drawLetters()']
- ]
- actions.push(['time','Tạm dừng tất cả',state.pauseAll?'Đang tạm dừng':'Chạy thử đang bật','pauseAll()'])
  if(page===6){
- $('other').innerHTML='<h2 class=section>Thông báo</h2>'+item('time',!state.last?'Bắt đầu lịch xác nhận':Date.now()>=state.last+state.days*day?'Đến hạn xác nhận':'Lần xác nhận tiếp theo',state.last?date(state.last+state.days*day):'Chọn Tôi vẫn ổn trên Trang chủ','move(0)')+'<p class=muted>Lịch sử 50 lần chạy thử gần nhất trên thiết bị. Không gửi thật hoặc thu phí.</p><div class=group>'+(state.runs?.map(r=>'<p><b>'+safe(r.channel)+' · '+(r.blocked?'Đã chặn':'Đã mô phỏng')+'</b><br><small>'+date(r.time)+'</small></p>').join('')||'<p>Chưa có lần chạy thử nào hoàn tất.</p>')+'</div>'
+ $('other').innerHTML='<h2 class=section>Thông báo</h2>'+item('time',!state.last?'Bắt đầu lịch xác nhận':Date.now()>=state.last+state.days*day?'Đến hạn xác nhận':'Lần xác nhận tiếp theo',state.last?date(state.last+state.days*day):'Chọn Tôi vẫn ổn trên Trang chủ','move(0)')+'<p class=muted>Lịch sử mô phỏng trước đây.</p><div class=group>'+(state.runs?.map(r=>'<p><b>'+safe(r.channel)+' · '+(r.blocked?'Đã chặn':'Đã mô phỏng')+'</b><br><small>'+date(r.time)+'</small></p>').join('')||'<p>Chưa có lần chạy thử nào hoàn tất.</p>')+'</div>'
  return
  }
- actions.push(['tune','Cài đặt','Giao diện, lịch và dữ liệu','move(5)'],['inbox','Hộp thư','Tất cả thư và tin nhắn','move(1)'],['pen','Menu Soạn','Sắp xếp tính năng','order=[...(state.shortcuts||[0,1,2,3])];arrange()'])
- if(page>=3){
- const ids=page===3?[5,8,9,0,10,3]:[6,8,3,1,9,10,4]
- $('other').innerHTML='<h2 class=section>'+['Tài khoản','Khám phá','Cài đặt'][page-3]+'</h2><div class=group>'+accountLinks()+ids.map(i=>item(...actions[i])).join('')+'</div>'
+ if(page===3){
+  $('other').innerHTML='<h2 class=section>Tài khoản</h2><div class=group>'+accountLinks()+
+   item('tune','Cài đặt','Giao diện, lịch và dữ liệu','move(5)')+'</div>'
+ }
+ if(page===5){
+  const settingsRows=[
+   ['tune','Giao diện',state.night?'Chuyển sang sáng':'Chuyển sang tối','toggleNight()'],
+   ['time','Lịch xác nhận','Chờ '+state.days+' ngày kể từ lần xác nhận cuối','settings()'],
+   ['time','Tạm dừng tất cả',state.pauseAll?'Đang tạm dừng':'Chạy thử đang bật','pauseAll()'],
+   ['pen','Menu Soạn','Mở vòng tròn và sắp xếp tính năng','composeNew()'],
+   ['inbox','Dữ liệu trên thiết bị','Xuất, nhập hoặc xóa toàn bộ','deviceData()'],
+   ['compass','Hướng dẫn','Cách soạn và chạy thử','guide()']
+  ]
+  $('other').innerHTML=accountHeading('Cài đặt')+'<div class=group>'+settingsRows.map(row=>item(...row)).join('')+'</div>'
  }
 }
 function move(n){
@@ -1421,9 +2244,9 @@ function dashboard(){
  document.body.classList.toggle('night',!!state.night)
  $('lens').innerHTML=sym('lens')
  $('moonToggle').innerHTML=sym(state.night?'sun':'moon')
- $('dock').innerHTML=['Trang chủ','Khám phá','Soạn','Thông báo','Tài khoản'].map((t,i)=>{
+ $('dock').innerHTML=['Trang chủ','Khám phá','Khẩn cấp','Thông báo','Tài khoản'].map((t,i)=>{
  const n=[0,4,-1,6,3][i]
- return i===2?`<button id=make onclick="composeNew()"><i>${sym('pen')}</i>Soạn</button>`:`<button aria-pressed="${page===n||page===7&&n===3}" onclick="move(${n})">${sym(['home','compass','','bell','me'][i])}${t}</button>`
+ return i===2?`<button id=make aria-pressed="${page===14}" onclick="emergencyShortcut()"><i>${sym('sos')}</i>Khẩn cấp</button>`:`<button aria-pressed="${page===n||(page===5||page>=7&&page<14)&&n===3}" onclick="move(${n})">${sym(['home','compass','','bell','me'][i])}${t}</button>`
  }).join('')
  const quick=$('quick')
  if(!quick.childElementCount){
@@ -1441,9 +2264,8 @@ function dashboard(){
  $('period').textContent='Xác nhận mỗi '+state.days+' ngày'
  $('title').textContent='Danh sách đã soạn'
  drawLetters()
- const contacts=state.contacts||[]
- if(page===2)$('other').innerHTML=`<div class="row section"><h2>Người thân</h2><button class=dark onclick="contact()">＋ Thêm</button></div><p>Danh sách thử để mô phỏng hai người xác minh. Chỉ dùng biệt danh mẫu. Không gửi lời mời.</p><div class=group>${contacts.map((c,i)=>item('people',c,'Người xác minh mẫu','contact('+i+')')).join('')||'<p>Chưa có ai trong danh sách.</p>'}</div>`
- navContent(contacts)
+ navContent()
+ tickEmergency()
 }
 function item(k,title,sub,action,tag=''){
  return `<button class=entry onclick="${action}"><i class="badge ${k}">${k==='x'?'𝕏':sym(k)}</i><span><b>${safe(title)}</b><small>${safe(sub)}</small></span>${tag?'<em>'+tag+'</em>':''}${sym('arrow')}</button>`
@@ -1462,21 +2284,9 @@ function drawLetters(){
 function draftRow(l,i,managed=false){
  const type=l.kind?2:l.address==='X'?3:1
  const channel=channelOf(l)
- const sub=channel+' · '+(l.kind?l.body.replaceAll('\n',' '):l.to)+(l.files?.filter(Boolean).length?' · '+l.files.filter(Boolean).length+' tệp':'')
+ const sub=(l.waitMinutes?(!state.pauseAll&&!l.pause&&state.last&&Date.now()>=state.last+l.waitMinutes*60000?'Đến hạn · ':'Chờ '+waitLabel(l.waitMinutes)+' · '):'')+channel+' · '+(l.kind?l.body.replaceAll('\n',' '):l.to)+(l.files?.filter(Boolean).length?' · '+l.files.filter(Boolean).length+' tệp':'')
  return '<div class=draftRow>'+item(type===3||l.kind==='dm'?'x':l.kind?'chat':'mail',l.subject,sub,'edit('+i+')',managed?'':l.pause?'Tạm dừng':l.sample?'Mẫu':'')+'<button class=runDraft onclick="runNotice('+i+')" aria-label="Chạy thử '+safe(l.subject)+'">Chạy thử</button>'+(managed?'<button class=danger aria-label="Xóa '+safe(l.subject)+'" onclick="removeLetter('+i+')">Xóa</button>':'')+'</div>'
 }
-function profile(){
- show('Hồ sơ của bạn',`<form id=personal><label>Tên hiển thị<input id=nickname required maxlength=30 value="${safe(state.name||'')}"></label><button class=dark>Lưu tên</button></form>`)
- $('personal').onsubmit=e=>{e.preventDefault();state.name=$('nickname').value.trim();save('Đã lưu hồ sơ')}
-}
-function contact(i=-1){
- const cs=state.contacts||=[]
- show('Người thân',`<form id=personal><label>Biệt danh mẫu<input id=nickname required maxlength=30 value="${safe(cs[i]||'')}"></label><div class=actions><button class=dark>Lưu</button>${i<0?'':'<button type=button class=danger id=remove>Xóa</button>'}</div></form>`)
- $('personal').onsubmit=e=>{e.preventDefault();const n=$('nickname').value.trim()
- if(!n||cs.some((v,j)=>i!==j&&v.toLowerCase()===n.toLowerCase()))return alert('Hãy chọn biệt danh khác.')
- cs[i<0?cs.length:i]=n;save('Đã lưu liên hệ mẫu')}
- if(i>=0)$('remove').onclick=()=>{if(confirm('Xóa liên hệ mẫu?')){cs.splice(i,1);save('Đã xóa liên hệ')}}
-}
 try{const saved=localStorage.getItem(key);if(saved)state=normalizeState(JSON.parse(saved))}catch{state=emptyState()}
-document.body.inert=true;start()
+enterApp()
 </script></html>
